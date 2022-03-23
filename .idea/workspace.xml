@@ -1,11 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="BranchesTreeState">
+    <expand>
+      <path>
+        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="LOCAL_ROOT" type="e8cecc67:BranchNodeDescriptor" />
+      </path>
+    </expand>
+    <select />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="" />
+    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="init commit">
+      <change afterPath="$PROJECT_DIR$/api/home.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/demo.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/demo.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/static/img/banner.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/static/img/banner.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/layouts/default.vue" beforeDir="false" afterPath="$PROJECT_DIR$/layouts/default.vue" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="ProjectId" id="26lu2GTyCvaoot6uR2az9ovD0yI" />
   <component name="ProjectViewState">
@@ -16,12 +41,17 @@
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/assets/static/img" />
     <property name="node.js.detected.package.eslint" value="true" />
     <property name="node.js.path.for.package.eslint" value="project" />
     <property name="node.js.selected.package.eslint" value="(autodetect)" />
     <property name="nodejs_package_manager_path" value="npm" />
     <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Download\vue_portal-master\vue_portal-master\assets\static\img" />
+    </key>
   </component>
   <component name="SvnConfiguration">
     <configuration />
@@ -34,11 +64,35 @@
       <option name="presentableId" value="Default" />
       <updated>1648010284512</updated>
       <workItem from="1648010286062" duration="643000" />
+      <workItem from="1648010938388" duration="9102000" />
     </task>
+    <task id="LOCAL-00001" summary="init commit">
+      <created>1648011011381</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1648011011381</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="2" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="init commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="init commit" />
   </component>
   <component name="WindowStateProjectService">
     <state width="1894" height="263" key="GridCell.Tab.0.bottom" timestamp="1648010406677">
@@ -61,5 +115,13 @@
       <screen x="-1920" y="0" width="1920" height="1032" />
     </state>
     <state x="-1591" y="73" key="SettingsEditor/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010928609" />
+    <state x="-1468" y="183" key="Vcs.Push.Dialog.v2" timestamp="1648011037822">
+      <screen x="-1920" y="0" width="1920" height="1032" />
+    </state>
+    <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648011037822" />
+    <state x="-1402" y="-1" width="878" height="1034" key="search.everywhere.popup" timestamp="1648019264638">
+      <screen x="-1920" y="0" width="1920" height="1032" />
+    </state>
+    <state x="-1402" y="-1" width="878" height="1034" key="search.everywhere.popup/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648019264638" />
   </component>
 </project>

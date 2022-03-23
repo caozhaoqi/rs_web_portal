@@ -11,15 +11,19 @@
               <router-link to="/user/login"><a>登录</a></router-link>
               <a class="margin-left-right10">|</a>
               <a href="http://wpa.qq.com/msgrd?v=3&uin=483966038&site=qq&menu=yes">在线客服</a>
+              <a class="margin-left-right10">|</a>
+              <a href="https://www.zdyouxian.com">后台系统</a>
             </span>
             <span v-if="user.name!=='undefined'">
-              <a href="javascript:void(0);">admin</a>
+              <a href="javascript:void(0);">用户</a>
               <a class="margin-left-right10">|</a>
               <a href="javascript:void(0);">我的订单</a>
               <a class="margin-left-right10">|</a>
               <a href="javascript:void(0);">退出</a>
               <a class="margin-left-right10">|</a>
               <a href="http://wpa.qq.com/msgrd?v=3&uin=483966038&site=qq&menu=yes">在线客服</a>
+              <a class="margin-left-right10">|</a>
+              <a href="https://www.zdyouxian.com">后台系统</a>
             </span>
           </span>
           <span class="layui-breadcrumb house-breadcrumb-icon" style="visibility: unset">
@@ -32,7 +36,7 @@
         <div class="house-banner layui-form">
           <router-link to="/">
             <a class="banner">
-              <img src="~/assets/static/img/banner.png" alt="家居商城">
+              <img src="~/assets/static/img/banner.png" alt="有闲商城">
             </a>
           </router-link>
 
@@ -43,11 +47,11 @@
         </div>
         <ul class="layui-nav close">
           <router-link to="/" tag="li"  class="layui-nav-item layui-this" active-class="active" exact><a>首页</a></router-link>
-          <router-link to="/" tag="li" class="layui-nav-item" active-class="active"><a>居家用品</a></router-link>
-          <router-link to="/" class="layui-nav-item" tag="li" active-class="active"><a>小家电</a></router-link>
-          <router-link to="/" class="layui-nav-item" tag="li" active-class="active"><a>洗护</a></router-link>
-          <router-link to="/" class="layui-nav-item" tag="li" active-class="active"><a>厨具</a></router-link>
-          <router-link to="/" class="layui-nav-item" tag="li" active-class="active"><a>日用品</a></router-link>
+          <router-link to="/recycle" tag="li" class="layui-nav-item" active-class="active"><a>物品回收</a></router-link>
+          <router-link to="/fix" class="layui-nav-item" tag="li" active-class="active"><a>物品寄修</a></router-link>
+          <router-link to="/donate" class="layui-nav-item" tag="li" active-class="active"><a>爱心捐赠</a></router-link>
+          <router-link to="/count" class="layui-nav-item" tag="li" active-class="active"><a>积分兑换</a></router-link>
+          <router-link to="/other" class="layui-nav-item" tag="li" active-class="active"><a>其他</a></router-link>
         </ul>
         <button id="switch">
           <span></span><span class="second"></span><span class="third"></span>
@@ -79,7 +83,7 @@
             <a class="margin-left-right10">|</a>
             <a href="javascript:void(0);">关于货源</a>
           </span>
-          <p>家居商城版权所有 &copy; 2020-2200 </p>
+          <p>有闲版权所有 &copy; 2020-2200 </p>
         </div>
       </div>
     </div>
