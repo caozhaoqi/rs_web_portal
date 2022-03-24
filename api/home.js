@@ -3,24 +3,47 @@
  * 请求样例：4种请求方式
  */
 import request from '@/utils/request'
-const api_group = 'demo' //网关前缀
-const api_name = 'demo'  //具体服务名称
-export default{
+
+const api_group = 'api' //网关前缀
+const api_name = 'manage'  //具体服务名称
+export default {
+
 
   /**
-   * get 请求方式，通常用作查询
+   * get 请求方式，通常用作查询https://www.zdyouxian.com/api/manage/getbanner/list/1/10?
+   * banner 查询
    */
-  get_method(id){
+  get_banner() {
     return request({
-      url:'/${api_group}/${api_name}/getone/${id}',
-      method:'get'
+      url: '/' + api_group + '/' + api_name + '/getbanner/list/1/10',
+      method: 'get'
     });
   },
-
+  /**
+   * get 请求方式，通常用作查询GET /manage/getrecyclegoodscategory/list/{page}/{size}
+   * banner 查询
+   */
+  get_recycle_goods_category() {
+    return request({
+      url: '/' + api_group + '/' + api_name + '/getrecyclegoodscategory/list/1/10',
+      method: 'get'
+    });
+  },
+  /**
+   * get 请求方式，通常用作查询GET /manage/getrecyclegoods/list/{page}/{size}
+   * banner 查询
+   */
+  get_recycle_goods() {
+    return request({
+      url: '/' + api_group + '/' + api_name + '/getrecyclegoodsbyapp/list/1/10',
+      method: 'get'
+    });
+  },
+  //e/GET /manage/getrecyclegoods/list/{page}/{size}
   /**
    * post 请求方式，通常用作增加、查询
    */
-  post_method1(pojo){
+  post_method1(pojo) {
     return request({
       url: `/${api_group}/${api_name}/save`,//ES6写法
       method: 'post',
@@ -28,7 +51,7 @@ export default{
     });
   },
 
-  post_method2(page,size,searchMap){
+  post_method2(page, size, searchMap) {
     return request({
       url: `/${api_group}/${api_name}/search/${page}/${size}`,//ES6写法
       method: 'post',
@@ -39,8 +62,8 @@ export default{
   /**
    * put 请求方式，通常用作修改
    */
-  put_method(id,pojo){
-    if(id == null || id == ''){
+  put_method(id, pojo) {
+    if (id == null || id == '') {
       return this.save(pojo)
     }
     return request({
@@ -53,10 +76,10 @@ export default{
   /**
    * delete 请求方式，通常用作删除
    */
-  delete_method(id){
+  delete_method(id) {
     return request({
-      url:`/${api_group}/${api_name}/${id}`,
-      method:'delete'
+      url: `/${api_group}/${api_name}/${id}`,
+      method: 'delete'
     })
   }
 }

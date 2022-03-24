@@ -10,12 +10,14 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="init commit">
-      <change afterPath="$PROJECT_DIR$/api/home.js" afterDir="false" />
+    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="update">
+      <change afterPath="$PROJECT_DIR$/assets/static/img/164811221250732.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/utils/sysConfig.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/demo.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/demo.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/static/img/banner.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/static/img/banner.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/layouts/default.vue" beforeDir="false" afterPath="$PROJECT_DIR$/layouts/default.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/home.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/home.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/request.js" beforeDir="false" afterPath="$PROJECT_DIR$/utils/request.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -64,7 +66,8 @@
       <option name="presentableId" value="Default" />
       <updated>1648010284512</updated>
       <workItem from="1648010286062" duration="643000" />
-      <workItem from="1648010938388" duration="9102000" />
+      <workItem from="1648010938388" duration="9723000" />
+      <workItem from="1648087852559" duration="12858000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -73,7 +76,14 @@
       <option name="project" value="LOCAL" />
       <updated>1648011011381</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="update">
+      <created>1648047990893</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1648047990893</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -89,10 +99,12 @@
         </entry>
       </map>
     </option>
+    <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="init commit" />
-    <option name="LAST_COMMIT_MESSAGE" value="init commit" />
+    <MESSAGE value="update" />
+    <option name="LAST_COMMIT_MESSAGE" value="update" />
   </component>
   <component name="WindowStateProjectService">
     <state width="1894" height="263" key="GridCell.Tab.0.bottom" timestamp="1648010406677">
@@ -115,10 +127,10 @@
       <screen x="-1920" y="0" width="1920" height="1032" />
     </state>
     <state x="-1591" y="73" key="SettingsEditor/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010928609" />
-    <state x="-1468" y="183" key="Vcs.Push.Dialog.v2" timestamp="1648011037822">
+    <state x="-1468" y="183" key="Vcs.Push.Dialog.v2" timestamp="1648047997430">
       <screen x="-1920" y="0" width="1920" height="1032" />
     </state>
-    <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648011037822" />
+    <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648047997430" />
     <state x="-1402" y="-1" width="878" height="1034" key="search.everywhere.popup" timestamp="1648019264638">
       <screen x="-1920" y="0" width="1920" height="1032" />
     </state>

@@ -7,15 +7,7 @@ const api_group = 'api' //网关前缀
 const api_name = 'manage'  //具体服务名称
 export default{
 
-  /**
-   * get 请求方式，通常用作查询https://www.zdyouxian.com/api/manage/getbanner/list/1/10?
-   */
-    get_method(id){
-        return request({
-            url:'/${api_group}/${api_name}/getbanner/list/${id}',
-            method:'get'
-        });
-    },
+
 
   /**
    * post 请求方式，通常用作增加、查询
