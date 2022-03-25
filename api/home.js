@@ -41,16 +41,27 @@ export default {
   },
   //e/GET /manage/getrecyclegoods/list/{page}/{size}
   /**
-   * post 请求方式，通常用作增加、查询
+   * get 请求方式，通常用作查询GET /manage/getrecyclegoods/list/{page}/{size}
+   * banner 查询
    */
-  post_method1(pojo) {
+  get_donate() {
     return request({
-      url: `/${api_group}/${api_name}/save`,//ES6写法
-      method: 'post',
-      data: pojo
+      url: '/' + api_group + '/' + api_name + '/donate/getdonate/list/1/10',
+      method: 'get'
     });
   },
-
+  //http://www.zdyouxian.com/api/manage/donate/getdonate/list/1/10?
+  /**
+   * get 请求方式，通常用作查询GET /manage/getrecyclegoods/list/{page}/{size}
+   * banner 查询
+   */
+  get_activity() {
+    return request({
+      url: '/' + api_group + '/' + api_name + '/activity/getactivitybyapp/list/1/10',
+      method: 'get'
+    });
+  },
+  // GET /manage/activity/getactivitybyapp/list/{page}/{size}
   post_method2(page, size, searchMap) {
     return request({
       url: `/${api_group}/${api_name}/search/${page}/${size}`,//ES6写法

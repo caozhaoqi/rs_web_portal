@@ -1,9 +1,9 @@
 /**
- 
+
  @Name: 家居商城模板
  @Author: star1029
  @Copyright: layui.com
- 
+
  */
 
 
@@ -50,7 +50,7 @@ body.user{background-color: #FAFAFA;}
 .house-header .house-banner .layui-input-inline .layui-icon-house-find{cursor: pointer; color: #dabb92; font-size: 20px; font-weight: bold; position: absolute; top: 0; right: 10px; line-height: 38px;}
 .house-header .house-banner a.shop{display: none; position: absolute; line-height: 30px; top: 38px; right: 35px; color: #dabb92;}
 .house-header .house-banner a.shop i{font-size: 25px;}
-.house-header .house-banner a.shop .layui-badge{width: 16px; height: 16px; border-radius: 50%; padding: 0; position: absolute; top: -3px; right: -5px;} 
+.house-header .house-banner a.shop .layui-badge{width: 16px; height: 16px; border-radius: 50%; padding: 0; position: absolute; top: -3px; right: -5px;}
 .house-header .layui-nav{width: 100%; background: #FFF; text-align: center; left: 0; top: 50px;}
 .house-header .layui-nav .layui-nav-item{display: block;}
 .house-header .layui-nav .layui-nav-item a{font-size: 16px; color: #000; padding: 0 30px;}
@@ -388,7 +388,7 @@ body .address-class .layui-layer-btn a{width: 160px; height: 42px; background-co
   .house-usershop .house-usershop-table-num button{width: 160px; height: 82px; font-size: 22px;}
 }
 @media screen and (min-width: 992px){
-  .house-header .layui-nav .layui-nav-item a{padding: 0 49px;} 
+  .house-header .layui-nav .layui-nav-item a{padding: 0 49px;}
   .house-header.scroll .layui-nav{width: 70%;}
   .house-header.scroll .layui-nav .layui-nav-item a{padding: 0 30px;}
   .hot-cate .cate{height: 220px; line-height: 220px;}
@@ -429,7 +429,7 @@ body .address-class .layui-layer-btn a{width: 160px; height: 42px; background-co
   .house-detail div.price .shopChoose .shopBtn{padding-bottom: 0; padding-top: 42px;}
   .house-detail div.price .shopChoose .shopBtn button{width: 200px; height: 50px; font-size: 20px;}
   .house-detail div.price .shopChoose .shopBtn button.shop i{font-size: 22px;}
-  .house-detail div.price .shopChoose .shopBtn button.collect{line-height: 70px;} 
+  .house-detail div.price .shopChoose .shopBtn button.collect{line-height: 70px;}
   .house-userPer .user-person ul{width: 75%;}
   .house-usershop .house-usershop-table-num #toCope{left: 70%;}
   .house-usershop .house-usershop-table-num:after{left: 65%;}

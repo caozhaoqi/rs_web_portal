@@ -17,15 +17,15 @@
       <div class="hot-cate">
         <p class="house-title">回收分类</p>
 
-          <div class="layui-row" style="margin-bottom: 30px">
-            <div v-for="(banner,i) in category" :key="i" style="margin-bottom: 30px">
+          <div class="layui-row">
+            <div v-for="(banner,i) in category" :key="i" >
             <div class="layui-col-xs4 cateFir cate" style="margin-bottom: 30px">
 
               <a href="javascript:void(0);">
-                <img src="~/assets/static/img/164811221250732.png" style="margin-left: 25px">
+                <img src="~/assets/static/img/164811221250732.png" style="margin-left: 15px">
 
-                <el-link type="danger" style="font-size: 24px;margin-left: 15px">{{banner.name}}</el-link>
-                <el-link type="success" style="margin-left: 15px">{{banner.points}}积分</el-link>
+                <el-link type="danger" style="font-size: 24px; margin-left: 5px">{{banner.name}}</el-link>
+                <el-link type="success" style="margin-left: 5px">{{banner.points}}积分</el-link>
 
 
               </a>
@@ -36,155 +36,88 @@
       </div>
       <div class="hot-sell">
         <p class="house-title">二手物品<a href="">更多物品 &gt;</a></p>
-        <div class="layui-row " v-for="(banner,i) in recycle_goods" :key="i">
-          <div class="layui-col-xs4 cateFir cate" style="margin-bottom: 30px">
+        <div class="layui-row" >
+          <div class="layui-col-xs4 cateFir cate" style="margin-bottom: 30px;text-align: center" v-for="(banner,i) in recycle_goods" :key="i">
           <a href="javascript:void(0);">
-            <div><img :src="banner.goodsPic.src" width="300px" height="300px"></div>
-            <p>{{banner.name}}</p>
-            <p class="price">现价仅需：￥：{{banner.single_price}}</p>
-            <p class="old-price">原价：￥：{{banner.old_price}}</p>
+            <div><img :src="banner.goodsPic.src" width="200px" height="250px"></div>
+            <p style="margin-top: 20px">商品名：{{banner.goods_name}}</p>
+            <p class="price"  style="margin-top: 5px; color: red">￥：{{banner.single_price}} 元</p>
+            <p class="old-price"  style="margin-top: 5px">原价：￥：{{banner.old_price}} 元</p>
           </a>
           </div>
         </div>
+
       </div>
       <div class="hot-sell">
-        <p class="house-title">捐赠推荐<a href="">更多捐赠 &gt;</a></p>
-        <div class="layui-row layui-col-space20">
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img8.jpg"></div>
-            <p>蒂芙尼蓝化妆刷</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img9.jpg"></div>
-            <p>玻璃洗漱三件套</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img10.jpg"></div>
-            <p>清洁力强劲浴球</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img11.jpg"></div>
-            <p>瘦脸仪</p>
-            <p class="price">￥200</p>
+        <p class="house-title">爱心捐赠<a href="">更多捐赠 &gt;</a></p>
+        <div class="layui-row" >
+          <div class="layui-col-space20" style="margin-bottom: 30px;text-align: center" v-for="(banner,i) in donate" :key="i">
+          <a href="javascript:void(0);" class="layui-col-xs3 text" >
+            <div><img src="~/assets/static/img/donate.png"></div>
+            <p >{{banner.name}}</p>
+<!--            <p class="price">￥200</p>-->
           </a>
         </div>
+        </div>
+      </div>
+      <div class="hot-sell">
+        <p class="house-title">物品寄修<a href="">更多 &gt;</a></p>
+<!--        <div class="layui-row" >-->
+<!--          <div class="layui-col-space20" style="margin-bottom: 30px;text-align: center" v-for="(banner,i) in donate" :key="i">-->
+<!--            <a href="javascript:void(0);" class="layui-col-xs3 text" >-->
+<!--              <div><img src="~/assets/static/img/donate.png"></div>-->
+<!--              <p >{{banner.name}}</p>-->
+<!--              &lt;!&ndash;            <p class="price">￥200</p>&ndash;&gt;-->
+<!--            </a>-->
+<!--          </div>-->
+<!--        </div>-->
+        <el-steps :active="0" align-center style="margin-top: 20px">
+          <el-step title="步骤一：注册并登录" description="注册并登录网站"></el-step>
+          <el-step title="步骤二：填写需维修物品信息" description="输入需要维修的物品信息并确认"></el-step>
+          <el-step title="步骤三：选择维修方式" description="选择维修方式"></el-step>
+          <el-step title="步骤四：维修结束、互评" description="确认维修结果，双方互评"></el-step>
+        </el-steps>
       </div>
     </div>
 
-    <div class="layui-fulid" id="goodsAll"></div>
+
+<!--    <div class="layui-fulid" id="goodsAll"></div>-->
 
     <div class="layui-container">
       <div class="hot-sell">
-        <p class="house-title">维修物品<a href="">更多物品 &gt;</a></p>
-        <div class="layui-row layui-col-space20">
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img12.jpg"></div>
-            <p>森系小清新四件套</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img13.jpg"></div>
-            <p>森系小清新四件套</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img14.jpg"></div>
-            <p>森系小清新四件套</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img15.jpg"></div>
-            <p>森系小清新四件套</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img12.jpg"></div>
-            <p>森系小清新四件套</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img13.jpg"></div>
-            <p>森系小清新四件套</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img14.jpg"></div>
-            <p>森系小清新四件套</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img15.jpg"></div>
-            <p>森系小清新四件套</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img12.jpg"></div>
-            <p>森系小清新四件套</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img13.jpg"></div>
-            <p>森系小清新四件套</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img14.jpg"></div>
-            <p>森系小清新四件套</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img15.jpg"></div>
-            <p>森系小清新四件套</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img12.jpg"></div>
-            <p>森系小清新四件套</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img13.jpg"></div>
-            <p>森系小清新四件套</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img14.jpg"></div>
-            <p>森系小清新四件套</p>
-            <p class="price">￥200</p>
-          </a>
-          <a href="javascript:void(0);" class="layui-col-xs3 text">
-            <div><img src="~/assets/static/img/home_img15.jpg"></div>
-            <p>森系小清新四件套</p>
-            <p class="price">￥200</p>
+        <p class="house-title">优惠活动<a href="">更多活动 &gt;</a></p>
+        <div class="layui-row layui-col-space25">
+          <a href="javascript:void(0);" class="layui-col-xs3 text" v-for="(banner,i) in activity" :key="i">
+            <div><img :src="banner.goodsPic.src"></div>
+            <p>{{banner.activity_name}}</p>
+<!--            <p  style="word-wrap:break-word;">{{banner.time}}</p>-->
           </a>
         </div>
       </div>
     </div>
 
     <div class="layui-fulid" id="champ">
-      <div class="layui-row">
-        <a href="javascript:void(0);" class="layui-col-xs3">
-          <img src="~/assets/static/img/home_img16.jpg">
-        </a>
-        <a href="javascript:void(0);" class="layui-col-xs6">
-          <img src="~/assets/static/img/home_img17.jpg">
-        </a>
-        <a href="javascript:void(0);" class="layui-col-xs3">
-          <img src="~/assets/static/img/home_img20.jpg">
-        </a>
-        <a href="javascript:void(0);" class="layui-col-xs3">
-          <img src="~/assets/static/img/home_img18.jpg">
-        </a>
-        <a href="javascript:void(0);" class="layui-col-xs3">
-          <img src="~/assets/static/img/home_img19.jpg">
-        </a>
-        <a href="javascript:void(0);" class="layui-col-xs3">
-          <img src="~/assets/static/img/home_img21.jpg">
-        </a>
-      </div>
+<!--      <div class="layui-row">-->
+<!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
+<!--          <img src="~/assets/static/img/home_img16.jpg">-->
+<!--        </a>-->
+<!--        <a href="javascript:void(0);" class="layui-col-xs6">-->
+<!--          <img src="~/assets/static/img/home_img17.jpg">-->
+<!--        </a>-->
+<!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
+<!--          <img src="~/assets/static/img/home_img20.jpg">-->
+<!--        </a>-->
+<!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
+<!--          <img src="~/assets/static/img/home_img18.jpg">-->
+<!--        </a>-->
+<!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
+<!--          <img src="~/assets/static/img/home_img19.jpg">-->
+<!--        </a>-->
+<!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
+<!--          <img src="~/assets/static/img/home_img21.jpg">-->
+<!--        </a>-->
+<!--      </div>-->
+
     </div>
   </div>
 
@@ -199,6 +132,8 @@
         banners: ['banner.jpg', 'banner_small.jpg'],
         category: [],
         recycle_goods:[],
+        activity:[],
+        donate:[],
         // 所有配置均为可选（同Swiper配置）
         swiperOption: {
           loop: true,
@@ -284,6 +219,29 @@
             alert("internet error!")
           }
         })
+      },
+      init_danate_goods(){
+        homeApi.get_donate().then(res => {
+          res = res.data;
+          if (res.success) {
+            this.donate = res.queryResult.list;
+          } else {
+            alert("internet error!")
+          }
+        })
+      },
+      init_activity(){
+        homeApi.get_activity().then(res => {
+          res = res.data;
+          if (res.success) {
+            this.activity = res.queryResult.list;
+            for(let i = 0; i < this.activity.length; i++){
+              this.activity[i].goodsPic.src = sysConfig.imgApi + this.activity[i].goodsPic.src
+            }
+          } else {
+            alert("internet error!")
+          }
+        })
       }
     },
     created() {
@@ -293,6 +251,10 @@
       this.init_category();
     //  查询回收物品信息
       this.init_recycle_goods();
+    //  捐赠物品
+      this.init_danate_goods();
+    //  查询优惠活动信息
+      this.init_activity();
     }
   }
 

@@ -5,16 +5,16 @@
       <div class="layui-container">
         <div class="house-nav">
         <span class="layui-breadcrumb visibility-unset">
-            <span v-if="user.name==='undefined'">
+            <span v-if="user.name === undefined">
               <router-link to="/register"><a>注册</a></router-link>
               <a class="margin-left-right10">|</a>
               <router-link to="/user/login"><a>登录</a></router-link>
               <a class="margin-left-right10">|</a>
-              <a href="http://wpa.qq.com/msgrd?v=3&uin=483966038&site=qq&menu=yes">在线客服</a>
+              <a href="http://wpa.qq.com/msgrd?v=3&uin=1150118968&site=qq&menu=yes">在线客服</a>
               <a class="margin-left-right10">|</a>
               <a href="https://www.zdyouxian.com">后台系统</a>
             </span>
-            <span v-if="user.name!=='undefined'">
+            <span v-if="user.name !== undefined">
               <a href="javascript:void(0);">用户</a>
               <a class="margin-left-right10">|</a>
               <a href="javascript:void(0);">我的订单</a>
@@ -43,15 +43,17 @@
           <div class="layui-input-inline">
             <input type="text" placeholder="搜索好物" class="layui-input"><i class="layui-icon layui-icon-house-find"></i>
           </div>
-          <a class="shop" href="usershop.html"><i class="layui-icon layui-icon-house-shop"></i><span class="layui-badge">1</span></a>
+          <a class="shop" href="/my_order"><i class="layui-icon layui-icon-house-shop"></i><span
+            class="layui-badge">1</span></a>
         </div>
         <ul class="layui-nav close">
-          <router-link to="/" tag="li"  class="layui-nav-item layui-this" active-class="active" exact><a>首页</a></router-link>
+          <router-link to="/" tag="li" class="layui-nav-item layui-this" active-class="active" exact><a>首页</a>
+          </router-link>
           <router-link to="/recycle" tag="li" class="layui-nav-item" active-class="active"><a>物品回收</a></router-link>
           <router-link to="/fix" class="layui-nav-item" tag="li" active-class="active"><a>物品寄修</a></router-link>
           <router-link to="/donate" class="layui-nav-item" tag="li" active-class="active"><a>爱心捐赠</a></router-link>
           <router-link to="/count" class="layui-nav-item" tag="li" active-class="active"><a>积分兑换</a></router-link>
-          <router-link to="/other" class="layui-nav-item" tag="li" active-class="active"><a>其他</a></router-link>
+          <router-link to="/more" class="layui-nav-item" tag="li" active-class="active"><a>更多</a></router-link>
         </ul>
         <button id="switch">
           <span></span><span class="second"></span><span class="third"></span>
@@ -69,21 +71,23 @@
           <span class="first"><i class="layui-icon layui-icon-house-shield"></i>7天无理由退换货</span>
           <span class="second"><i class="layui-icon layui-icon-house-car"></i>满99元全场包邮</span>
           <span class="third"><i class="layui-icon layui-icon-house-diamond"></i>100%品质保证</span>
-          <span class="last"><i class="layui-icon layui-icon-house-tel"></i>客服400-2888-966</span>
+          <span class="last"><i class="layui-icon layui-icon-house-tel"></i>电话：166****9614</span>
         </div>
-        <div class="about">
-          <span class="layui-breadcrumb visibility-unset" >
-            <a href="javascript:void(0);">关于我们</a>
+        <div class="about" >
+          <span class="layui-breadcrumb visibility-unset">
+            <a href="javascript:void(0);">关于我</a>
             <a class="margin-left-right10">|</a>
-            <a href="javascript:void(0);">帮助中心</a>
+            <a href="javascript:void(0);">帮助</a>
             <a class="margin-left-right10">|</a>
-            <a href="javascript:void(0);">售后服务</a>
+            <a href="javascript:void(0);">维修服务</a>
             <a class="margin-left-right10">|</a>
-            <a href="javascript:void(0);">配送服务</a>
+            <a href="javascript:void(0);">回收服务</a>
             <a class="margin-left-right10">|</a>
-            <a href="javascript:void(0);">关于货源</a>
+            <a href="javascript:void(0);">捐赠服务</a>
           </span>
-          <p>有闲版权所有 &copy; 2020-2200 </p>
+          <a href="https://beian.miit.gov.cn"><p><img src="~/assets/static/img/beian.png" alt="备案信息"> 备案号：津ICP备2021002625号-2</p>
+          </a>
+          <p>开发者：曹兆祺 版权所有 &copy; 2021-2022 </p>
         </div>
       </div>
     </div>
@@ -94,24 +98,26 @@
 <script>
   import '~/assets/layui/css/layui.css'
   import '~/assets/static/css/index.css'
-  import { getUser } from '@/utils/auth'
+  import {getUser} from '@/utils/auth'
+
   export default {
     data() {
       return {
-        user:{}
+        user: {}
       }
     },
     created() {
-      this.user= getUser();
+      this.user = getUser();
     }
   }
 </script>
 <style>
-  .margin-left-right10{
+  .margin-left-right10 {
     margin-left: 10px;
     margin-right: 10px;
   }
-  .visibility-unset{
+
+  .visibility-unset {
     visibility: unset
   }
 </style>
