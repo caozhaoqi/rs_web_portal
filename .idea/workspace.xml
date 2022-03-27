@@ -10,27 +10,27 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="update index.vue">
-      <change afterPath="$PROJECT_DIR$/assets/static/img/beian.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/assets/static/img/donate.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/count.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/count_count.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/donate.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/donate_detail.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/fix.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/fix_detail.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/more.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/my_order.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/order_details.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/recycle.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/recycle_detail.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/register.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/user_detail.vue" afterDir="false" />
+    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="home finish">
+      <change afterPath="$PROJECT_DIR$/components/common/bus.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/common/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/common/lt/Arr.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/common/lt/Base64.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/common/lt/Md5.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/common/lt/Time.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/common/lt/Url.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/common/lt/chenkinput.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/plugins/route.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/utils/utils.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/home.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/home.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/static/css/index.css" beforeDir="false" afterPath="$PROJECT_DIR$/assets/static/css/index.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/user.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/user.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/static/img/donate.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/static/img/donate.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/layouts/default.vue" beforeDir="false" afterPath="$PROJECT_DIR$/layouts/default.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/nuxt.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/nuxt.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/user/login.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/user/login.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/request.js" beforeDir="false" afterPath="$PROJECT_DIR$/utils/request.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,17 +56,23 @@
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/pages" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/components" />
     <property name="node.js.detected.package.eslint" value="true" />
+    <property name="node.js.detected.package.standard" value="true" />
     <property name="node.js.path.for.package.eslint" value="project" />
+    <property name="node.js.path.for.package.standard" value="project" />
     <property name="node.js.selected.package.eslint" value="(autodetect)" />
+    <property name="node.js.selected.package.standard" value="" />
     <property name="nodejs_package_manager_path" value="npm" />
     <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
+    <property name="ts.external.directory.path" value="D:\Program Files\JetBrains\WebStorm 2020.1\plugins\JavaScriptLanguage\jsLanguageServicesImpl\external" />
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="D:\Download\vue_portal-master\vue_portal-master\pages" />
+      <recent name="D:\Download\vue_portal-master\vue_portal-master\components" />
+      <recent name="D:\Download\vue_portal-master\vue_portal-master\utils" />
       <recent name="D:\Download\vue_portal-master\vue_portal-master\assets\static\img" />
+      <recent name="D:\Download\vue_portal-master\vue_portal-master\pages" />
     </key>
   </component>
   <component name="SvnConfiguration">
@@ -82,7 +88,10 @@
       <workItem from="1648010286062" duration="643000" />
       <workItem from="1648010938388" duration="9723000" />
       <workItem from="1648087852559" duration="12910000" />
-      <workItem from="1648176677881" duration="18897000" />
+      <workItem from="1648176677881" duration="23124000" />
+      <workItem from="1648278182055" duration="4437000" />
+      <workItem from="1648293582616" duration="11720000" />
+      <workItem from="1648347996909" duration="8065000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -105,7 +114,14 @@
       <option name="project" value="LOCAL" />
       <updated>1648136264662</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="home finish">
+      <created>1648200159272</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1648200159272</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -127,9 +143,22 @@
     <MESSAGE value="init commit" />
     <MESSAGE value="update" />
     <MESSAGE value="update index.vue" />
-    <option name="LAST_COMMIT_MESSAGE" value="update index.vue" />
+    <MESSAGE value="home finish" />
+    <option name="LAST_COMMIT_MESSAGE" value="home finish" />
   </component>
   <component name="WindowStateProjectService">
+    <state x="-1138" y="404" key="#ESLint" timestamp="1648304938095">
+      <screen x="-1920" y="0" width="1920" height="1032" />
+    </state>
+    <state x="-1138" y="404" key="#ESLint/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648304938095" />
+    <state x="-1296" y="200" key="#com.intellij.refactoring.safeDelete.UnsafeUsagesDialog" timestamp="1648306303615">
+      <screen x="-1920" y="0" width="1920" height="1032" />
+    </state>
+    <state x="-1296" y="200" key="#com.intellij.refactoring.safeDelete.UnsafeUsagesDialog/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648306303615" />
+    <state x="-1233" y="211" key="FileChooserDialogImpl" timestamp="1648352121936">
+      <screen x="-1920" y="0" width="1920" height="1032" />
+    </state>
+    <state x="-1233" y="211" key="FileChooserDialogImpl/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648352121936" />
     <state width="1894" height="263" key="GridCell.Tab.0.bottom" timestamp="1648010406677">
       <screen x="-1920" y="0" width="1920" height="1032" />
     </state>
@@ -150,10 +179,10 @@
       <screen x="-1920" y="0" width="1920" height="1032" />
     </state>
     <state x="-1591" y="73" key="SettingsEditor/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010928609" />
-    <state x="-1468" y="183" key="Vcs.Push.Dialog.v2" timestamp="1648136277561">
+    <state x="-1468" y="183" key="Vcs.Push.Dialog.v2" timestamp="1648200167517">
       <screen x="-1920" y="0" width="1920" height="1032" />
     </state>
-    <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648136277561" />
+    <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648200167517" />
     <state x="-1402" y="0" width="880" height="1030" key="search.everywhere.popup" timestamp="1648195291980">
       <screen x="-1920" y="0" width="1920" height="1032" />
     </state>

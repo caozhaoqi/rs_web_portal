@@ -5,7 +5,7 @@
       <div class="layui-container">
         <div class="house-nav">
         <span class="layui-breadcrumb visibility-unset">
-            <span v-if="user.name === undefined">
+            <span v-if="user.username === undefined">
               <router-link to="/register"><a>注册</a></router-link>
               <a class="margin-left-right10">|</a>
               <router-link to="/user/login"><a>登录</a></router-link>
@@ -14,8 +14,8 @@
               <a class="margin-left-right10">|</a>
               <a href="https://www.zdyouxian.com">后台系统</a>
             </span>
-            <span v-if="user.name !== undefined">
-              <a href="javascript:void(0);">用户</a>
+            <span v-if="user.username !== null">
+              <a href="javascript:void(0);">用户:{{user.username}},你好！</a>
               <a class="margin-left-right10">|</a>
               <a href="javascript:void(0);">我的订单</a>
               <a class="margin-left-right10">|</a>
@@ -99,6 +99,7 @@
   import '~/assets/layui/css/layui.css'
   import '~/assets/static/css/index.css'
   import {getUser} from '@/utils/auth'
+  import utilApi from '@/utils/utils'
 
   export default {
     data() {
@@ -108,6 +109,23 @@
     },
     created() {
       this.user = getUser();
+    },
+    mounted() {
+      this.refresh_user();
+    },
+    methods:{
+      refresh_user: function () {
+
+        let activeUser = utilApi.getActiveUser();
+        if (activeUser) {
+          // this.logined = true;
+          this.user = activeUser;
+          this.$router.push('/');
+        } else {
+          this.$router.push('/user/login');
+        }
+
+      },
     }
   }
 </script>

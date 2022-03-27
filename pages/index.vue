@@ -15,6 +15,7 @@
 
     <div class="layui-container">
       <div class="hot-cate">
+
         <p class="house-title">回收分类</p>
 
           <div class="layui-row">
@@ -24,8 +25,8 @@
               <a href="javascript:void(0);">
                 <img src="~/assets/static/img/164811221250732.png" style="margin-left: 15px">
 
-                <el-link type="danger" style="font-size: 24px; margin-left: 5px">{{banner.name}}</el-link>
-                <el-link type="success" style="margin-left: 5px">{{banner.points}}积分</el-link>
+                <el-link type="danger" style="font-size: 24px; margin-left: 15px">{{banner.name}}</el-link>
+                <el-link type="success" style="margin-left: 15px">{{banner.points}}积分</el-link>
 
 
               </a>
@@ -62,16 +63,7 @@
       </div>
       <div class="hot-sell">
         <p class="house-title">物品寄修<a href="">更多 &gt;</a></p>
-<!--        <div class="layui-row" >-->
-<!--          <div class="layui-col-space20" style="margin-bottom: 30px;text-align: center" v-for="(banner,i) in donate" :key="i">-->
-<!--            <a href="javascript:void(0);" class="layui-col-xs3 text" >-->
-<!--              <div><img src="~/assets/static/img/donate.png"></div>-->
-<!--              <p >{{banner.name}}</p>-->
-<!--              &lt;!&ndash;            <p class="price">￥200</p>&ndash;&gt;-->
-<!--            </a>-->
-<!--          </div>-->
-<!--        </div>-->
-        <el-steps :active="0" align-center style="margin-top: 20px">
+        <el-steps :active="0" align-center style="margin-top: 30px; margin-bottom: 30px">
           <el-step title="步骤一：注册并登录" description="注册并登录网站"></el-step>
           <el-step title="步骤二：填写需维修物品信息" description="输入需要维修的物品信息并确认"></el-step>
           <el-step title="步骤三：选择维修方式" description="选择维修方式"></el-step>
@@ -126,6 +118,7 @@
 <script>
   import homeApi from '@/api/home'
   import sysConfig  from '@/utils/sysConfig'
+  import utilApi from '@/utils/utils'
   export default {
     data() {
       return {
@@ -133,6 +126,7 @@
         category: [],
         recycle_goods:[],
         activity:[],
+        user:{},
         donate:[],
         // 所有配置均为可选（同Swiper配置）
         swiperOption: {
@@ -178,7 +172,22 @@
       //同时notNextTick必须为true
       return this.$refs.swiperBox.swiper
     },
+    mounted() {
+      this.refresh_user()
+    },
     methods: {
+      refresh_user: function () {
+
+        let activeUser = utilApi.getActiveUser();
+        if (activeUser) {
+          // this.logined = true;
+          this.user = activeUser;
+          this.$router.push('/');
+        } else {
+          this.$router.push('/user/login');
+        }
+
+      },
       stopSwiper() {
         this.swiper.autoplay.stop()
       },
@@ -187,7 +196,7 @@
       },
       init_banner() {
         homeApi.get_banner().then(res => {
-          res = res.data;
+
           if (res.success) {
             this.banners = res.queryResult.list;
           } else {
@@ -198,7 +207,7 @@
       },
       init_category() {
         homeApi.get_recycle_goods_category().then(res => {
-          res = res.data;
+
           if (res.success) {
             this.category = res.queryResult.list;
           } else {
@@ -208,7 +217,7 @@
       },
       init_recycle_goods(){
         homeApi.get_recycle_goods().then(res => {
-          res = res.data;
+
           if (res.success) {
 
             this.recycle_goods = res.queryResult.list;
@@ -222,7 +231,7 @@
       },
       init_danate_goods(){
         homeApi.get_donate().then(res => {
-          res = res.data;
+
           if (res.success) {
             this.donate = res.queryResult.list;
           } else {
@@ -232,7 +241,7 @@
       },
       init_activity(){
         homeApi.get_activity().then(res => {
-          res = res.data;
+
           if (res.success) {
             this.activity = res.queryResult.list;
             for(let i = 0; i < this.activity.length; i++){

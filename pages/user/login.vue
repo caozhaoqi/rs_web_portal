@@ -6,7 +6,7 @@
 
       <div class="layui-input-block login">
         <i class="layui-icon layui-icon-username"></i>
-        <input type="text" required lay-verify="required" v-model="pojo.mobile" placeholder="请输入手机号码" class="layui-input">
+        <input type="text" required lay-verify="required" v-model="pojo.username" placeholder="请输入用户名" class="layui-input">
       </div>
 
       <div class="layui-input-block login">
@@ -26,30 +26,51 @@
 
 <script>
   import userApi from '@/api/user'
-  import { setUser } from '@/utils/auth'
+  import utilApi from '@/utils/utils';
   export default {
     data(){
       return {
         pojo: {
-          "loginType":"PC",
-          "deviceInfor":"LENOVO-PC"
-        }
+          username: '',
+          password: ''
+        },
+        returnUrl: ''
       }
     },
+    mounted() {
+      this.refresh_user();
+    },
     methods: {
+      refresh_user: function () {
+
+          let activeUser = utilApi.getActiveUser();
+          if (activeUser) {
+            // this.logined = true;
+            this.user = activeUser;
+            this.$router.push('/');
+          } else {
+            this.$router.push('/user/login');
+          }
+
+      },
       login(){
-        userApi.login( this.pojo ).then(res => {
-          if(res.data.flag){
+        userApi.userlogin( this.pojo ).then(res => {
+          console.log(res)
+          if(res.success){
             this.$message({
               message: '登录成功',
               type: 'success'
             })
             //保存用户信息
-            setUser(res.data.data.token, res.data.data.name, res.data.data.avatar)
+            utilApi.setCookie("uid",res.token)
             this.pojo={}
+            // console.log(res)
+
+              window.location = '/'
+
           }else{
             this.$message({
-              message: res.data.msg,
+              message: res.msg,
               type: 'error'
             })
           }

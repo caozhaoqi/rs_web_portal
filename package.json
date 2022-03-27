@@ -14,12 +14,16 @@
   },
   "dependencies": {
     "@gauseen/nuxt-proxy": "^1.0.1",
+    "Base64": "^1.1.0",
     "axios": "^0.19.2",
+    "cookie-universal-nuxt": "^2.1.5",
     "element-ui": "^2.13.2",
     "js-cookie": "^2.2.1",
+    "jwt-decode": "^3.1.2",
     "nuxt": "^2.0.0",
     "swiper": "^5.4.5",
-    "vue-awesome-swiper": "^4.1.1"
+    "vue-awesome-swiper": "^4.1.1",
+    "vuex-persistedstate": "^4.1.0"
   },
   "devDependencies": {
     "babel-eslint": "^10.0.1",

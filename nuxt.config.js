@@ -40,7 +40,9 @@ module.exports = {
   * */
   plugins: [
     { src: '~plugins/element-ui.js', ssr: false },
-    { src: "~/plugins/vue-swiper.js", ssr: false }
+    { src: "~/plugins/vue-swiper.js", ssr: false },
+    { src: '@/plugins/route', ssr: false}
+
   ],
   /*
   * 引入插件的css
@@ -53,7 +55,8 @@ module.exports = {
   * 跨域代理插件
   * */
   modules: [
-    '@gauseen/nuxt-proxy'
+    '@gauseen/nuxt-proxy',
+    'cookie-universal-nuxt'
   ],
   /**
    * 拦截请求，并代理到目标地址
