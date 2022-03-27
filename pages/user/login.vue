@@ -38,24 +38,11 @@
       }
     },
     mounted() {
-      this.refresh_user();
     },
     methods: {
-      refresh_user: function () {
-
-          let activeUser = utilApi.getActiveUser();
-          if (activeUser) {
-            // this.logined = true;
-            this.user = activeUser;
-            this.$router.push('/');
-          } else {
-            this.$router.push('/user/login');
-          }
-
-      },
       login(){
         userApi.userlogin( this.pojo ).then(res => {
-          console.log(res)
+          // console.log(res)
           if(res.success){
             this.$message({
               message: '登录成功',

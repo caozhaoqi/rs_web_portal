@@ -14,12 +14,12 @@
               <a class="margin-left-right10">|</a>
               <a href="https://www.zdyouxian.com">后台系统</a>
             </span>
-            <span v-if="user.username !== null">
+            <span v-if="user.username !== undefined">
               <a href="javascript:void(0);">用户:{{user.username}},你好！</a>
               <a class="margin-left-right10">|</a>
               <a href="javascript:void(0);">我的订单</a>
               <a class="margin-left-right10">|</a>
-              <a href="javascript:void(0);">退出</a>
+              <router-link to="/user/logout"><a href="javascript:void(0);">退出</a></router-link>
               <a class="margin-left-right10">|</a>
               <a href="http://wpa.qq.com/msgrd?v=3&uin=483966038&site=qq&menu=yes">在线客服</a>
               <a class="margin-left-right10">|</a>
@@ -122,8 +122,10 @@
           this.user = activeUser;
           this.$router.push('/');
         } else {
-          this.$router.push('/user/login');
+          // this.$router.push('/user/login');
+          console.log("您尚未登录！")
         }
+
 
       },
     }

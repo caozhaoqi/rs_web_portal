@@ -26,7 +26,7 @@ export default ({ app, store }) => {
       userApi.jwt().then((res) => {
         if (res.success) {
           let jwt = res.jwt;
-          console.log(jwt+"sssss")
+          // console.log(jwt+"sssss")
           utilApi.jwtparse(jwt);
           let activeUser = utilApi.getActiveUser();
           // console.log(activeUser);

@@ -110,7 +110,7 @@ export default {
     getSession: function (key) {
         return sessionStorage.getItem(key);
     },
-    setSession: function (key, value) {
+      setSession: function (key, value) {
         return sessionStorage.setItem(key, value);
     },
     checkAuthorities: function (router, permission) {

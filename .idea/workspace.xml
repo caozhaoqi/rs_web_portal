@@ -10,27 +10,96 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="home finish">
-      <change afterPath="$PROJECT_DIR$/components/common/bus.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/common/index.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/common/lt/Arr.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/common/lt/Base64.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/common/lt/Md5.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/common/lt/Time.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/common/lt/Url.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/common/lt/chenkinput.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/plugins/route.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/utils/utils.js" afterDir="false" />
+    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="login  api finish">
+      <change afterPath="$PROJECT_DIR$/api/register.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/css/page-learing-note-release-success.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/add.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-banner.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-bg.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-favicon.ico" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-icoGather.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-login_img.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-logo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-logoIco.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-myImg.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-personalIco.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-play.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-scorbg.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-setIco.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-star-show.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-star.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-starGrey.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-starGreya.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-stara.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-temp1.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-timg.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-vid.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/asset-video.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/nonepic.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/page-1.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/page-labIco.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/page-payIco.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/page-regIco.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/page-register_img.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/page-step2013.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/page-success.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/page-timg.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/page-topIco.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/page-verif.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/small.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-1.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-2.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-3.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-4.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-5.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-GradeA.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-GradeB.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-GradeC.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-banner1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-banner3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-bannerA.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-bannerB.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-bannerBg.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-btnBg.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-c.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-codeico.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-dem.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-demo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-demo1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-demo2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-demo3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-demo4.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-hotIco.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-icoGather.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-icon0.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-ind-left.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-ind-left1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-ind-top.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-ind-top1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-learNumIco.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-myImg.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-popbg.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-scorbg.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-teach-adv.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-text.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-timg.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-titBg.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-topBg.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-video.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-video.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/static/img/widget-watermark.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/pages/user/logout.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/user.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/user.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/static/img/donate.png" beforeDir="false" afterPath="$PROJECT_DIR$/assets/static/img/donate.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/static/css/register.css" beforeDir="false" afterPath="$PROJECT_DIR$/assets/static/css/register.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/layouts/default.vue" beforeDir="false" afterPath="$PROJECT_DIR$/layouts/default.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/nuxt.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/nuxt.config.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/index.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/register.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/register.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/user/login.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/user/login.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/request.js" beforeDir="false" afterPath="$PROJECT_DIR$/utils/request.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/plugins/route.js" beforeDir="false" afterPath="$PROJECT_DIR$/plugins/route.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/utils.js" beforeDir="false" afterPath="$PROJECT_DIR$/utils/utils.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,7 +125,7 @@
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/components" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/api" />
     <property name="node.js.detected.package.eslint" value="true" />
     <property name="node.js.detected.package.standard" value="true" />
     <property name="node.js.path.for.package.eslint" value="project" />
@@ -69,10 +138,11 @@
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Download\vue_portal-master\vue_portal-master\api" />
+      <recent name="D:\Download\vue_portal-master\vue_portal-master\assets\static\img" />
+      <recent name="D:\Download\vue_portal-master\vue_portal-master\pages\user" />
       <recent name="D:\Download\vue_portal-master\vue_portal-master\components" />
       <recent name="D:\Download\vue_portal-master\vue_portal-master\utils" />
-      <recent name="D:\Download\vue_portal-master\vue_portal-master\assets\static\img" />
-      <recent name="D:\Download\vue_portal-master\vue_portal-master\pages" />
     </key>
   </component>
   <component name="SvnConfiguration">
@@ -91,7 +161,7 @@
       <workItem from="1648176677881" duration="23124000" />
       <workItem from="1648278182055" duration="4437000" />
       <workItem from="1648293582616" duration="11720000" />
-      <workItem from="1648347996909" duration="8065000" />
+      <workItem from="1648347996909" duration="19826000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -121,7 +191,14 @@
       <option name="project" value="LOCAL" />
       <updated>1648200159272</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="login  api finish">
+      <created>1648356916139</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1648356916139</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -144,7 +221,8 @@
     <MESSAGE value="update" />
     <MESSAGE value="update index.vue" />
     <MESSAGE value="home finish" />
-    <option name="LAST_COMMIT_MESSAGE" value="home finish" />
+    <MESSAGE value="login  api finish" />
+    <option name="LAST_COMMIT_MESSAGE" value="login  api finish" />
   </component>
   <component name="WindowStateProjectService">
     <state x="-1138" y="404" key="#ESLint" timestamp="1648304938095">
@@ -179,13 +257,13 @@
       <screen x="-1920" y="0" width="1920" height="1032" />
     </state>
     <state x="-1591" y="73" key="SettingsEditor/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010928609" />
-    <state x="-1468" y="183" key="Vcs.Push.Dialog.v2" timestamp="1648200167517">
+    <state x="-1468" y="183" key="Vcs.Push.Dialog.v2" timestamp="1648356926970">
       <screen x="-1920" y="0" width="1920" height="1032" />
     </state>
-    <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648200167517" />
-    <state x="-1402" y="0" width="880" height="1030" key="search.everywhere.popup" timestamp="1648195291980">
+    <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648356926970" />
+    <state x="-1402" y="0" width="880" height="1030" key="search.everywhere.popup" timestamp="1648360597114">
       <screen x="-1920" y="0" width="1920" height="1032" />
     </state>
-    <state x="-1402" y="0" width="880" height="1030" key="search.everywhere.popup/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648195291980" />
+    <state x="-1402" y="0" width="880" height="1030" key="search.everywhere.popup/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648360597114" />
   </component>
 </project>

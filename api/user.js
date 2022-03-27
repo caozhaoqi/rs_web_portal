@@ -31,13 +31,12 @@ export default{
     return request({
       url: `/${api_group}/${api_name}/userlogout`,
       method: 'post',
-      data:user
     })
   },
   /*
-* 用注册
+* 用注册let addUser = '/api/users/adduser'
 * */
-  register(){
+  register(user){
     return request({
       url: `/${api_group}/${api_name}/regist`,
       method: 'post',

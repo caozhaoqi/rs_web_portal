@@ -184,7 +184,8 @@
           this.user = activeUser;
           this.$router.push('/');
         } else {
-          this.$router.push('/user/login');
+          // this.$router.push('/user/login');
+          console.log("您尚未登录！")
         }
 
       },
