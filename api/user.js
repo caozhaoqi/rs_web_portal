@@ -32,15 +32,5 @@ export default{
       url: `/${api_group}/${api_name}/userlogout`,
       method: 'post',
     })
-  },
-  /*
-* 用注册let addUser = '/api/users/adduser'
-* */
-  register(user){
-    return request({
-      url: `/${api_group}/${api_name}/regist`,
-      method: 'post',
-      data:user
-    })
   }
 }

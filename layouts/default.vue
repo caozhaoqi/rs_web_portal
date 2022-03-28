@@ -15,15 +15,19 @@
               <a href="https://www.zdyouxian.com">后台系统</a>
             </span>
             <span v-if="user.username !== undefined">
-              <a href="javascript:void(0);">用户:{{user.username}},你好！</a>
+              <router-link to="/my_msg"> <a href="javascript:void(0);">用户:{{user.username}},你好！</a></router-link>
               <a class="margin-left-right10">|</a>
               <a href="javascript:void(0);">我的订单</a>
               <a class="margin-left-right10">|</a>
               <router-link to="/user/logout"><a href="javascript:void(0);">退出</a></router-link>
               <a class="margin-left-right10">|</a>
               <a href="http://wpa.qq.com/msgrd?v=3&uin=483966038&site=qq&menu=yes">在线客服</a>
+<!--                 <a class="margin-left-right10">|</a>-->
+<!--              <router-link to="/ShopCart"><a href="javascript:void(0);">购物车</a></router-link>-->
+
               <a class="margin-left-right10">|</a>
               <a href="https://www.zdyouxian.com">后台系统</a>
+
             </span>
           </span>
           <span class="layui-breadcrumb house-breadcrumb-icon" style="visibility: unset">
@@ -43,8 +47,8 @@
           <div class="layui-input-inline">
             <input type="text" placeholder="搜索好物" class="layui-input"><i class="layui-icon layui-icon-house-find"></i>
           </div>
-          <a class="shop" href="/my_order"><i class="layui-icon layui-icon-house-shop"></i><span
-            class="layui-badge">1</span></a>
+          <router-link to="/ShopCart"> <a class="shop"><i class="layui-icon layui-icon-house-shop"></i><span
+            class="layui-badge">1</span></a></router-link>
         </div>
         <ul class="layui-nav close">
           <router-link to="/" tag="li" class="layui-nav-item layui-this" active-class="active" exact><a>首页</a>
@@ -73,7 +77,7 @@
           <span class="third"><i class="layui-icon layui-icon-house-diamond"></i>100%品质保证</span>
           <span class="last"><i class="layui-icon layui-icon-house-tel"></i>电话：166****9614</span>
         </div>
-        <div class="about" >
+        <div class="about">
           <span class="layui-breadcrumb visibility-unset">
             <a href="javascript:void(0);">关于我</a>
             <a class="margin-left-right10">|</a>
@@ -85,7 +89,8 @@
             <a class="margin-left-right10">|</a>
             <a href="javascript:void(0);">捐赠服务</a>
           </span>
-          <a href="https://beian.miit.gov.cn"><p><img src="~/assets/static/img/beian.png" alt="备案信息"> 备案号：津ICP备2021002625号-2</p>
+          <a href="https://beian.miit.gov.cn"><p><img src="~/assets/static/img/beian.png" alt="备案信息">
+            备案号：津ICP备2021002625号-2</p>
           </a>
           <p>开发者：曹兆祺 版权所有 &copy; 2021-2022 </p>
         </div>
@@ -108,19 +113,19 @@
       }
     },
     created() {
-      this.user = getUser();
+      // this.user = getUser();
     },
     mounted() {
       this.refresh_user();
     },
-    methods:{
+    methods: {
       refresh_user: function () {
 
         let activeUser = utilApi.getActiveUser();
         if (activeUser) {
           // this.logined = true;
           this.user = activeUser;
-          this.$router.push('/');
+          // this.$router.push('/');
         } else {
           // this.$router.push('/user/login');
           console.log("您尚未登录！")

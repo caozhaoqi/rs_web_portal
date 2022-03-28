@@ -40,7 +40,7 @@
         <div class="layui-row" >
           <div class="layui-col-xs4 cateFir cate" style="margin-bottom: 30px;text-align: center" v-for="(banner,i) in recycle_goods" :key="i">
           <a href="javascript:void(0);">
-            <div><img :src="banner.goodsPic.src" width="200px" height="250px"></div>
+            <div><img :src="banner.goodsPic.src" width="200px" height="250px" @click="recycle_goods_click(banner.id)"></div>
             <p style="margin-top: 20px">商品名：{{banner.goods_name}}</p>
             <p class="price"  style="margin-top: 5px; color: red">￥：{{banner.single_price}} 元</p>
             <p class="old-price"  style="margin-top: 5px">原价：￥：{{banner.old_price}} 元</p>
@@ -54,7 +54,7 @@
         <div class="layui-row" >
           <div class="layui-col-space20" style="margin-bottom: 30px;text-align: center" v-for="(banner,i) in donate" :key="i">
           <a href="javascript:void(0);" class="layui-col-xs3 text" >
-            <div><img src="~/assets/static/img/donate.png"></div>
+            <div><img src="~/assets/static/img/donate.png" @click="donate_click(banner.id)"></div>
             <p >{{banner.name}}</p>
 <!--            <p class="price">￥200</p>-->
           </a>
@@ -80,7 +80,7 @@
         <p class="house-title">优惠活动<a href="">更多活动 &gt;</a></p>
         <div class="layui-row layui-col-space25">
           <a href="javascript:void(0);" class="layui-col-xs3 text" v-for="(banner,i) in activity" :key="i">
-            <div><img :src="banner.goodsPic.src"></div>
+            <div><img :src="banner.goodsPic.src" @click="activity_click(banner.id)"></div>
             <p>{{banner.activity_name}}</p>
 <!--            <p  style="word-wrap:break-word;">{{banner.time}}</p>-->
           </a>
@@ -176,13 +176,37 @@
       this.refresh_user()
     },
     methods: {
+      activity_click(id) {
+        this.$router.push({
+          name: 'activity_detail',
+          params: {
+            id: id
+          }
+        })
+      },
+      donate_click(id) {
+        this.$router.push({
+          name: 'donate_detail',
+          params: {
+            id: id
+          }
+        })
+      },
+      recycle_goods_click(id){
+        this.$router.push({
+          name: 'recycle_detail',
+          params: {
+            id: id
+          }
+        })
+      },
       refresh_user: function () {
 
         let activeUser = utilApi.getActiveUser();
         if (activeUser) {
           // this.logined = true;
           this.user = activeUser;
-          this.$router.push('/');
+          // this.$router.push('/');
         } else {
           // this.$router.push('/user/login');
           console.log("您尚未登录！")

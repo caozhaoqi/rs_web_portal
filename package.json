@@ -1,7 +1,7 @@
 {
   "name": "best-shop-portal",
   "version": "1.0.0",
-  "description": "中德有闲门户网站前台",
+  "description": "中德有闲门户",
   "author": "nike",
   "private": true,
   "scripts": {
@@ -20,7 +20,9 @@
     "element-ui": "^2.13.2",
     "js-cookie": "^2.2.1",
     "jwt-decode": "^3.1.2",
+    "node-sass": "^7.0.1",
     "nuxt": "^2.0.0",
+    "sass-loader": "7.0.3",
     "swiper": "^5.4.5",
     "vue-awesome-swiper": "^4.1.1",
     "vuex-persistedstate": "^4.1.0"

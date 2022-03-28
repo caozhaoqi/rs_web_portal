@@ -9,7 +9,7 @@
         <input type="phone" required lay-verify="required" v-model="user.phone" placeholder="请输入手机号码" class="layui-input">
       </div>
       <div class="layui-input-block login">
-        <i class="layui-icon layui-icon-note"></i>
+        <i class="layui-icon layui-icon-email"></i>
         <input type="text" required lay-verify="required" v-model="user.email" placeholder="请输入邮件号码" class="layui-input">
       </div>
 
