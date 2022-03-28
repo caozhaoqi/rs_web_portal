@@ -1,6 +1,6 @@
-# vue-portal
+# zdyouxian_shop_web
 
-> 最好的商城门户网站前台脚手架
+> 中德有闲商城门户项目
 
 ## 搭建步骤
 
@@ -19,9 +19,33 @@ $ npm start
 $ npm run generate
 ```
 
-## 脚手架集成插件
-目前脚手架里面已经集成了 element-ui 、axios、@gauseen/nuxt-proxy、vue-awesome-swiper 插件
+## 主要功能
+### 基本登陆注册
+### 二手物品发布
+### 二手物品购买
+### 物品线上急修
+### 物品捐赠
+### 积分兑换物品
+### 友链
+### 其他功能
 
-脚手架已经把 best-shop-portal 的首页、登录实现
+## 主要技术栈
+### nuxt.js
+### element ui
+### layui
+### cookie-universal-nuxt
+### vue.js
+### axio.js
+### VueAwesomeSwiper
+### api
+### nuxt-proxy
+### 其他
 
-小伙伴们可以根据教程继续余下的开发！！！
+## 管理端
+https://gitee.com/caozhaoqi/rs-admin-manage
+## app端
+https://gitee.com/caozhaoqi/recycle-shop
+## 服务端
+https://gitee.com/caozhaoqi/recycle-server
+## 门户
+https://gitee.com/caozhaoqi/rs_web_portal
