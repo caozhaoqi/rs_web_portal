@@ -10,9 +10,12 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="add my_msg.vue&#10;add ShopCart.vue&#10;add activity_detail.vue&#10;update default.vue&#10;update index.vue&#10;other update &#10;fix bugs">
+    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="add README.md">
+      <change afterPath="$PROJECT_DIR$/api/order.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/ShopCart.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/ShopCart.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/recycle_detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/recycle_detail.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,7 +42,7 @@
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/pages" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/api" />
     <property name="node.js.detected.package.eslint" value="true" />
     <property name="node.js.detected.package.standard" value="true" />
     <property name="node.js.path.for.package.eslint" value="project" />
@@ -47,13 +50,13 @@
     <property name="node.js.selected.package.eslint" value="(autodetect)" />
     <property name="node.js.selected.package.standard" value="" />
     <property name="nodejs_package_manager_path" value="npm" />
-    <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
+    <property name="settings.editor.selected.configurable" value="vcs.Git" />
     <property name="ts.external.directory.path" value="D:\Program Files\JetBrains\WebStorm 2020.1\plugins\JavaScriptLanguage\jsLanguageServicesImpl\external" />
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="D:\Download\vue_portal-master\vue_portal-master\pages" />
       <recent name="D:\Download\vue_portal-master\vue_portal-master\api" />
+      <recent name="D:\Download\vue_portal-master\vue_portal-master\pages" />
       <recent name="D:\Download\vue_portal-master\vue_portal-master\assets\static\img" />
       <recent name="D:\Download\vue_portal-master\vue_portal-master\pages\user" />
       <recent name="D:\Download\vue_portal-master\vue_portal-master\components" />
@@ -76,7 +79,9 @@
       <workItem from="1648278182055" duration="4437000" />
       <workItem from="1648293582616" duration="11720000" />
       <workItem from="1648347996909" duration="20221000" />
-      <workItem from="1648429637338" duration="16196000" />
+      <workItem from="1648429637338" duration="16842000" />
+      <workItem from="1648524658779" duration="4420000" />
+      <workItem from="1648541171839" duration="4125000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -127,7 +132,14 @@
       <option name="project" value="LOCAL" />
       <updated>1648461188069</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="add README.md">
+      <created>1648462991715</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1648462991715</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -153,7 +165,8 @@
     <MESSAGE value="login  api finish" />
     <MESSAGE value="register  api finish" />
     <MESSAGE value="add my_msg.vue&#10;add ShopCart.vue&#10;add activity_detail.vue&#10;update default.vue&#10;update index.vue&#10;other update &#10;fix bugs" />
-    <option name="LAST_COMMIT_MESSAGE" value="add my_msg.vue&#10;add ShopCart.vue&#10;add activity_detail.vue&#10;update default.vue&#10;update index.vue&#10;other update &#10;fix bugs" />
+    <MESSAGE value="add README.md" />
+    <option name="LAST_COMMIT_MESSAGE" value="add README.md" />
   </component>
   <component name="WindowStateProjectService">
     <state x="-1138" y="404" key="#ESLint" timestamp="1648304938095">
@@ -188,18 +201,24 @@
     </state>
     <state width="1894" height="263" key="GridCell.Tab.0.right/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010406677" />
     <state width="1227" height="144" key="GridCell.Tab.0.right/0.0.1280.672@0.0.1280.672" timestamp="1648454493755" />
-    <state x="-1591" y="73" key="SettingsEditor" timestamp="1648010928609">
-      <screen x="-1920" y="0" width="1920" height="1032" />
+    <state x="20" y="0" key="SettingsEditor" timestamp="1648538709383">
+      <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1591" y="73" key="SettingsEditor/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010928609" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648461194915">
+    <state x="20" y="0" key="SettingsEditor/0.0.1280.672@0.0.1280.672" timestamp="1648538709383" />
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648462997252">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648382771583" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648461194915" />
-    <state x="-1402" y="0" width="880" height="1030" key="search.everywhere.popup" timestamp="1648360597114">
-      <screen x="-1920" y="0" width="1920" height="1032" />
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648462997252" />
+    <state x="213" y="145" key="run.anything.popup" timestamp="1648542862050">
+      <screen x="0" y="0" width="1280" height="672" />
+    </state>
+    <state x="213" y="145" key="run.anything.popup/0.0.1280.672@0.0.1280.672" timestamp="1648542862050" />
+    <state x="345" y="0" width="882" height="671" key="search.everywhere.popup" timestamp="1648538031293">
+      <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1402" y="0" width="880" height="1030" key="search.everywhere.popup/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648360597114" />
+    <state x="345" y="0" width="882" height="671" key="search.everywhere.popup/0.0.1280.672@0.0.1280.672" timestamp="1648538031293" />
   </component>
 </project>

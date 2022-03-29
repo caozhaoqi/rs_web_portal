@@ -99,6 +99,9 @@
   </div>
 </template>
 <script>
+  import shop_cart_api from '@/api/order';
+  import utilApi from '@/utils/utils'
+  import order from "../api/order";
   export default {
     data() {
       return {
@@ -165,8 +168,18 @@
         select_lines: 0,
         currentPage: 1, // 当前页码
         total: 20, // 总条数
-        pageSize: 5, // 每页的数据条数
+        pageSize: 5, // 每页的数据条数,
+        query:{
+          user_id:''
+        }
       }
+    },
+    mounted() {
+      //  拉取购物车数据
+      //获取用户id
+      this.query.user_id = '1';
+
+this.init_data();
     },
     methods: {
       //解决触发两次handleSelectionChange
@@ -182,10 +195,6 @@
         // this.select_lines = this.multipleSelection.length;
         console.log(this.multipleSelection.length);
       },
-      // 清空选择的值
-      clearSelect() {
-        this.$refs.buyerTable.clearSelection()
-      },
       //改变每页显示记录的条数
       handleSizeChange(val) {
         console.log(`每页 ${val} 条`);
@@ -196,81 +205,28 @@
         console.log(`当前页: ${val}`);
         this.currentPage = val;
       },
-      //编辑按钮
-      handleEdit(index, row) {
-        console.log(index, row);
-      },
-      //删除按钮
-      handleDelete(index, row) {
-        console.log(index, row);
-      },
       //获取图片路径
       getImgUrl(row){
         console.log(row);
         // console.log(row.img);
         // return row.img;
       },
-      //页面跳转事件
-      changePage(path) {
-        var pathNow = this.$route.path;
-        var pathSplit = pathNow.split("/");
-        var nameNow = pathSplit[pathSplit.length - 1];
-        if (path == "Index") {
-          console.log(pathSplit);
-          console.log(nameNow);
-          console.log('/Index/' + nameNow);
-          this.$router.push('/Index/' + nameNow);
-        } else if (path == "ShopCart") {
-          console.log('/ShopCart/' + nameNow)
-          this.$router.push('/ShopCart/' + nameNow);
-        } else if (path == "Favorites") {
-          console.log('/Favorites/' + nameNow)
-          this.$router.push('/Favorites/' + nameNow);
-        } else if (path == "PerCenter"){
-          console.log('/PerCenter/' + nameNow)
-          this.$router.push('/PerCenter/' + nameNow);
-        }else if (path == "exit"){
-          console.log('/PerCenter/' + nameNow)
-          this.$router.push('/login');
-        }
-      },
-      tableRowClassName({
-                          row,
-                          rowIndex
-                        }) {
-        if (rowIndex === 0) {
-          return 'th';
-        }
-        return '';
-      },
-      switchChange() {
-        this.istag = !this.istag;
-      },
-      current_change: function(currentPage) {
-        this.currentPage = currentPage;
-      },
       created: function() {
         this.total = this.tableData.length;
+
       },
-      // // 获取购物车列表（这个要在created里面调用）
-      // async getCartList() {
-      // 	const {
-      // 		data: res
-      // 	} = await this.$http.get(getCartListUrl)
-      // 	if (res.code !== 200) return this.$message.error(res.msg)
-      // 	this.cartList = res.data.list
-      // 	this.cartList.forEach(item => {
-      // 		// 因为后台接口返回的商品SKU是对象的格式，我们取它的值，然后重新赋值使用
-      // 		if (item.skuJson) {
-      // 			item.sku = []
-      // 			for (let i in item.skuJson) {
-      // 				item.sku.push(item.skuJson[i])
-      // 			}
-      // 			item.sku = item.sku.join('，')
-      // 		}
-      // 	})
-      // },
-      // 购物车选择事件（elemenUI表格勾选保存的值）
+      init_data(){
+        shop_cart_api.findshopcartlist(this.currentPage.this.pageSize,this.query).then(res => {
+          if (res.success){
+            this.cartList = res.queryResult.list;
+            for(let i = 0; i < this.cartList.length ; i++){
+              this.cartList[i].img = utilApi.imgApi + this.cartList[i].img;
+            }
+          }else {
+            alert("错误！")
+          }
+        })
+      },
       cartSelectionChange(val) {
         this.multipleSelection = val;
       },
@@ -300,7 +256,14 @@
           cancelButtonText: '取消',
           type: 'warning'
         }).then(async () => {
-          // 这里调用接口删除的方法
+          // 这里调用接口删除的方法、
+          order.delshopcart(row.id).then(res => {
+            if (res.success){
+              alert("成功！")
+            }else {
+              alert("失败！")
+            }
+          })
         }).catch((e) => {
           console.log(e)
           this.$message.info('已取消删除')
