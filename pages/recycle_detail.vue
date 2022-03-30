@@ -1,134 +1,40 @@
 <template>
 
-  <div class="layui-fulid" id="house-login">
-    <div v-if="singleProduct">
-    <div class="tags-bar">
-      <a href="/home.html" target="_blank" class="tag">首页</a>
-      <x-icon name="next" class="icon"></x-icon>
-      <a href="/home.html#/category?tab=all" target="_blank" class="tag">全部</a>
-      <x-icon name="next" class="icon"></x-icon>
-      <a href="/home.html#/category?tab=male" target="_blank" class="tag" v-if="singleProduct.category==='male'">男士</a>
-      <a href="/home.html#/category?tab=female" target="_blank" class="tag" v-if="singleProduct.category==='female'">女士</a>
-      <x-icon name="next" class="icon"></x-icon>
-      <a href="javascript:0;" class="tag">{{singleProduct.name}}</a>
-    </div>
-    <div class="content">
-      <div class="imgs">
-        <div class="show-img" ref="showImg">
-          <img :src="singleProduct.main_image" v-if="currentImg==='main'">
-          <img :src="singleProduct.sub_image" v-if="currentImg==='sub'">
-        </div>
-        <div class="focus-img">
-          <div class="cover" @mouseenter="currentImg='main'" :class="{active:currentImg==='main'}">
-            <img :src="singleProduct.main_image">
-          </div>
-          <div class="feature" @mouseenter="currentImg='sub'" :class="{active:currentImg==='sub'}">
-            <img :src="singleProduct.sub_image">
-          </div>
-        </div>
-      </div>
-      <div class="goods-wrapper">
-        <div class="goods-info">
-          <div class="title">
-            <h2 class="main-title">{{singleProduct.title}}</h2>
-            <h4 class="sub-title">品牌授权 正品保障 急速物流</h4>
-          </div>
-          <div class="goods-price">
-            <div v-if="singleProduct.discount<singleProduct.price">
-              <div class="origin-price">
-                <span class="label w3">参考价</span><span>￥{{singleProduct.price}}.00</span>
-              </div>
-              <div class="price">
-                <span class="label w3">优惠价</span><span>￥</span><span class="number">{{singleProduct.discount}}</span><span>.00</span>
-              </div>
-            </div>
-            <div v-else>
-              <div class="price">
-                <span class="label w2">价格</span><span>￥</span><span class="number">{{singleProduct.price}}</span><span>.00</span>
-              </div>
-            </div>
-            <div class="ems">
-              <span class="label w2">快递</span><span>EMS</span><span class="number"> 0.00 </span><span style="margin-left:2px;font-weight:400;">免运费</span>
-            </div>
-          </div>
-          <div class="count">
-            <div class="label w2">数量</div>
-            <span class="minus" @click="onChangeCount(-1)" :class="{disabled:count===1}">-</span>
-            <input type="text" v-model.number="count" @blur="countBlur">
-            <span class="plus" @click="onChangeCount(1)">+</span>
-            <span class="remain">库存充足</span>
-          </div>
-          <div class="service">
-            <div class="label w2">服务</div>
-            <x-icon name="return" class="icon"></x-icon>
-            <span>七天无理由退货</span>
-          </div>
-        </div>
-        <div class="actions">
-          <div class="pay" role="button" @click="onBuy">
-            立即购买
-          </div>
-          <div class="add-to-cart" role="button" @click="onAddToCart">
-            <x-icon name="cart" class="icon"></x-icon>
-            加入购物车
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="detail-container">
-      <ul class="navbar" :class="{active:currentTab==='detail'}">
-        <li :class="{active:currentTab==='detail'}" @click="currentTab='detail'">
-          商品详情
-        </li>
-        <li :class="{active:currentTab==='evaluation'}" @click="currentTab='evaluation'">
-          累计评价
-          <span class="number" v-if="evaluation&&evaluation.length">{{evaluation.length}}</span>
-        </li>
-      </ul>
-      <div class="content-area">
-        <div class="detail" v-show="currentTab==='detail'">
-          <p class="detail-item" v-for="(item,index) in singleProduct.detail" :key="index">
-            {{item}}
-          </p>
-        </div>
-        <div class="evaluation" v-show="currentTab==='evaluation'">
-          <div class="add-evaluation" v-if="order&&order.status==='toEvaluate'">
-            <h2>其他买家，需要你的建议哦！</h2>
-            <div class="textarea-wrapper">
-              <textarea v-model.trim="content"></textarea>
-              <span class="tips">
-                                        <span :class="{warning:content.length>=300}">{{content.length}}</span> / 300
-                                    </span>
-            </div>
-            <div class="action">
-              <div class="btn" role="button" @click="onSubmit">提交评价</div>
-            </div>
-          </div>
-          <ul class="content">
-            <div v-if="evaluation.length">
-              <div v-for="(item,index) in evaluation" :key="index" class="comment">
-                <div class="user">
-                  <div class="avatar">
-                    <x-icon name="avatar" class="icon"></x-icon>
-                  </div>
-                  <span class="username">{{item.nickyname||item.username}}</span>
-                  <span class="time">{{formatDate(item.createdAt)}}</span>
-                </div>
-                <p class="evaluation-content">
-                  {{item.content}}
-                </p>
-              </div>
-            </div>
-            <div>
-              <li style="text-align:center;">
-                <span style="font-size:12px;cursor:default;color:rgba(0,0,0,.45);">该商品还没有评论</span>
-              </li>
-            </div>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
+    <div  style="margin-left: 230px;margin-top: 50px">
+  <el-breadcrumb>
+    <el-breadcrumb-item to="{ path: '/' }">首页</el-breadcrumb-item>
+    <el-breadcrumb-item>物品购买</el-breadcrumb-item>
+  </el-breadcrumb>
+    <el-row :gutter="20" style="margin-top: 20px">
+    <el-col :span="6"><div class="grid-content bg-purple">
+      <el-image
+        style="width: 240px; height: 240px"
+        src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg"
+        fit="fit"
+      >
+
+      </el-image>
+    </div></el-col>
+    <el-col :span="6"><div class="grid-content bg-purple">
+      <el-card class="box-card">
+        <el-tooltip class="item" effect="dark" content=" 商品名称 " placement="top">
+          <el-button>商品名称：xxxxxxx</el-button>
+        </el-tooltip>
+        <el-tooltip class="item" effect="dark" content=" 商品名称 " placement="top">
+          <el-button>商品价格：xxxxxxx</el-button>
+        </el-tooltip>
+        <el-tooltip class="item" effect="dark" content=" 商品名称 " placement="top">
+          <el-button>商品店家：xxxxxxx</el-button>
+        </el-tooltip>
+        <el-tooltip class="item" effect="dark" content=" 商品名称 " placement="top">
+          <el-button>商品数量：xxxxxxx</el-button>
+        </el-tooltip>
+      </el-card>
+    </div></el-col>
+
+    </el-row>
+
+<!--  </div>-->
   </div>
 
 </template>
