@@ -10,7 +10,7 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="购物车bug修复&#10;门户上线">
+    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="update recycle shop">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/recycle_detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/recycle_detail.vue" afterDir="false" />
     </list>
@@ -85,7 +85,7 @@
       <workItem from="1648541171839" duration="4927000" />
       <workItem from="1648548555076" duration="1125000" />
       <workItem from="1648608426746" duration="831000" />
-      <workItem from="1648616895329" duration="10395000" />
+      <workItem from="1648616895329" duration="11490000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -157,7 +157,14 @@
       <option name="project" value="LOCAL" />
       <updated>1648629433596</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="update recycle shop">
+      <created>1648635198542</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1648635198542</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -187,7 +194,8 @@
     <MESSAGE value="add README.md" />
     <MESSAGE value="对接购物车查询接口&#10;修复部分bug" />
     <MESSAGE value="购物车bug修复&#10;门户上线" />
-    <option name="LAST_COMMIT_MESSAGE" value="购物车bug修复&#10;门户上线" />
+    <MESSAGE value="update recycle shop" />
+    <option name="LAST_COMMIT_MESSAGE" value="update recycle shop" />
   </component>
   <component name="WindowStateProjectService">
     <state x="-1138" y="404" key="#ESLint" timestamp="1648304938095">
@@ -232,11 +240,11 @@
     </state>
     <state x="-1591" y="73" key="SettingsEditor/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010928609" />
     <state x="20" y="0" key="SettingsEditor/0.0.1280.672@0.0.1280.672" timestamp="1648538709383" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648629438503">
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648635203457">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648382771583" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648629438503" />
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648635203457" />
     <state x="357" y="166" key="git4idea.rebase.GitRebaseDialog" timestamp="1648547521127">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
