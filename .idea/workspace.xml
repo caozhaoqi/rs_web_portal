@@ -10,10 +10,10 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="add README.md">
-      <change afterPath="$PROJECT_DIR$/api/order.js" afterDir="false" />
+    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="对接购物车查询接口&#10;修复部分bug">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/order.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/order.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/layouts/default.vue" beforeDir="false" afterPath="$PROJECT_DIR$/layouts/default.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/ShopCart.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/ShopCart.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/recycle_detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/recycle_detail.vue" afterDir="false" />
     </list>
@@ -34,11 +34,15 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="ProjectId" id="26lu2GTyCvaoot6uR2az9ovD0yI" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent">
+    <property name="ASKED_ADD_EXTERNAL_FILES" value="true" />
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
@@ -81,7 +85,10 @@
       <workItem from="1648347996909" duration="20221000" />
       <workItem from="1648429637338" duration="16842000" />
       <workItem from="1648524658779" duration="4420000" />
-      <workItem from="1648541171839" duration="4125000" />
+      <workItem from="1648541171839" duration="4927000" />
+      <workItem from="1648548555076" duration="1125000" />
+      <workItem from="1648608426746" duration="831000" />
+      <workItem from="1648616895329" duration="7105000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -139,7 +146,14 @@
       <option name="project" value="LOCAL" />
       <updated>1648462991715</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="对接购物车查询接口&#10;修复部分bug">
+      <created>1648547515415</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1648547515415</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -158,6 +172,7 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
+    <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
     <MESSAGE value="init commit" />
     <MESSAGE value="update" />
     <MESSAGE value="update index.vue" />
@@ -166,21 +181,27 @@
     <MESSAGE value="register  api finish" />
     <MESSAGE value="add my_msg.vue&#10;add ShopCart.vue&#10;add activity_detail.vue&#10;update default.vue&#10;update index.vue&#10;other update &#10;fix bugs" />
     <MESSAGE value="add README.md" />
-    <option name="LAST_COMMIT_MESSAGE" value="add README.md" />
+    <MESSAGE value="对接购物车查询接口&#10;修复部分bug" />
+    <option name="LAST_COMMIT_MESSAGE" value="对接购物车查询接口&#10;修复部分bug" />
   </component>
   <component name="WindowStateProjectService">
     <state x="-1138" y="404" key="#ESLint" timestamp="1648304938095">
       <screen x="-1920" y="0" width="1920" height="1032" />
     </state>
     <state x="-1138" y="404" key="#ESLint/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648304938095" />
+    <state x="92" y="0" width="1164" height="672" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1648627827818">
+      <screen x="0" y="0" width="1280" height="672" />
+    </state>
+    <state x="92" y="0" width="1164" height="672" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.0.1280.672@0.0.1280.672" timestamp="1648627827818" />
     <state x="-1296" y="200" key="#com.intellij.refactoring.safeDelete.UnsafeUsagesDialog" timestamp="1648306303615">
       <screen x="-1920" y="0" width="1920" height="1032" />
     </state>
     <state x="-1296" y="200" key="#com.intellij.refactoring.safeDelete.UnsafeUsagesDialog/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648306303615" />
-    <state x="-1233" y="211" key="FileChooserDialogImpl" timestamp="1648352121936">
-      <screen x="-1920" y="0" width="1920" height="1032" />
+    <state x="458" y="63" key="FileChooserDialogImpl" timestamp="1648628028667">
+      <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1233" y="211" key="FileChooserDialogImpl/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648352121936" />
+    <state x="458" y="63" key="FileChooserDialogImpl/0.0.1280.672@0.0.1280.672" timestamp="1648628028667" />
     <state width="1227" height="144" key="GridCell.Tab.0.bottom" timestamp="1648454493755">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
@@ -206,19 +227,23 @@
     </state>
     <state x="-1591" y="73" key="SettingsEditor/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010928609" />
     <state x="20" y="0" key="SettingsEditor/0.0.1280.672@0.0.1280.672" timestamp="1648538709383" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648462997252">
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648547526473">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648382771583" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648462997252" />
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648547526473" />
+    <state x="357" y="166" key="git4idea.rebase.GitRebaseDialog" timestamp="1648547521127">
+      <screen x="0" y="0" width="1280" height="672" />
+    </state>
+    <state x="357" y="166" key="git4idea.rebase.GitRebaseDialog/0.0.1280.672@0.0.1280.672" timestamp="1648547521127" />
     <state x="213" y="145" key="run.anything.popup" timestamp="1648542862050">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="213" y="145" key="run.anything.popup/0.0.1280.672@0.0.1280.672" timestamp="1648542862050" />
-    <state x="345" y="0" width="882" height="671" key="search.everywhere.popup" timestamp="1648538031293">
+    <state x="345" y="0" width="882" height="671" key="search.everywhere.popup" timestamp="1648628146844">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1402" y="0" width="880" height="1030" key="search.everywhere.popup/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648360597114" />
-    <state x="345" y="0" width="882" height="671" key="search.everywhere.popup/0.0.1280.672@0.0.1280.672" timestamp="1648538031293" />
+    <state x="345" y="0" width="882" height="671" key="search.everywhere.popup/0.0.1280.672@0.0.1280.672" timestamp="1648628146844" />
   </component>
 </project>

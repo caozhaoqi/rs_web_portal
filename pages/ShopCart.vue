@@ -71,7 +71,7 @@
             <el-button type="danger" @click="batchDeleteCartGoods">删除选中商品</el-button>
             <div class="other-info">
               <div class="submit">
-                <van-submit-bar :price="totalPrice*100" :disabled='cartList.length<=0' button-color='#bfa548' button-text="去结算" label='产品总额：'>
+<!--                <van-submit-bar :price="totalPrice*100" :disabled='cartList.length<=0' button-color='#bfa548' button-text="去结算" label='产品总额：'>-->
                   <p class="submitBar">
                     <span>继续购物</span>
                      <span>去支付</span>
@@ -80,7 +80,7 @@
               已选择 <b>{{multipleSelection.length}}</b> 件
             </span>
                   </p>
-                </van-submit-bar>
+<!--                </van-submit-bar>-->
               </div>>
             </div>
           </div>
@@ -216,7 +216,7 @@ this.init_data();
 
       },
       init_data(){
-        shop_cart_api.findshopcartlist(this.currentPage.this.pageSize,this.query).then(res => {
+        shop_cart_api.findshopcartlist(this.currentPage,this.pageSize,this.query).then(res => {
           if (res.success){
             this.cartList = res.queryResult.list;
             for(let i = 0; i < this.cartList.length ; i++){

@@ -175,32 +175,4 @@
 </script>
 <style>
 
-<!--  {
-"utype": "1",
-"username": "111",
-"userpic": "group1/M00/00/02/rB8AQ2IwD6OAWsCVAAB9o0rcgz8828.jpg",
-"userid": "",
-"authorities": [
-"recycle_category_goods",
-"data_manage",
-"donate_goods",
-"deliver_user",
-"user_address",
-"fix_user",
-"user_grade",
-"activity_manage",
-"1",
-"user_points",
-"banner_manage",
-"system",
-"recycle_goods",
-"order_manage",
-"points_manage",
-"user_manage",
-"user_comment"
-],
-"menus": "",
-"uid": "e3fa945e-af6e-411b-8041-5e0ec8fa5de7",
-"jwt": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VycGljIjoiZ3JvdXAxL00wMC8wMC8wMi9yQjhBUTJJd0Q2T0FXc0NWQUFCOW8wcmNnejg4MjguanBnIiwidXNlcl9uYW1lIjoiMTExIiwic2NvcGUiOlsiYXBwIl0sIm5hbWUiOiLotoXnrqEiLCJ1dHlwZSI6IjEiLCJpZCI6IjEiLCJleHAiOjE2NDg1OTAwMTgsImF1dGhvcml0aWVzIjpbInJlY3ljbGVfY2F0ZWdvcnlfZ29vZHMiLCJkYXRhX21hbmFnZSIsImRvbmF0ZV9nb29kcyIsImRlbGl2ZXJfdXNlciIsInVzZXJfYWRkcmVzcyIsImZpeF91c2VyIiwidXNlcl9ncmFkZSIsImFjdGl2aXR5X21hbmFnZSIsIjEiLCJ1c2VyX3BvaW50cyIsImJhbm5lcl9tYW5hZ2UiLCJzeXN0ZW0iLCJyZWN5Y2xlX2dvb2RzIiwib3JkZXJfbWFuYWdlIiwicG9pbnRzX21hbmFnZSIsInVzZXJfbWFuYWdlIiwidXNlcl9jb21tZW50Il0sImp0aSI6ImUzZmE5NDVlLWFmNmUtNDExYi04MDQxLTVlMGVjOGZhNWRlNyIsImNsaWVudF9pZCI6IlJzV2ViQXBwIn0.EhNGrCzBtH0vNO0EkyuPFBN1dbtvYRNK3--lYt_g_LJX0VBvhmnhYVMoPf-s-6_ishPsQEdTJjnCEjrMStXGULF6rxMF42g6c5dnUglzK-8NsRr3iQ0lI21kFPElCirxOCaSFGnf72FFHlsFo_B50vOYjJ5sdduOGtrMPvvrBlDX2x6KDKbGjV9sY39o0oLRkMv6GCxaBekGjA3o2TMOs2LhN5ePLPlDqohxHIqjvMpFhOp7GFo5mTNO0bfjmEbiMNDhC_qaHLbA2gBt8N2ZPhwjABwhylbkJXRgNUQ5q_QsPUs30QEZAOvtzSQ31JXzbgY8sFkODMSeK3pTk58-sw"
-}-->
 </style>

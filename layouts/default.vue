@@ -12,7 +12,7 @@
               <a class="margin-left-right10">|</a>
               <a href="http://wpa.qq.com/msgrd?v=3&uin=1150118968&site=qq&menu=yes">在线客服</a>
               <a class="margin-left-right10">|</a>
-              <a href="https://www.zdyouxian.com">后台系统</a>
+              <a href="http://app.zdyouxian.com">后台系统</a>
             </span>
             <span v-if="user.username !== undefined">
               <router-link to="/my_msg"> <a href="javascript:void(0);">用户:{{user.username}},你好！</a></router-link>
@@ -26,7 +26,7 @@
 <!--              <router-link to="/ShopCart"><a href="javascript:void(0);">购物车</a></router-link>-->
 
               <a class="margin-left-right10">|</a>
-              <a href="https://www.zdyouxian.com">后台系统</a>
+              <a href="http://app.zdyouxian.com">后台系统</a>
 
             </span>
           </span>
