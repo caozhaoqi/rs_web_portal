@@ -24,5 +24,21 @@ export default {
       method: 'get'
     });
   },
+//  getrecyclegoodscategory
+  get_recycle_goods_category(id) {
+    return request({
+      url: '/' + api_group + '/' + api_name + '/getrecyclegoodscategory/list/1/10',
+      method: 'get'
+    });
+  },
+//  addrecyclegoods
+
+  add_recycle_goods(data) {
+    return request({
+      url: '/' + api_group + '/' + api_name + '/addrecyclegoods',
+      method: 'post',
+      data:data
+    });
+  },
 
 }

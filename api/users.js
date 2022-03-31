@@ -15,5 +15,17 @@ export default{
       method: 'get',
     })
   },
+  get_user_address_api(id) {
+    return request({
+      url: '/' + api_group + '/' + api_name + '/getuseraddress?userid='+id,
+      method: 'get'
+    });
+  },
+  get_deliver_user_api() {
+    return request({
+      url: '/' + api_group + '/' + api_name + '/getdeliveruser/list/1/10',
+      method: 'get'
+    });
+  },
 
 }

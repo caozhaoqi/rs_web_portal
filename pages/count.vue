@@ -2,7 +2,7 @@
 
   <div class="layui-fulid" id="house-login">
     <div class="layui-form">
-      <p>用户注册  </p>
+      <p>积分页面  </p>
 
       <div class="layui-input-block login">
         <i class="layui-icon layui-icon-username"></i>

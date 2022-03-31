@@ -29,5 +29,21 @@ export default{
       method:'post',
       data:id
     })
+  },
+//  添加物流信息
+  addExpress(id) {
+    return request({
+      url: `/${api_group}/${api_name}/adddexpress`,
+      method:'post',
+      params:id
+    })
+  },
+  //  添加物流信息
+  addOrder(id) {
+    return request({
+      url: `/${api_group}/${api_name}/addorder`,
+      method:'post',
+      params:id
+    })
   }
 }

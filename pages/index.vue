@@ -179,6 +179,7 @@
     },
     methods: {
       activity_click(id) {
+        this.refresh_user();
         this.$router.push({
           name: 'activity_detail',
           params: {
