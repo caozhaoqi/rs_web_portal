@@ -1,60 +1,302 @@
 <template>
+  <div id="details">
+    <!-- 头部 -->
+    <div class="page-header">
+      <div class="title">
+        <p>活动名：{{productDetails.activity_name}}</p>
+        <div class="list">
+          <ul>
 
-  <div class="layui-fulid" id="house-login">
-    <div class="layui-form">
-      <p>回收物品详情  </p>
-
-      <div class="layui-input-block login">
-        <i class="layui-icon layui-icon-username"></i>
-        <input type="text" required lay-verify="required" v-model="pojo.mobile" placeholder="请输入手机号码" class="layui-input">
+          </ul>
+        </div>
       </div>
-
-      <div class="layui-input-block login">
-        <i class="layui-icon layui-icon-vercode"></i>
-        <input type="text" required lay-verify="required" v-model="pojo.password"  placeholder="请输入密码" class="layui-input">
-      </div>
-
-      <div class="layui-input-block getCode">
-        <input type="text" required lay-verify="required" placeholder="请输入验证码" class="layui-input">
-        <button class="layui-btn">获取验证码</button>
-      </div>
-      <button class="layui-btn" @click="login" lay-submit lay-filter="user-login">登录</button>
     </div>
+    <!-- 头部END -->
+
+    <!-- 主要内容 -->
+    <div class="main">
+      <!-- 左侧商品轮播图 -->
+      <div class="block">
+        <el-carousel height="560px" v-if="productPicture.length>0">
+          <el-carousel-item >
+            <img style="height:560px;" :src="productPicture"  />
+          </el-carousel-item>
+        </el-carousel>
+        <div >
+          <!--          <img-->
+          <!--            style="height:560px;"-->
+          <!--            :src="productPicture"-->
+
+          <!--          />-->
+        </div>
+      </div>
+      <!-- 左侧商品轮播图END -->
+
+      <!-- 右侧内容区 -->
+      <div class="content">
+        <h1 class="name">活动名：{{productDetails.activity_name}}</h1>
+        <p class="intro">描述：{{productDetails.description}}</p>
+
+        <p class="store">活动详情</p>
+<!--        <div class="price">-->
+<!--          <span>现价：{{productDetails.single_price}}元</span>-->
+<!--          <span-->
+<!--            v-show="productDetails.single_price != productDetails.old_price"-->
+<!--            class="del"-->
+<!--          >原价：{{productDetails.old_price}}元</span>-->
+<!--        </div>-->
+        <div class="pro-list">
+          <el-steps direction="vertical" :active="0">
+            <el-step title="活动开始时间" :description="start_time"></el-step>
+            <el-step title="活动结束时间" :description="end_time"></el-step>
+<!--            <el-step title="步骤 3" description="这是一段很长很长很长的描述性文字"></el-step>-->
+          </el-steps>
+          <div slot="header" class="clearfix">
+            <span>活动内容：{{productDetails.content}}</span>
+            <span>活动注意事项：{{productDetails.remark}}</span>
+          </div>
+        </div>
+        <!-- 内容区底部按钮 -->
+        <div class="button">
+          <el-button class="shop-cart" :disabled="dis" @click="addShoppingCart">参加</el-button>
+<!--          <el-button class="like" @click="addCollect">喜欢</el-button>-->
+        </div>
+        <!-- 内容区底部按钮END -->
+        <div class="pro-policy">
+          <ul>
+            <li>
+              <i class="el-icon-circle-check"></i> 疫情期间
+            </li>
+            <li>
+              <i class="el-icon-circle-check"></i> 注意防护
+            </li>
+            <li>
+              <i class="el-icon-circle-check"></i> 控制流量
+            </li>
+            <li>
+              <i class="el-icon-circle-check"></i> 有序出入
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- 右侧内容区END -->
+    </div>
+    <!-- 主要内容END -->
   </div>
-
 </template>
-
 <script>
-  import userApi from '@/api/user'
-  import { setUser } from '@/utils/auth'
+  import { mapActions } from "vuex";
+  import manageApi from "../api/manage";
+  import sysConfig from '@/utils/sysConfig'
+  import utils from "../utils/utils";
+  import orderApi from "../api/order";
   export default {
-    data(){
+    data() {
       return {
-        pojo: {
-          "loginType":"PC",
-          "deviceInfor":"LENOVO-PC"
-        }
-      }
+        dis: false, // 控制“加入购物车按钮是否可用”
+        productID: '', // 商品id
+        productDetails: '', // 商品详细信息
+        productPicture: "", // 商品图片,
+
+        start_time:'',
+        end_time:''
+
+      };
+    },
+    // 通过路由获取商品id
+    created() {
+      // if (this.$route.query.productID != undefined) {
+      this.productID = this.$route.params.id
+      this.getDetails(this.productID);
+      // this.getDetailsPicture(val);
+      // }
+    },
+    watch: {
+      // 监听商品id的变化，请求后端获取商品数据
+      // productID: function(val) {
+
+      // }
     },
     methods: {
-      login(){
-        userApi.login( this.pojo ).then(res => {
-          if(res.data.flag){
-            this.$message({
-              message: '登录成功',
-              type: 'success'
-            })
-            //保存用户信息
-            setUser(res.data.data.token, res.data.data.name, res.data.data.avatar)
-            this.pojo={}
-          }else{
-            this.$message({
-              message: res.data.msg,
-              type: 'error'
-            })
-          }
-        })
+      // ...mapActions(["unshiftShoppingCart"a, "addShoppingCartNum"]),
+      // 获取商品详细信息
+
+
+      getDetails(id) {
+        // console.log(id)
+          manageApi.get_activity_details(this.productID).then(res => {
+            if (res.success){
+              this.productPicture = sysConfig.imgApi + res.activityApp.goodsPic.src;
+              this.productDetails = res.activityApp;
+              this.productDetails.time = this.productDetails.time.split('_');
+              this.start_time = this.activitylist.time[0];
+              this.end_time = this.activitylist.time[1];
+            }
+          })
+      },
+      // 获取商品图片
+      getDetailsPicture(val) {
+
+      },
+      // 加入购物车
+      addShoppingCart() {
+
+      },
+      addCollect() {
+        // 判断是否登录,没有登录则显示登录组件
+
       }
     }
-  }
+  };
 </script>
+<style>
+  /* 头部CSS */
+  #details .page-header {
+    height: 64px;
+    margin-top: 60px;
+    margin-left: 100px;
+    margin-right: 100px;
+    z-index: 4;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    -webkit-box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.07);
+    box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.07);
+  }
+  #details .page-header .title {
+    width: 100%;
+    height: 64px;
+    line-height: 64px;
+    font-size: 18px;
+    font-weight: 400;
+    color: #212121;
+    margin: 0 auto;
+  }
+  #details .page-header .title p {
+    float: left;
+  }
+  #details .page-header .title .list {
+    height: 64px;
+    float: right;
+  }
+  #details .page-header .title .list li {
+    float: left;
+    margin-left: 20px;
+  }
+  #details .page-header .title .list li a {
+    font-size: 14px;
+    color: #616161;
+  }
+  #details .page-header .title .list li a:hover {
+    font-size: 14px;
+    color: #ff6700;
+  }
+  /* 头部CSS END */
+
+  /* 主要内容CSS */
+  #details .main {
+    width: 100%;
+    height: 560px;
+    padding-top: 30px;
+    margin-bottom: 120px;
+    /*margin-left: 100px;*/
+    /*margin-right: 100px;*/
+    /*margin: 0 auto;*/
+  }
+  #details .main .block {
+    float: left;
+    width: 450px;
+    height: 460px;
+    margin-left: 100px;
+  }
+  #details .el-carousel .el-carousel__indicator .el-carousel__button {
+    background-color: rgba(163, 163, 163, 0.8);
+  }
+  #details .main .content {
+    float: left;
+    margin-left: 25px;
+    width: 540px;
+  }
+  #details .main .content .name {
+    height: 30px;
+    line-height: 30px;
+    font-size: 24px;
+    font-weight: normal;
+    color: #212121;
+  }
+  #details .main .content .intro {
+    color: #b0b0b0;
+    padding-top: 10px;
+  }
+  #details .main .content .store {
+    color: #ff6700;
+    padding-top: 10px;
+  }
+  #details .main .content .price {
+    display: block;
+    font-size: 18px;
+    color: #ff6700;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 25px 0 25px;
+  }
+  #details .main .content .price .del {
+    font-size: 14px;
+    margin-left: 10px;
+    color: #b0b0b0;
+    text-decoration: line-through;
+  }
+  #details .main .content .pro-list {
+    background: #f9f9fa;
+    padding: 30px 60px;
+    margin: 50px 0 50px;
+  }
+  #details .main .content .pro-list span {
+    line-height: 30px;
+    color: #616161;
+  }
+  #details .main .content .pro-list .pro-price {
+    float: right;
+  }
+  #details .main .content .pro-list .pro-price .pro-del {
+    margin-left: 10px;
+    text-decoration: line-through;
+  }
+  #details .main .content .pro-list .price-sum {
+    color: #ff6700;
+    font-size: 24px;
+    padding-top: 20px;
+  }
+  #details .main .content .button {
+    height: 55px;
+    margin: 10px 0 20px 0;
+  }
+  #details .main .content .button .el-button {
+    float: left;
+    height: 55px;
+    font-size: 16px;
+    color: #fff;
+    border: none;
+    text-align: center;
+  }
+  #details .main .content .button .shop-cart {
+    width: 240px;
+    background-color: #ff6700;
+  }
+  #details .main .content .button .shop-cart:hover {
+    background-color: #f25807;
+  }
+
+  #details .main .content .button .like {
+    width: 260px;
+    margin-left: 40px;
+    background-color: #b0b0b0;
+  }
+  #details .main .content .button .like:hover {
+    background-color: #757575;
+  }
+  #details .main .content .pro-policy li {
+    float: left;
+    margin-right: 20px;
+    color: #b0b0b0;
+  }
+  /* 主要内容CSS END */
+</style>

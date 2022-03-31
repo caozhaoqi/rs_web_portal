@@ -1,0 +1,28 @@
+/**
+ * 具体发起请求的方法案例demo
+ * 请求样例：4种请求方式
+ */
+import request from '@/utils/request'
+
+const api_group = 'api' //网关前缀
+const api_name = 'manage'  //具体服务名称
+export default {
+
+  /**
+   * get 请求方式，通常用作查询GET /manage/getrecyclegoodscategory/list/{page}/{size}
+   * banner 查询
+   */
+  get_recycle_goods_details(id) {
+    return request({
+      url: '/' + api_group + '/' + api_name + '/getrecyclegoods?id='+id,
+      method: 'get'
+    });
+  },
+  get_activity_details(id) {
+    return request({
+      url: '/' + api_group + '/' + api_name + '/activity/getactivitybyid?id='+id,
+      method: 'get'
+    });
+  },
+
+}

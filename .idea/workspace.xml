@@ -10,8 +10,14 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="update recycle shop">
+    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="搭建购买页面大体框架">
+      <change afterPath="$PROJECT_DIR$/api/manage.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/users.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/order.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/order.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/activity_detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/activity_detail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/index.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/recycle_detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/recycle_detail.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -85,7 +91,9 @@
       <workItem from="1648541171839" duration="4927000" />
       <workItem from="1648548555076" duration="1125000" />
       <workItem from="1648608426746" duration="831000" />
-      <workItem from="1648616895329" duration="11490000" />
+      <workItem from="1648616895329" duration="11549000" />
+      <workItem from="1648689657501" duration="1184000" />
+      <workItem from="1648696212012" duration="7734000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -164,7 +172,14 @@
       <option name="project" value="LOCAL" />
       <updated>1648635198542</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="搭建购买页面大体框架">
+      <created>1648636307482</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1648636307482</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -195,7 +210,8 @@
     <MESSAGE value="对接购物车查询接口&#10;修复部分bug" />
     <MESSAGE value="购物车bug修复&#10;门户上线" />
     <MESSAGE value="update recycle shop" />
-    <option name="LAST_COMMIT_MESSAGE" value="update recycle shop" />
+    <MESSAGE value="搭建购买页面大体框架" />
+    <option name="LAST_COMMIT_MESSAGE" value="搭建购买页面大体框架" />
   </component>
   <component name="WindowStateProjectService">
     <state x="-1138" y="404" key="#ESLint" timestamp="1648304938095">
@@ -240,23 +256,23 @@
     </state>
     <state x="-1591" y="73" key="SettingsEditor/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010928609" />
     <state x="20" y="0" key="SettingsEditor/0.0.1280.672@0.0.1280.672" timestamp="1648538709383" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648635203457">
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648636336155">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648382771583" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648635203457" />
-    <state x="357" y="166" key="git4idea.rebase.GitRebaseDialog" timestamp="1648547521127">
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648636336155" />
+    <state x="357" y="166" key="git4idea.rebase.GitRebaseDialog" timestamp="1648636331740">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state x="357" y="166" key="git4idea.rebase.GitRebaseDialog/0.0.1280.672@0.0.1280.672" timestamp="1648547521127" />
-    <state x="213" y="145" key="run.anything.popup" timestamp="1648542862050">
+    <state x="357" y="166" key="git4idea.rebase.GitRebaseDialog/0.0.1280.672@0.0.1280.672" timestamp="1648636331740" />
+    <state x="213" y="145" key="run.anything.popup" timestamp="1648705856843">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state x="213" y="145" key="run.anything.popup/0.0.1280.672@0.0.1280.672" timestamp="1648542862050" />
-    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup" timestamp="1648630653901">
+    <state x="213" y="145" key="run.anything.popup/0.0.1280.672@0.0.1280.672" timestamp="1648705856843" />
+    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup" timestamp="1648704905119">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1402" y="0" width="880" height="1030" key="search.everywhere.popup/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648360597114" />
-    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup/0.0.1280.672@0.0.1280.672" timestamp="1648630653901" />
+    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup/0.0.1280.672@0.0.1280.672" timestamp="1648704905119" />
   </component>
 </project>

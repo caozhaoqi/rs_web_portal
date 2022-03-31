@@ -22,4 +22,12 @@ export default{
       params:id
     })
   },
+//  加入购物车
+  addShopCart(id) {
+    return request({
+      url: `/${api_group}/${api_name}/addshopCart`,
+      method:'post',
+      data:id
+    })
+  }
 }

@@ -3,7 +3,7 @@
     <!-- 头部 -->
     <div class="page-header">
       <div class="title">
-        <p>{{productDetails.product_name}}</p>
+        <p>商品名：{{productDetails.goods_name}}</p>
         <div class="list">
           <ul>
 
@@ -17,43 +17,49 @@
     <div class="main">
       <!-- 左侧商品轮播图 -->
       <div class="block">
-        <el-carousel height="560px" v-if="productPicture.length>1">
-          <el-carousel-item v-for="item in productPicture" :key="item.id">
-            <img style="height:560px;" :src="$target + item.product_picture" :alt="item.intro" />
+        <el-carousel height="560px" v-if="productPicture.length>0">
+          <el-carousel-item >
+            <img style="height:560px;" :src="productPicture"  />
           </el-carousel-item>
         </el-carousel>
-        <div v-if="productPicture.length==1">
-          <img
-            style="height:560px;"
-            :src="$target + productPicture[0].product_picture"
-            :alt="productPicture[0].intro"
-          />
+        <div >
+<!--          <img-->
+<!--            style="height:560px;"-->
+<!--            :src="productPicture"-->
+
+<!--          />-->
         </div>
       </div>
       <!-- 左侧商品轮播图END -->
 
       <!-- 右侧内容区 -->
       <div class="content">
-        <h1 class="name">{{productDetails.product_name}}</h1>
-        <p class="intro">{{productDetails.product_intro}}</p>
+        <h1 class="name">商品名：{{productDetails.goods_name}}</h1>
+        <p class="intro">描述：{{productDetails.description}}</p>
+
         <p class="store">二手商城</p>
         <div class="price">
-          <span>{{productDetails.product_selling_price}}元</span>
+          <span>现价：{{productDetails.single_price}}元</span>
           <span
-            v-show="productDetails.product_price != productDetails.product_selling_price"
+            v-show="productDetails.single_price != productDetails.old_price"
             class="del"
-          >{{productDetails.product_price}}元</span>
+          >原价：{{productDetails.old_price}}元</span>
         </div>
         <div class="pro-list">
-          <span class="pro-name">{{productDetails.product_name}}</span>
+          <span class="pro-name">{{productDetails.goods_name}}</span>
           <span class="pro-price">
-            <span>{{productDetails.product_selling_price}}元</span>
+            <span>{{productDetails.old_price}}元</span>
             <span
-              v-show="productDetails.product_price != productDetails.product_selling_price"
+              v-show="productDetails.single_price < productDetails.old_price"
               class="pro-del"
-            >{{productDetails.product_price}}元</span>
+            >{{productDetails.single_price}}元</span>
           </span>
-          <p class="price-sum">总计 : {{productDetails.product_selling_price}}元</p>
+          <p class="price-sum">现有数量 : {{productDetails.count}}个</p>
+
+          <div class="price" v-if="productDetails.postage_price">
+            <el-tag>{{productDetails.is_postage}}</el-tag>
+            <span>邮费：{{productDetails.postage_price}}元</span>
+          </div>
         </div>
         <!-- 内容区底部按钮 -->
         <div class="button">
@@ -85,33 +91,53 @@
 </template>
 <script>
   import { mapActions } from "vuex";
+  import manageApi from "../api/manage";
+  import sysConfig from '@/utils/sysConfig'
+  import utils from "../utils/utils";
+  import orderApi from "../api/order";
   export default {
     data() {
       return {
         dis: false, // 控制“加入购物车按钮是否可用”
-        productID: "", // 商品id
-        productDetails: "", // 商品详细信息
-        productPicture: "" // 商品图片
+        productID: '', // 商品id
+        productDetails: '', // 商品详细信息
+        productPicture: "", // 商品图片,
+        shopcart:{
+          user_id:'',
+          name:'',
+          img:'',
+          title:'',
+          amount:'',
+          type:'recycle_goods'
+        }
       };
     },
     // 通过路由获取商品id
-    activated() {
-      if (this.$route.query.productID != undefined) {
-        this.productID = this.$route.query.productID;
-      }
+    created() {
+      // if (this.$route.query.productID != undefined) {
+        this.productID = this.$route.params.id
+        this.getDetails(this.productID);
+      // this.getDetailsPicture(val);
+      // }
     },
     watch: {
       // 监听商品id的变化，请求后端获取商品数据
-      productID: function(val) {
-        this.getDetails(val);
-        this.getDetailsPicture(val);
-      }
+      // productID: function(val) {
+
+      // }
     },
     methods: {
-      ...mapActions(["unshiftShoppingCart", "addShoppingCartNum"]),
+      // ...mapActions(["unshiftShoppingCart"a, "addShoppingCartNum"]),
       // 获取商品详细信息
-      getDetails(val) {
-
+      getDetails(id) {
+        // console.log(id)
+          manageApi.get_recycle_goods_details(id).then(res => {
+            if (res.success){
+              this.productPicture = sysConfig.imgApi + res.recycleGoodsList.goodsPic.src;
+              this.productDetails = res.recycleGoodsList;
+              console.log(this.productDetails)
+            }
+          })
       },
       // 获取商品图片
       getDetailsPicture(val) {
@@ -119,11 +145,26 @@
       },
       // 加入购物车
       addShoppingCart() {
-
+      //调用接口
+        this.addCollect()
+        //每次加入一个
+        this.shopcart.amount = '1';
+        this.shopcart.img = this.productPicture;
+        this.shopcart.title = this.productDetails.goods_name;
+        this.shopcart.name = this.productDetails.description;
+        this.shopcart.user_id = utils.getCookie("id");
+      //  加入购物车
+        orderApi.addShopCart(this.shopcart).then(res => {
+          if (res.success){
+            alert("添加成功！")
+          }
+        })
       },
       addCollect() {
         // 判断是否登录,没有登录则显示登录组件
-
+        if (utils.getActiveUser() == null){
+          this.$router.push("/login");
+        }
       }
     }
   };
@@ -142,7 +183,7 @@
     box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.07);
   }
   #details .page-header .title {
-    width: 1225px;
+    width: 100%;
     height: 64px;
     line-height: 64px;
     font-size: 18px;
@@ -173,15 +214,19 @@
 
   /* 主要内容CSS */
   #details .main {
-    width: 1225px;
+    width: 100%;
     height: 560px;
     padding-top: 30px;
-    margin: 0 auto;
+    margin-bottom: 120px;
+    /*margin-left: 100px;*/
+    /*margin-right: 100px;*/
+    /*margin: 0 auto;*/
   }
   #details .main .block {
     float: left;
-    width: 560px;
-    height: 560px;
+    width: 450px;
+    height: 460px;
+    margin-left: 100px;
   }
   #details .el-carousel .el-carousel__indicator .el-carousel__button {
     background-color: rgba(163, 163, 163, 0.8);
@@ -189,7 +234,7 @@
   #details .main .content {
     float: left;
     margin-left: 25px;
-    width: 640px;
+    width: 540px;
   }
   #details .main .content .name {
     height: 30px;
@@ -253,7 +298,7 @@
     text-align: center;
   }
   #details .main .content .button .shop-cart {
-    width: 340px;
+    width: 240px;
     background-color: #ff6700;
   }
   #details .main .content .button .shop-cart:hover {

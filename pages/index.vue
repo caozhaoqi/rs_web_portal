@@ -119,6 +119,7 @@
   import homeApi from '@/api/home'
   import sysConfig  from '@/utils/sysConfig'
   import utilApi from '@/utils/utils'
+  import usersApi from "../api/users";
   export default {
     data() {
       return {
@@ -163,7 +164,8 @@
           //mousewheel: true, 鼠标滚轮切换图片
           preloadImages: false,
           lazy: true
-        }
+        },
+        username:''
       }
     },
     swiper() {
@@ -193,6 +195,7 @@
         })
       },
       recycle_goods_click(id){
+        // console.log(id)
         this.$router.push({
           name: 'recycle_detail',
           params: {
@@ -205,13 +208,24 @@
         let activeUser = utilApi.getActiveUser();
         if (activeUser) {
           // this.logined = true;
+
           this.user = activeUser;
+          this.username = this.user.username;
+          this.get_user_id();
           // this.$router.push('/');
         } else {
           // this.$router.push('/user/login');
           console.log("您尚未登录！")
         }
 
+
+      },
+      get_user_id(){
+        usersApi.getid(this.username).then(res => {
+          if (res.success){
+            utilApi.setCookie("id",res.rsUser.id);
+          }
+        })
       },
       stopSwiper() {
         this.swiper.autoplay.stop()
