@@ -186,7 +186,7 @@ this.init_data();
       getkey(row) {
         //row.id的id必须存在并且是唯一的值
         return row.id;
-        console.log(row.id);
+        // console.log(row.id);
       },
       //select change
       handleSelectionChange(val) {
@@ -219,9 +219,7 @@ this.init_data();
         shop_cart_api.findshopcartlist(this.currentPage,this.pageSize,this.query).then(res => {
           if (res.success){
             this.cartList = res.queryResult.list;
-            for(let i = 0; i < this.cartList.length ; i++){
-              this.cartList[i].img = utilApi.imgApi + this.cartList[i].img;
-            }
+
           }else {
             alert("错误！")
           }

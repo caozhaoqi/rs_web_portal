@@ -147,23 +147,26 @@
       addShoppingCart() {
       //调用接口
         this.addCollect()
-        //每次加入一个
-        this.shopcart.amount = '1';
-        this.shopcart.img = this.productPicture;
-        this.shopcart.title = this.productDetails.goods_name;
-        this.shopcart.name = this.productDetails.description;
-        this.shopcart.user_id = utils.getCookie("id");
-      //  加入购物车
-        orderApi.addShopCart(this.shopcart).then(res => {
-          if (res.success){
-            alert("添加成功！")
-          }
-        })
+
       },
       addCollect() {
         // 判断是否登录,没有登录则显示登录组件
         if (utils.getActiveUser() == null){
-          this.$router.push("/login");
+          alert("您未登录。请登录后操作！")
+          this.$router.push("/user/login");
+        }else {
+          //每次加入一个
+          this.shopcart.amount = '1';
+          this.shopcart.img = this.productPicture;
+          this.shopcart.title = this.productDetails.goods_name;
+          this.shopcart.name = this.productDetails.description;
+          this.shopcart.user_id = utils.getCookie("id");
+          //  加入购物车
+          orderApi.addShopCart(this.shopcart).then(res => {
+            if (res.success){
+              alert("添加成功！")
+            }
+          })
         }
       }
     }

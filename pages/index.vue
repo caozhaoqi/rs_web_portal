@@ -179,13 +179,17 @@
     },
     methods: {
       activity_click(id) {
-        this.refresh_user();
-        this.$router.push({
-          name: 'activity_detail',
-          params: {
-            id: id
-          }
-        })
+        if (utilApi.getActiveUser() != null) {
+          this.$router.push({
+            name: 'activity_detail',
+            params: {
+              id: id
+            }
+          })
+        }else {
+          alert("您未登录。请登录后操作！")
+          this.$router.push("/user/login");
+        }
       },
       donate_click(id) {
         this.$router.push({
