@@ -1,5 +1,5 @@
 <template>
-  <div id="details">
+  <div id="details" class="layui-container">
     <!-- 头部 -->
     <div class="page-header">
       <div class="title">

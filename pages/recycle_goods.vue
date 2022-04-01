@@ -93,11 +93,21 @@
     },
     created() {
       //  初始化用户数据
+      this.init_data();
      this.get_user_address();
     // 快递员
       this.get_deliver_user();
     },
     methods: {
+      init_data(){
+        this.form.goodsid = this.$route.params.goods_id;
+        this.form.goods_name = this.$route.params.goods_name;
+        this.form.goods_count_price = this.$route.params.goods_count_price;
+        this.form.count = this.$route.params.product_count;
+        this.form.user_id = utils.getCookie("id");
+        console.log(this.form)
+        // this.form.express_name = ""
+      },
       get_user_address(){
         userApi.get_user_address_api(utils.getCookie("id")).then(res => {
           if (res.success) {
@@ -123,15 +133,35 @@
           }
         })
       },
+      transformTimestamp(timestamp){
+
+        let a = new Date(timestamp).getTime();
+
+        const date = new Date(a);
+
+        const Y = date.getFullYear() + '-';
+
+        const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1) + '-';
+
+        const D = (date.getDate() < 10 ? '0'+date.getDate() : date.getDate()) + '  ';
+
+        const h = (date.getHours() < 10 ? '0'+date.getHours() : date.getHours()) + ':';
+
+        const m = (date.getMinutes() <10 ? '0'+date.getMinutes() : date.getMinutes()) ;
+
+        // const s = date.getSeconds(); // 秒
+
+        const dateString = Y + M + D + h + m;
+
+        // console.log('dateString', dateString); // > dateString 2021-07-06 14:23
+
+        return dateString;
+
+      },
       onSubmit() {
         console.log('submit!');
         //  提交物品信息
-        this.form.goodsid = this.$route.params.goods_id;
-        this.form.goods_name = this.$route.params.goods_name;
-        this.form.goods_count_price = this.$route.params.goods_count_price;
-        this.form.count = this.$route.params.product_count;
-        this.form.user_id = utils.getCookie("id");
-        // this.form.express_name = ""
+        this.form.delivey_time = this.transformTimestamp(this.form.delivey_time);
 
         orderApi.addExpress(this.form).then(res => {
           if (res.success) {
@@ -140,9 +170,9 @@
             this.$router.push({
               name: 'recycle_submit',
               params: {
-                goods_id: this.goods_id,
-                goods_name: this.form.name,
-                goods_count_price: this.form.single_price * this.form.count,
+                goods_id: this.form.goodsid,
+                goods_name: this.form.goods_name,
+                goods_count_price: this.form.goods_count_price,
                 product_count: this.form.count,
                 express_time: this.form.delivey_time,
                 address_id: this.form.address_select_id,

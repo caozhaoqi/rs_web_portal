@@ -37,8 +37,15 @@ export default {
     return request({
       url: '/' + api_group + '/' + api_name + '/addrecyclegoods',
       method: 'post',
-      data:data
+      params:data
     });
   },
-
+//manage/goodspic/add
+  add_recycle_pic(data) {
+    return request({
+      url: '/' + api_group + '/' + api_name + '/goodspic/add',
+      method: 'post',
+      params:data
+    });
+  },
 }

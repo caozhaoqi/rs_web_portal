@@ -64,13 +64,13 @@
         ]
       }
     },
-    mounted() {
+    created() {
       this.init_data();
     },
     methods: {
       onSubmit() {
 
-      orderApi.addShopCart(this.form).then(res => {
+      orderApi.addOrder(this.form).then(res => {
         if (res.success){
           alert("确认成功！")
           this.$router.push('/')
@@ -78,14 +78,15 @@
       })
       },
       init_data() {
-        this.form.goodsid = this.$route.params.goods_id;
+        this.form.goods_id = this.$route.params.goods_id;
         this.form.goods_name = this.$route.params.goods_name;
         this.form.goods_count_price = this.$route.params.goods_count_price;
-        this.form.count = this.$route.params.product_count;
+        this.form.product_count = this.$route.params.product_count;
         this.form.user_id = utils.getCookie("id");
-        // console.log(this.form)
-        this.form.delivey_time = this.$route.params.delivey_time;
+        this.form.address_id = this.$route.params.address_id;
+        this.form.delivey_time = this.$route.params.express_time;
         this.form.express_name = this.$route.params.express_name;
+        // console.log(this.form)
         // this.tableData[0].label = "";
         this.tableData[0].value = this.form.goods_name;
         // this.tableData[1].label = "";
@@ -94,7 +95,7 @@
         this.tableData[2].value  = this.form.delivey_time;
         // this.tableData[3].label = "";
         this.tableData[3].value  = this.form.goods_count_price;
-        console.log(this.tableData)
+        // console.log(this.tableData)
 
       }
     }

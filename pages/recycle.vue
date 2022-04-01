@@ -58,10 +58,10 @@
         </el-form-item>
 
         <el-form-item label="是否包邮">
-          <el-select  v-model="form.is_postage">
-            <el-option label="包邮" name="is_postage"></el-option>
-            <el-option label="不包邮" name="is_postage"></el-option>
-            <el-option label="到付" name="is_postage"></el-option>
+          <el-select  v-model="form.is_postage" @change="applicantTypes">
+            <el-option label="包邮" value="包邮"></el-option>
+            <el-option label="不包邮" value="不包邮"></el-option>
+            <el-option label="到付" value="到付"></el-option>
             <!--            <el-checkbox label="单纯品牌曝光" name="type"></el-checkbox>-->
           </el-select>
         </el-form-item>
@@ -104,7 +104,14 @@
         },
         category:[],
         imageUrl: '',
-        goods_id:''
+        goods_id:'',
+        pic: {
+          goodsid: '',
+          userid: '',
+          src: '',
+          status: '1',
+          type: 'recycle_shop_type'
+        }
       }
     },
     created() {
@@ -123,7 +130,18 @@
       })
     },
     methods: {
+      applicantTypes(value){
+        // this.applicantTypeList.forEach(item => {
+        //   if(item.id===value){
+            // console.log(item)
+            this.form.is_postage =value // console.log(item)
+        console.log(this.form.is_postage)
+
+          // }
+        // })
+      },
       onSubmit() {
+
         console.log('submit!'+this.form);
         this.form.submit_id = utils.getCookie("id");
       //  提交物品信息
@@ -131,6 +149,7 @@
           if (res.success){
             this.$message.success("添加成功！")
             this.goods_id = res.recycleGoods.id;
+            this.uploadImage();
             this.$router.push({
               name: 'recycle_goods',
               params: {
@@ -140,6 +159,8 @@
                 product_count: this.form.count
               }
             })
+          }else {
+            alert(res.message)
           }
         })
       },
@@ -176,6 +197,7 @@
           this.form.goods_src = fileId;
           // this.pic.userid = localStorage.getItem('user_id');
           // this.pic.goodsid = this.goods_id;
+          alert("上传成功！")
 
         }
 
@@ -191,6 +213,17 @@
         this.fileList = [];
       },
       uploadImage() {
+        this.pic.src = this.form.goods_src;
+        this.pic.goodsid = this.goods_id;
+        this.pic.userid = utils.getCookie("id");
+
+        manageApi.add_recycle_pic(this.pic).then(res => {
+          if (res.success){
+            alert("图片添加成功")
+          }else {
+            alert("图片添加失败")
+          }
+        })
       //https://www.zdyouxian.com/api/img/group1/M00/00/02/rB8AQ2JFWVmAYIqVAAEYLbJqd7s643.jpg
       },
     }

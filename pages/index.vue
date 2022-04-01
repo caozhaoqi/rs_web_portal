@@ -18,8 +18,8 @@
 
         <p class="house-title">回收分类</p>
 
-          <div class="layui-row">
-            <div v-for="(banner,i) in category" :key="i" >
+        <div class="layui-row">
+          <div v-for="(banner,i) in category" :key="i">
             <div class="layui-col-xs4 cateFir cate" style="margin-bottom: 30px">
 
               <a href="javascript:void(0);">
@@ -37,28 +37,31 @@
       </div>
       <div class="hot-sell">
         <p class="house-title">二手物品<a href="">更多物品 &gt;</a></p>
-        <div class="layui-row" >
-          <div class="layui-col-xs4 cateFir cate" style="margin-bottom: 30px;text-align: center" v-for="(banner,i) in recycle_goods" :key="i">
-          <a href="javascript:void(0);">
-            <div><img :src="banner.goodsPic.src" width="200px" height="250px" @click="recycle_goods_click(banner.id)"></div>
-            <p style="margin-top: 20px">商品名：{{banner.goods_name}}</p>
-            <p class="price"  style="margin-top: 5px; color: red">￥：{{banner.single_price}} 元</p>
-            <p class="old-price"  style="margin-top: 5px">原价：￥：{{banner.old_price}} 元</p>
-          </a>
+        <div class="layui-row">
+          <div class="layui-col-xs4 cateFir cate" style="margin-bottom: 30px;text-align: center"
+               v-for="(banner,i) in recycle_goods" :key="i">
+            <a href="javascript:void(0);">
+              <div><img :src="banner.goodsPic.src" width="200px" height="250px" @click="recycle_goods_click(banner.id)">
+              </div>
+              <p style="margin-top: 20px">商品名：{{banner.goods_name}}</p>
+              <p class="price" style="margin-top: 5px; color: red">￥：{{banner.single_price}} 元</p>
+              <p class="old-price" style="margin-top: 5px">原价：￥：{{banner.old_price}} 元</p>
+            </a>
           </div>
         </div>
 
       </div>
       <div class="hot-sell">
-        <p class="house-title">爱心捐赠<a href="">更多捐赠 &gt;</a></p>
-        <div class="layui-row" >
-          <div class="layui-col-space20" style="margin-bottom: 30px;text-align: center" v-for="(banner,i) in donate" :key="i">
-          <a href="javascript:void(0);" class="layui-col-xs3 text" >
-            <div><img src="~/assets/static/img/donate.png" @click="donate_click(banner.id)"></div>
-            <p >{{banner.name}}</p>
-<!--            <p class="price">￥200</p>-->
-          </a>
-        </div>
+        <p class="house-title">爱心捐赠<a @click="donate_click()">我的捐赠 &gt;</a></p>
+        <div class="layui-row">
+          <div class="layui-col-space20" style="margin-bottom: 30px;text-align: center" v-for="(banner,i) in donate"
+               :key="i">
+            <a href="javascript:void(0);" class="layui-col-xs3 text">
+              <div><img src="~/assets/static/img/donate.png" ></div>
+              <p>{{banner.name}}</p>
+              <!--            <p class="price">￥200</p>-->
+            </a>
+          </div>
         </div>
       </div>
       <div class="hot-sell">
@@ -73,7 +76,7 @@
     </div>
 
 
-<!--    <div class="layui-fulid" id="goodsAll"></div>-->
+    <!--    <div class="layui-fulid" id="goodsAll"></div>-->
 
     <div class="layui-container">
       <div class="hot-sell">
@@ -82,33 +85,33 @@
           <a href="javascript:void(0);" class="layui-col-xs3 text" v-for="(banner,i) in activity" :key="i">
             <div><img :src="banner.goodsPic.src" @click="activity_click(banner.id)"></div>
             <p>{{banner.activity_name}}</p>
-<!--            <p  style="word-wrap:break-word;">{{banner.time}}</p>-->
+            <!--            <p  style="word-wrap:break-word;">{{banner.time}}</p>-->
           </a>
         </div>
       </div>
     </div>
 
     <div class="layui-fulid" id="champ">
-<!--      <div class="layui-row">-->
-<!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
-<!--          <img src="~/assets/static/img/home_img16.jpg">-->
-<!--        </a>-->
-<!--        <a href="javascript:void(0);" class="layui-col-xs6">-->
-<!--          <img src="~/assets/static/img/home_img17.jpg">-->
-<!--        </a>-->
-<!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
-<!--          <img src="~/assets/static/img/home_img20.jpg">-->
-<!--        </a>-->
-<!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
-<!--          <img src="~/assets/static/img/home_img18.jpg">-->
-<!--        </a>-->
-<!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
-<!--          <img src="~/assets/static/img/home_img19.jpg">-->
-<!--        </a>-->
-<!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
-<!--          <img src="~/assets/static/img/home_img21.jpg">-->
-<!--        </a>-->
-<!--      </div>-->
+      <!--      <div class="layui-row">-->
+      <!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
+      <!--          <img src="~/assets/static/img/home_img16.jpg">-->
+      <!--        </a>-->
+      <!--        <a href="javascript:void(0);" class="layui-col-xs6">-->
+      <!--          <img src="~/assets/static/img/home_img17.jpg">-->
+      <!--        </a>-->
+      <!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
+      <!--          <img src="~/assets/static/img/home_img20.jpg">-->
+      <!--        </a>-->
+      <!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
+      <!--          <img src="~/assets/static/img/home_img18.jpg">-->
+      <!--        </a>-->
+      <!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
+      <!--          <img src="~/assets/static/img/home_img19.jpg">-->
+      <!--        </a>-->
+      <!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
+      <!--          <img src="~/assets/static/img/home_img21.jpg">-->
+      <!--        </a>-->
+      <!--      </div>-->
 
     </div>
   </div>
@@ -117,18 +120,20 @@
 
 <script>
   import homeApi from '@/api/home'
-  import sysConfig  from '@/utils/sysConfig'
+  import sysConfig from '@/utils/sysConfig'
   import utilApi from '@/utils/utils'
   import usersApi from "../api/users";
+  import utils from "../utils/utils";
+
   export default {
     data() {
       return {
         banners: ['banner.jpg', 'banner_small.jpg'],
         category: [],
-        recycle_goods:[],
-        activity:[],
-        user:{},
-        donate:[],
+        recycle_goods: [],
+        activity: [],
+        user: {},
+        donate: [],
         // 所有配置均为可选（同Swiper配置）
         swiperOption: {
           loop: true,
@@ -165,7 +170,7 @@
           preloadImages: false,
           lazy: true
         },
-        username:''
+        username: ''
       }
     },
     swiper() {
@@ -179,35 +184,42 @@
     },
     methods: {
       activity_click(id) {
+
+        this.$router.push({
+          name: 'activity_detail',
+          params: {
+            id: id
+          }
+        })
+
+      },
+      donate_click() {
+        //查看自己捐赠的物品
+        if (utils.getActiveUser() != null) {
+          this.$router.push({
+            name: 'donate_detail',
+
+          })
+        }else {
+          alert("您未登录。请登录后操作！")
+          this.$router.push('/user/login')
+        }
+      },
+      recycle_goods_click(id) {
+        // console.log(id)
         if (utilApi.getActiveUser() != null) {
           this.$router.push({
-            name: 'activity_detail',
+            name: 'recycle_detail',
             params: {
               id: id
             }
           })
-        }else {
+        } else {
           alert("您未登录。请登录后操作！")
           this.$router.push("/user/login");
         }
-      },
-      donate_click(id) {
-        this.$router.push({
-          name: 'donate_detail',
-          params: {
-            id: id
-          }
-        })
-      },
-      recycle_goods_click(id){
-        // console.log(id)
-        this.$router.push({
-          name: 'recycle_detail',
-          params: {
-            id: id
-          }
-        })
-      },
+      }
+      ,
       refresh_user: function () {
 
         let activeUser = utilApi.getActiveUser();
@@ -225,10 +237,10 @@
 
 
       },
-      get_user_id(){
+      get_user_id() {
         usersApi.getid(this.username).then(res => {
-          if (res.success){
-            utilApi.setCookie("id",res.rsUser.id);
+          if (res.success) {
+            utilApi.setCookie("id", res.rsUser.id);
           }
         })
       },
@@ -259,13 +271,13 @@
           }
         })
       },
-      init_recycle_goods(){
+      init_recycle_goods() {
         homeApi.get_recycle_goods().then(res => {
 
           if (res.success) {
 
             this.recycle_goods = res.queryResult.list;
-            for(let i = 0; i < this.recycle_goods.length; i++){
+            for (let i = 0; i < this.recycle_goods.length; i++) {
               this.recycle_goods[i].goodsPic.src = sysConfig.imgApi + this.recycle_goods[i].goodsPic.src
             }
           } else {
@@ -273,7 +285,7 @@
           }
         })
       },
-      init_danate_goods(){
+      init_danate_goods() {
         homeApi.get_donate().then(res => {
 
           if (res.success) {
@@ -283,12 +295,12 @@
           }
         })
       },
-      init_activity(){
+      init_activity() {
         homeApi.get_activity().then(res => {
 
           if (res.success) {
             this.activity = res.queryResult.list;
-            for(let i = 0; i < this.activity.length; i++){
+            for (let i = 0; i < this.activity.length; i++) {
               this.activity[i].goodsPic.src = sysConfig.imgApi + this.activity[i].goodsPic.src
             }
           } else {
@@ -302,18 +314,18 @@
       this.init_banner();
       //  c查询分类信息
       this.init_category();
-    //  查询回收物品信息
+      //  查询回收物品信息
       this.init_recycle_goods();
-    //  捐赠物品
+      //  捐赠物品
       this.init_danate_goods();
-    //  查询优惠活动信息
+      //  查询优惠活动信息
       this.init_activity();
     }
   }
 
 </script>
 <style>
-  .old-price{
-    text-decoration:line-through
+  .old-price {
+    text-decoration: line-through
   }
 </style>
