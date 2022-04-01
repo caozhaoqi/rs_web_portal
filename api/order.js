@@ -45,5 +45,13 @@ export default{
       method:'post',
       params:id
     })
-  }
+  },
+//  gengxin顶单信息
+  update_order_api(id,data) {
+    return request({
+      url: `/${api_group}/${api_name}/updateorder/`+id,
+      method:'put',
+      params:data
+    })
+  },
 }
