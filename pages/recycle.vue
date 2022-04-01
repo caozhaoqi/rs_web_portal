@@ -135,7 +135,7 @@
         //   if(item.id===value){
             // console.log(item)
             this.form.is_postage =value // console.log(item)
-        console.log(this.form.is_postage)
+        // console.log(this.form.is_postage)
 
           // }
         // })

@@ -149,9 +149,11 @@
 
         const m = (date.getMinutes() <10 ? '0'+date.getMinutes() : date.getMinutes()) ;
 
+        const s = (date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds());
+
         // const s = date.getSeconds(); // 秒
 
-        const dateString = Y + M + D + h + m;
+        const dateString = Y + M + D + h + m + s;
 
         // console.log('dateString', dateString); // > dateString 2021-07-06 14:23
 
@@ -159,7 +161,7 @@
 
       },
       onSubmit() {
-        console.log('submit!');
+        // console.log('submit!');
         //  提交物品信息
         this.form.delivey_time = this.transformTimestamp(this.form.delivey_time);
 

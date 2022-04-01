@@ -53,11 +53,11 @@
         <ul class="layui-nav close">
           <router-link to="/" tag="li" class="layui-nav-item layui-this" active-class="active" exact><a>首页</a>
           </router-link>
-          <router-link to="/recycle" tag="li" class="layui-nav-item" active-class="active"><a>物品回收</a></router-link>
-          <router-link to="/fix" class="layui-nav-item" tag="li" active-class="active"><a>物品寄修</a></router-link>
-          <router-link to="/donate" class="layui-nav-item" tag="li" active-class="active"><a>爱心捐赠</a></router-link>
-          <router-link to="/count" class="layui-nav-item" tag="li" active-class="active"><a>积分兑换</a></router-link>
-          <router-link to="/more" class="layui-nav-item" tag="li" active-class="active"><a>更多</a></router-link>
+          <router-link to="/recycle" tag="li" class="layui-nav-item" active-class="active" exact><a>物品回收</a></router-link>
+          <router-link to="/fix" class="layui-nav-item" tag="li" active-class="active" exact><a>物品寄修</a></router-link>
+          <router-link to="/donate" class="layui-nav-item" tag="li" active-class="active" exact><a>爱心捐赠</a></router-link>
+          <router-link to="/count" class="layui-nav-item" tag="li" active-class="active" exact><a>积分兑换</a></router-link>
+          <router-link to="/more" class="layui-nav-item" tag="li" active-class="active" exact><a>更多</a></router-link>
         </ul>
         <button id="switch">
           <span></span><span class="second"></span><span class="third"></span>

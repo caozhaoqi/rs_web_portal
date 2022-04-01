@@ -41,7 +41,7 @@
         <div class="price">
           <span>现价：{{productDetails.single_price}}元</span>
           <span
-            v-show="productDetails.single_price != productDetails.old_price"
+            v-show="productDetails.single_price !== productDetails.old_price"
             class="del"
           >原价：{{productDetails.old_price}}元</span>
         </div>

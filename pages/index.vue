@@ -76,8 +76,6 @@
     </div>
 
 
-    <!--    <div class="layui-fulid" id="goodsAll"></div>-->
-
     <div class="layui-container">
       <div class="hot-sell">
         <p class="house-title">优惠活动<a href="">更多活动 &gt;</a></p>
@@ -92,26 +90,6 @@
     </div>
 
     <div class="layui-fulid" id="champ">
-      <!--      <div class="layui-row">-->
-      <!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
-      <!--          <img src="~/assets/static/img/home_img16.jpg">-->
-      <!--        </a>-->
-      <!--        <a href="javascript:void(0);" class="layui-col-xs6">-->
-      <!--          <img src="~/assets/static/img/home_img17.jpg">-->
-      <!--        </a>-->
-      <!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
-      <!--          <img src="~/assets/static/img/home_img20.jpg">-->
-      <!--        </a>-->
-      <!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
-      <!--          <img src="~/assets/static/img/home_img18.jpg">-->
-      <!--        </a>-->
-      <!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
-      <!--          <img src="~/assets/static/img/home_img19.jpg">-->
-      <!--        </a>-->
-      <!--        <a href="javascript:void(0);" class="layui-col-xs3">-->
-      <!--          <img src="~/assets/static/img/home_img21.jpg">-->
-      <!--        </a>-->
-      <!--      </div>-->
 
     </div>
   </div>

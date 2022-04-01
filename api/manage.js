@@ -48,4 +48,12 @@ export default {
       params:data
     });
   },
+//  addfixgoods
+  add_fix_goods(data) {
+    return request({
+      url: '/' + api_group + '/' + api_name + '/addfixgoods',
+      method: 'post',
+      params:data
+    });
+  },
 }

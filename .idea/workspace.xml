@@ -10,15 +10,16 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="修复用户未登录可操作购物车 回收物品操作bug">
+    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="修复物品提交参数传递bug&#10;修复图片上传bug&#10;修复其余bug&#10;物品回收功能完成">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/manage.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/manage.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/activity_detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/activity_detail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/layouts/default.vue" beforeDir="false" afterPath="$PROJECT_DIR$/layouts/default.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/fix.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/fix.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/fix_detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/fix_detail.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/index.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/recycle.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/recycle.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/recycle_detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/recycle_detail.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/recycle_goods.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/recycle_goods.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/recycle_submit.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/recycle_submit.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -94,7 +95,7 @@
       <workItem from="1648616895329" duration="11549000" />
       <workItem from="1648689657501" duration="1184000" />
       <workItem from="1648696212012" duration="22776000" />
-      <workItem from="1648775049445" duration="5622000" />
+      <workItem from="1648775049445" duration="11175000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -201,7 +202,14 @@
       <option name="project" value="LOCAL" />
       <updated>1648722036492</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="修复物品提交参数传递bug&#10;修复图片上传bug&#10;修复其余bug&#10;物品回收功能完成">
+      <created>1648780959792</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1648780959792</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -236,7 +244,8 @@
     <MESSAGE value="对接活动详情请页面接口&#10;对接回收物品详情页面接口" />
     <MESSAGE value="回收页面&#10;回收物流生成页面&#10;回收信息确认页面&#10;功能添加接口对接" />
     <MESSAGE value="修复用户未登录可操作购物车 回收物品操作bug" />
-    <option name="LAST_COMMIT_MESSAGE" value="修复用户未登录可操作购物车 回收物品操作bug" />
+    <MESSAGE value="修复物品提交参数传递bug&#10;修复图片上传bug&#10;修复其余bug&#10;物品回收功能完成" />
+    <option name="LAST_COMMIT_MESSAGE" value="修复物品提交参数传递bug&#10;修复图片上传bug&#10;修复其余bug&#10;物品回收功能完成" />
   </component>
   <component name="WindowStateProjectService">
     <state x="-1138" y="404" key="#ESLint" timestamp="1648304938095">
@@ -281,23 +290,23 @@
     </state>
     <state x="-1591" y="73" key="SettingsEditor/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010928609" />
     <state x="20" y="0" key="SettingsEditor/0.0.1280.672@0.0.1280.672" timestamp="1648538709383" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648722041732">
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648780964034">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648382771583" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648722041732" />
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648780964034" />
     <state x="357" y="166" key="git4idea.rebase.GitRebaseDialog" timestamp="1648636331740">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="357" y="166" key="git4idea.rebase.GitRebaseDialog/0.0.1280.672@0.0.1280.672" timestamp="1648636331740" />
-    <state x="213" y="145" key="run.anything.popup" timestamp="1648705856843">
+    <state x="213" y="145" key="run.anything.popup" timestamp="1648784452808">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state x="213" y="145" key="run.anything.popup/0.0.1280.672@0.0.1280.672" timestamp="1648705856843" />
-    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup" timestamp="1648777976904">
+    <state x="213" y="145" key="run.anything.popup/0.0.1280.672@0.0.1280.672" timestamp="1648784452808" />
+    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup" timestamp="1648782084609">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1402" y="0" width="880" height="1030" key="search.everywhere.popup/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648360597114" />
-    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup/0.0.1280.672@0.0.1280.672" timestamp="1648777976904" />
+    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup/0.0.1280.672@0.0.1280.672" timestamp="1648782084609" />
   </component>
 </project>
