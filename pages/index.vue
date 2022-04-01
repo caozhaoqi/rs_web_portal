@@ -175,7 +175,7 @@
         //查看自己捐赠的物品
         if (utils.getActiveUser() != null) {
           this.$router.push({
-            name: 'donate_detail',
+            name: 'donate',
 
           })
         }else {

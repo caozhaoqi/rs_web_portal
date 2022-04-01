@@ -13,14 +13,7 @@
           </el-rate>
 <!--          </el-select>-->
         </el-form-item>
-<!--        <el-form-item label="您是否满意？">-->
-<!--          <el-rate-->
-<!--            v-model="value2"-->
-<!--            :icon-classes="iconClasses"-->
-<!--            void-icon-class="icon-rate-face-off"-->
-<!--            :colors="['#99A9BF', '#F7BA2A', '#FF9900']">-->
-<!--          </el-rate>-->
-<!--        </el-form-item>-->
+
         <el-form-item label="输入您的建议：">
           <el-input type="textarea" v-model="form.content"></el-input>
         </el-form-item>
@@ -57,7 +50,7 @@
           fix_goods_id:''
           // goods_id:''
         },
-        value2: null,
+        // value2: null,
         iconClasses: ['icon-rate-face-1', 'icon-rate-face-2', 'icon-rate-face-3']
         // 等同于 { 2: 'icon-rate-face-1', 4: { value: 'icon-rate-face-2', excluded: true }, 5: 'icon-rate-face-3' }
       }

@@ -10,11 +10,11 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="fix_finish finish">
+    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="fix 流程大体完成">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/users.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/users.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/comment.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/comment.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/fix_finish.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/fix_finish.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/donate.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/donate.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/index.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -90,7 +90,7 @@
       <workItem from="1648616895329" duration="11549000" />
       <workItem from="1648689657501" duration="1184000" />
       <workItem from="1648696212012" duration="22776000" />
-      <workItem from="1648775049445" duration="22680000" />
+      <workItem from="1648775049445" duration="24843000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -225,7 +225,14 @@
       <option name="project" value="LOCAL" />
       <updated>1648799778088</updated>
     </task>
-    <option name="localTasksCounter" value="20" />
+    <task id="LOCAL-00020" summary="fix 流程大体完成">
+      <created>1648801535121</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1648801535121</updated>
+    </task>
+    <option name="localTasksCounter" value="21" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -264,7 +271,9 @@
     <MESSAGE value="fix finish 寄修页面第一个完成" />
     <MESSAGE value="fix_datail finish" />
     <MESSAGE value="fix_finish finish" />
-    <option name="LAST_COMMIT_MESSAGE" value="fix_finish finish" />
+    <MESSAGE value="fix 流程答题完成" />
+    <MESSAGE value="fix 流程大体完成" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix 流程大体完成" />
   </component>
   <component name="WindowStateProjectService">
     <state x="-1138" y="404" key="#ESLint" timestamp="1648304938095">
@@ -309,11 +318,11 @@
     </state>
     <state x="-1591" y="73" key="SettingsEditor/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010928609" />
     <state x="20" y="0" key="SettingsEditor/0.0.1280.672@0.0.1280.672" timestamp="1648538709383" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648799781352">
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648801539401">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648382771583" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648799781352" />
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648801539401" />
     <state x="93" y="93" width="1095" height="487" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1648801355345">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
