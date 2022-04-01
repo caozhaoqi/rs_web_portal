@@ -12,7 +12,7 @@
         </el-form-item>
         <!--      -->
         <el-form-item label="支付渠道">
-          <el-select v-model="form.pay_channel" placeholder="请选择物品种类" @change="select">
+          <el-select v-model="form.pay_channel" placeholder="请选择支付渠道" @change="select">
             <el-option
               v-for="(item,index) in radioList"
               :key="index"
@@ -84,7 +84,7 @@
     },
     methods: {
       select(id) {
-        // this.id.id = id;
+        this.form.pay_channel = id;
       },
       init_data() {
         this.form.goods_id = this.$route.params.goods_id;

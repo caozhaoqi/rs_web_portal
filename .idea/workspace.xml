@@ -10,10 +10,10 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="fix_datail finish">
-      <change afterPath="$PROJECT_DIR$/pages/comment.vue" afterDir="false" />
+    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="fix_finish finish">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/order.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/order.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/users.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/users.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/comment.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/comment.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/fix_finish.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/fix_finish.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -90,7 +90,7 @@
       <workItem from="1648616895329" duration="11549000" />
       <workItem from="1648689657501" duration="1184000" />
       <workItem from="1648696212012" duration="22776000" />
-      <workItem from="1648775049445" duration="20966000" />
+      <workItem from="1648775049445" duration="22680000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -218,7 +218,14 @@
       <option name="project" value="LOCAL" />
       <updated>1648798336879</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="fix_finish finish">
+      <created>1648799778088</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1648799778088</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -256,7 +263,8 @@
     <MESSAGE value="修复物品提交参数传递bug&#10;修复图片上传bug&#10;修复其余bug&#10;物品回收功能完成" />
     <MESSAGE value="fix finish 寄修页面第一个完成" />
     <MESSAGE value="fix_datail finish" />
-    <option name="LAST_COMMIT_MESSAGE" value="fix_datail finish" />
+    <MESSAGE value="fix_finish finish" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix_finish finish" />
   </component>
   <component name="WindowStateProjectService">
     <state x="-1138" y="404" key="#ESLint" timestamp="1648304938095">
@@ -301,11 +309,15 @@
     </state>
     <state x="-1591" y="73" key="SettingsEditor/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010928609" />
     <state x="20" y="0" key="SettingsEditor/0.0.1280.672@0.0.1280.672" timestamp="1648538709383" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648798342442">
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648799781352">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648382771583" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648798342442" />
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648799781352" />
+    <state x="93" y="93" width="1095" height="487" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1648801355345">
+      <screen x="0" y="0" width="1280" height="672" />
+    </state>
+    <state x="93" y="93" width="1095" height="487" key="com.intellij.history.integration.ui.views.FileHistoryDialog/0.0.1280.672@0.0.1280.672" timestamp="1648801355345" />
     <state x="357" y="166" key="git4idea.rebase.GitRebaseDialog" timestamp="1648636331740">
       <screen x="0" y="0" width="1280" height="672" />
     </state>

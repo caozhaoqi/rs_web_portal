@@ -49,5 +49,13 @@ export default{
       method: 'put',
       // query: data
     })
+  },
+//  comment/addcomment'
+  add_comment(id){
+    return request({
+      url: '/' + api_group + '/' + api_name + '/comment/addcomment',
+      method: 'post',
+      params: id
+    })
   }
 }

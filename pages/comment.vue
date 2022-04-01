@@ -1,30 +1,31 @@
 <template>
 
-  <div class="layui-fulid" id="house-login" style="height: 1200px">
+  <div class="layui-fulid" id="house-login"
+       style="height: 500px">
     <div class="layui-form" style="width: 600px; height: 1200px">
-      <p>即将完成！ </p>
-      <el-form-item label="支付价格">
-        <el-input v-model="form.goods_count_price"></el-input>
-      </el-form-item>
-      <el-form-item label="维修数目">
-        <el-input v-model="form.order_amount_total"></el-input>
-      </el-form-item>
+      <p>感谢使用，请您对服务做出评价！ </p>
+
       <el-form ref="form" :model="form" label-width="160px">
-        <el-form-item label="支付渠道">
-          <el-select v-model="form.pay_channel" placeholder="请选择物品种类" @change="select">
-            <el-option
-              v-for="(item,index) in radioList"
-              :key="index"
-              :label="item.label"
-              :value="item.value">
-            </el-option>
-          </el-select>
+        <el-form-item label="请评价：">
+          <el-rate
+            v-model="form.rating"
+            show-text>
+          </el-rate>
+<!--          </el-select>-->
         </el-form-item>
-        <el-form-item label="备注">
-          <el-input  type="textarea" v-model="form.content"></el-input>
+<!--        <el-form-item label="您是否满意？">-->
+<!--          <el-rate-->
+<!--            v-model="value2"-->
+<!--            :icon-classes="iconClasses"-->
+<!--            void-icon-class="icon-rate-face-off"-->
+<!--            :colors="['#99A9BF', '#F7BA2A', '#FF9900']">-->
+<!--          </el-rate>-->
+<!--        </el-form-item>-->
+        <el-form-item label="输入您的建议：">
+          <el-input type="textarea" v-model="form.content"></el-input>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="onSubmit">确认信息</el-button>
+          <el-button type="primary" @click="onSubmit">提交</el-button>
           <!--          <el-button>取消</el-button>-->
         </el-form-item>
       </el-form>
@@ -45,33 +46,20 @@
   export default {
     data() {
       return {
+        // value: 3.7,
         form: {
-          goods_count_price: null,
-          order_status: '10006', //支付成功更新订单状态
-          order_settlement_status: '10006',
-          pay_channel: '', //支付渠道
-          order_amount_total: '', //订单总数
-          content: ''
-        },
-        goods_id: '',
-        fix_user_id: '',
-        radioList: [{
-          name: '支付宝',
-          disabled: false
-        },
-          {
-            name: '微信',
-            disabled: false
+          fix_user_id: {
+            id:''
           },
-          {
-            name: '银联',
-            disabled: false
-          },
-          {
-            name: '现金',
-            disabled: false
-          }
-        ],
+          rating: '',
+          content: '',
+          user_id: '',
+          fix_goods_id:''
+          // goods_id:''
+        },
+        value2: null,
+        iconClasses: ['icon-rate-face-1', 'icon-rate-face-2', 'icon-rate-face-3']
+        // 等同于 { 2: 'icon-rate-face-1', 4: { value: 'icon-rate-face-2', excluded: true }, 5: 'icon-rate-face-3' }
       }
     },
     created() {
@@ -80,68 +68,39 @@
 
     },
     methods: {
-      select(id) {
-        this.id.id = id;
-      },
       init_data() {
-        this.form.goodsid = this.$route.params.goods_id;
-        this.form.address_id = this.$route.params.address_id;
+        this.form.fix_user_id.id = this.$route.params.fix_user_id;
         this.form.user_id = utils.getCookie("id");
         // this.form.express_name = ""
+        console.log(this.form.fix_user_id.id)
       },
-
-      transformTimestamp(timestamp) {
-
-        let a = new Date(timestamp).getTime();
-
-        const date = new Date(a);
-
-        const Y = date.getFullYear() + '-';
-
-        const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1) + '-';
-
-        const D = (date.getDate() < 10 ? '0' + date.getDate() : date.getDate()) + '  ';
-
-        const h = (date.getHours() < 10 ? '0' + date.getHours() : date.getHours()) + ':';
-
-        const m = (date.getMinutes() < 10 ? '0' + date.getMinutes() : date.getMinutes());
-        const s = (date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds());
-
-        // const s = date.getSeconds(); // 秒
-
-        const dateString = Y + M + D + h + m + s;
-
-        // console.log('dateString', dateString); // > dateString 2021-07-06 14:23
-
-        return dateString;
-
-      },
-      update_fix_user(id) {
+      update_fix_user() {
         //更新维修人员信息
-        // this.form2.fix_goods_id = this.form.goodsid;
-        userApi.update_fix_user_api(id, this.form).then(res => {
+        this.form.fix_goods_id = '';
+        // console.log(this.form2)
+        userApi.update_fix_user_api(this.form.fix_user_id, this.form.fix_goods_id).then(res => {
           if (res.success) {
             this.$message.success('更新成功')
-            this.$router.push('/comment')
           } else {
             this.$message.error('更新失败')
           }
         })
       },
-      create_expreess() {
-        this.form.goods_id = this.form.goodsid;
-        orderApi.addExpress(this.form).then(res => {
-          if (res.success) {
-            this.$message.success('物流信息添加成功')
-          } else {
-            this.$message.error('物流信息添加失败')
+      onSubmit() {
+        //更新维修人员信息 释放维修状态
+        this.update_fix_user();
+
+        //添加评论信息
+        userApi.add_comment(this.form).then(res => {
+          if (res.success){
+            this.$message.success("评价成功，即将返回首页")
+            this.$router.push({
+              name:'index'
+            })
+          }else {
+            this.$message.error("错误")
           }
         })
-      },
-      onSubmit() {
-
-        this.update_fix_user(this.id);
-        //3创建物流信息
 
       }
     }
