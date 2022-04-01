@@ -27,5 +27,27 @@ export default{
       method: 'get'
     });
   },
-
+//let getfixuser = '/api/users/getfixuser/list/1/10'
+  get_fix_user_api() {
+    return request({
+      url: '/' + api_group + '/' + api_name + '/getfixuser/list/1/10',
+      method: 'get'
+    });
+  },
+//  getFixUserById
+  get_fix_user_by_id_api(id) {
+    return request({
+      url: '/' + api_group + '/' + api_name + '/getfixuserbyid?id='+id.id,
+      method: 'get',
+      // query:id
+    });
+  },
+//  更新维修人员信息
+  update_fix_user_api(id,data){
+    return request({
+      url: '/' + api_group + '/' + api_name + '/updatefixuser/'+id.id+'?fix_goods_id='+data,
+      method: 'put',
+      // query: data
+    })
+  }
 }

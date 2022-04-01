@@ -167,12 +167,12 @@
         manageApi.add_fix_goods(this.form).then(res => {
           if (res.success) {
             this.$message.success("添加成功！")
-            // this.goods_id = res.recycleGoods.id;
+            this.goods_id = res.fixGoods.id;
             this.$router.push({
               name: 'fix_detail',
               params: {
-                goods_id: this.form.goodsid,
-                address_id: this.form.address_select_id,
+                goods_id: this.goods_id,
+                address_id: this.form.address_id,
               }
             })
           }
