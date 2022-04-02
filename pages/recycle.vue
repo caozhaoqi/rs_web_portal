@@ -142,7 +142,7 @@
 
           this.user = activeUser;
           this.username = this.user.username;
-          this.get_user_id();
+          // this.get_user_id();
           // this.$router.push('/');
         } else {
           this.$router.push('/user/login');

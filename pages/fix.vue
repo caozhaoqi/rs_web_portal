@@ -127,13 +127,13 @@
 
           this.user = activeUser;
           this.username = this.user.username;
-          this.get_user_id();
+          // this.get_user_id();
           // this.$router.push('/');
         } else {
           this.$message.error("您未登录，请登录后再操作！")
           this.$router.push('/user/login');
           // this.login = false;
-          console.log("您尚未登录！")
+          // console.log("您尚未登录！")
         }
       },
         init_data() {

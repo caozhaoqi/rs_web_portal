@@ -10,13 +10,10 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="捐赠物品页面1 finish">
+    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="捐赠流程完成">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/donate.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/donate.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/donate_detail.vue" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/donate_submit.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/donate_submit.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/fix_detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/fix_detail.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/recycle_goods.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/recycle_goods.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/fix.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/fix.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/recycle.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/recycle.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -94,7 +91,7 @@
       <workItem from="1648696212012" duration="22776000" />
       <workItem from="1648775049445" duration="24843000" />
       <workItem from="1648808679025" duration="169000" />
-      <workItem from="1648863900519" duration="7324000" />
+      <workItem from="1648863900519" duration="7721000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -257,7 +254,14 @@
       <option name="project" value="LOCAL" />
       <updated>1648891745998</updated>
     </task>
-    <option name="localTasksCounter" value="24" />
+    <task id="LOCAL-00024" summary="捐赠流程完成">
+      <created>1648893503523</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1648893503523</updated>
+    </task>
+    <option name="localTasksCounter" value="25" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -301,7 +305,8 @@
     <MESSAGE value="2022 04 01" />
     <MESSAGE value="限制用户未登录操作权限" />
     <MESSAGE value="捐赠物品页面1 finish" />
-    <option name="LAST_COMMIT_MESSAGE" value="捐赠物品页面1 finish" />
+    <MESSAGE value="捐赠流程完成" />
+    <option name="LAST_COMMIT_MESSAGE" value="捐赠流程完成" />
   </component>
   <component name="WindowStateProjectService">
     <state x="-1138" y="404" key="#ESLint" timestamp="1648304938095">
@@ -347,11 +352,11 @@
     </state>
     <state x="-1591" y="73" key="SettingsEditor/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010928609" />
     <state x="20" y="0" key="SettingsEditor/0.0.1280.672@0.0.1280.672" timestamp="1648538709383" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648891761828">
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648893517663">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648382771583" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648891761828" />
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648893517663" />
     <state x="93" y="93" width="1095" height="487" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1648801355345">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
@@ -364,10 +369,10 @@
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="213" y="145" key="run.anything.popup/0.0.1280.672@0.0.1280.672" timestamp="1648784452808" />
-    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup" timestamp="1648891323795">
+    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup" timestamp="1648893851379">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1402" y="0" width="880" height="1030" key="search.everywhere.popup/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648360597114" />
-    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup/0.0.1280.672@0.0.1280.672" timestamp="1648891323795" />
+    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup/0.0.1280.672@0.0.1280.672" timestamp="1648893851379" />
   </component>
 </project>
