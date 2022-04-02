@@ -56,4 +56,12 @@ export default {
       params:data
     });
   },
+//  donate/adddonate
+  add_manage_api(data) {
+    return request({
+      url: '/' + api_group + '/' + api_name + '/donate/adddonate',
+      method: 'post',
+      params:data
+    });
+  }
 }
