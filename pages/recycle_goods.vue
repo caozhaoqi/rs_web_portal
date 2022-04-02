@@ -4,7 +4,7 @@
     <div class="layui-form" style="width: 600px; height: 1200px">
       <p>进一步确认您的信息! </p>
 
-      <el-form ref="form" :model="form" label-width="80px">
+      <el-form ref="form" :model="form" label-width="120px">
 
         <el-form-item label="选择你的地址信息">
           <el-select v-model="form.address_select_id" placeholder="请选择回收物品种类">
@@ -101,7 +101,7 @@
         this.form.goods_count_price = this.$route.params.goods_count_price;
         this.form.count = this.$route.params.product_count;
         this.form.user_id = utils.getCookie("id");
-        console.log(this.form)
+        // console.log(this.form)
         // this.form.express_name = ""
       },
       get_user_address(){

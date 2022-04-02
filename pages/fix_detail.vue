@@ -114,7 +114,7 @@
         this.form.address_id = this.$route.params.address_id;
         this.form.user_id = utils.getCookie("id");
         // this.form.express_name = ""
-        console.log(this.form)
+        // console.log(this.form)
       },
       get_fix_user() {
         userApi.get_fix_user_api().then(res => {
@@ -184,10 +184,10 @@
       update_fix_user(id) {
         //更新维修人员信息
         this.form2.fix_goods_id = this.form.goodsid;
-        console.log(this.form2)
+        // console.log(this.form2)
         userApi.update_fix_user_api(id, this.form2.fix_goods_id).then(res => {
           if (res.success) {
-            this.$message.success('更新成功')
+            // this.$message.success('更新成功')
           } else {
             this.$message.error('更新失败')
           }
@@ -197,7 +197,7 @@
         this.form.goods_id = this.form.goodsid;
         orderApi.addExpress(this.form).then(res => {
           if (res.success) {
-            this.$message.success('物流信息添加成功')
+            // this.$message.success('物流信息添加成功')
           } else {
             this.$message.error('物流信息添加失败')
           }
@@ -225,7 +225,7 @@
 
         orderApi.addOrder(this.form).then(res => {
           if (res.success) {
-            this.$message.success("订单添加成功！")
+            this.$message.success("添加成功！")
             // this.goods_id = res.recycleGoods.id;
             this.$router.push({
               name: 'fix_finish',

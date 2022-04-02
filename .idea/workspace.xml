@@ -10,10 +10,12 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="捐赠流程完成">
+    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="修复get_user_idbug">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/fix.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/fix.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/fix_detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/fix_detail.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/recycle.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/recycle.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/recycle_goods.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/recycle_goods.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -91,7 +93,7 @@
       <workItem from="1648696212012" duration="22776000" />
       <workItem from="1648775049445" duration="24843000" />
       <workItem from="1648808679025" duration="169000" />
-      <workItem from="1648863900519" duration="7721000" />
+      <workItem from="1648863900519" duration="8614000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -261,7 +263,14 @@
       <option name="project" value="LOCAL" />
       <updated>1648893503523</updated>
     </task>
-    <option name="localTasksCounter" value="25" />
+    <task id="LOCAL-00025" summary="修复get_user_idbug">
+      <created>1648893968040</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1648893968040</updated>
+    </task>
+    <option name="localTasksCounter" value="26" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -281,7 +290,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
-    <MESSAGE value="init commit" />
     <MESSAGE value="update" />
     <MESSAGE value="update index.vue" />
     <MESSAGE value="home finish" />
@@ -306,7 +314,8 @@
     <MESSAGE value="限制用户未登录操作权限" />
     <MESSAGE value="捐赠物品页面1 finish" />
     <MESSAGE value="捐赠流程完成" />
-    <option name="LAST_COMMIT_MESSAGE" value="捐赠流程完成" />
+    <MESSAGE value="修复get_user_idbug" />
+    <option name="LAST_COMMIT_MESSAGE" value="修复get_user_idbug" />
   </component>
   <component name="WindowStateProjectService">
     <state x="-1138" y="404" key="#ESLint" timestamp="1648304938095">
@@ -352,11 +361,11 @@
     </state>
     <state x="-1591" y="73" key="SettingsEditor/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010928609" />
     <state x="20" y="0" key="SettingsEditor/0.0.1280.672@0.0.1280.672" timestamp="1648538709383" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648893517663">
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648893973486">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648382771583" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648893517663" />
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648893973486" />
     <state x="93" y="93" width="1095" height="487" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1648801355345">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
@@ -369,10 +378,10 @@
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="213" y="145" key="run.anything.popup/0.0.1280.672@0.0.1280.672" timestamp="1648784452808" />
-    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup" timestamp="1648893851379">
+    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup" timestamp="1648894710717">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1402" y="0" width="880" height="1030" key="search.everywhere.popup/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648360597114" />
-    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup/0.0.1280.672@0.0.1280.672" timestamp="1648893851379" />
+    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup/0.0.1280.672@0.0.1280.672" timestamp="1648894710717" />
   </component>
 </project>

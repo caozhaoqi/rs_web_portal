@@ -1,10 +1,10 @@
 <template>
 
-  <div class="layui-fulid" id="house-login" style="height: 1200px">
-    <div class="layui-form" style="width: 600px; height: 1200px">
+  <div class="layui-fulid" id="house-login" style="height: 900px">
+    <div class="layui-form" style="width: 600px; height: 900px">
       <p>物品寄修 </p>
 
-      <el-form ref="form" :model="form" label-width="80px">
+      <el-form ref="form" :model="form" label-width="120px">
         <el-form-item label="产品名称">
           <el-input v-model="form.name"></el-input>
         </el-form-item>
@@ -185,7 +185,7 @@
         //  提交物品信息
         this.form.deliver_time = this.transformTimestamp(this.form.deliver_time);
 
-        console.log(this.form)
+        // console.log(this.form)
         manageApi.add_fix_goods(this.form).then(res => {
           if (res.success) {
             this.$message.success("添加成功！")

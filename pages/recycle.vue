@@ -4,7 +4,7 @@
     <div class="layui-form" style="width: 600px; height: 1200px">
       <p>回收你的物品 </p>
 
-      <el-form ref="form" :model="form" label-width="80px">
+      <el-form ref="form" :model="form" label-width="120px">
         <el-form-item label="物品名称">
           <el-input v-model="form.name"></el-input>
         </el-form-item>
@@ -163,7 +163,7 @@
       },
       onSubmit() {
 
-        console.log('submit!'+this.form);
+        // console.log('submit!'+this.form);
         this.form.submit_id = utils.getCookie("id");
       //  提交物品信息
         manageApi.add_recycle_goods(this.form).then(res => {

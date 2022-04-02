@@ -65,7 +65,7 @@
         this.form.fix_user_id.id = this.$route.params.fix_user_id;
         this.form.user_id = utils.getCookie("id");
         // this.form.express_name = ""
-        console.log(this.form.fix_user_id.id)
+        // console.log(this.form.fix_user_id.id)
       },
       update_fix_user() {
         //更新维修人员信息
