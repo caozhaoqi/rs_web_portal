@@ -106,6 +106,7 @@
   export default {
     data() {
       return {
+        login_show: false,
         banners: ['banner.jpg', 'banner_small.jpg'],
         category: [],
         recycle_goods: [],
@@ -172,10 +173,10 @@
 
       },
       donate_click() {
-        //查看自己捐赠的物品
-        if (utils.getActiveUser() != null) {
+
+        if (this.login_show) {
           this.$router.push({
-            name: 'donate',
+            name: 'donate_order',
 
           })
         }else {
@@ -185,7 +186,7 @@
       },
       recycle_goods_click(id) {
         // console.log(id)
-        if (utilApi.getActiveUser() != null) {
+        if (this.login_show) {
           this.$router.push({
             name: 'recycle_detail',
             params: {
@@ -202,7 +203,7 @@
 
         let activeUser = utilApi.getActiveUser();
         if (activeUser) {
-          // this.logined = true;
+          this.login_show = true;
 
           this.user = activeUser;
           this.username = this.user.username;
@@ -210,6 +211,7 @@
           // this.$router.push('/');
         } else {
           // this.$router.push('/user/login');
+          // this.login = false;
           console.log("您尚未登录！")
         }
 

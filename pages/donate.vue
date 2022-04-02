@@ -5,7 +5,7 @@
       <p>捐赠您的爱心！ </p>
 
       <el-form ref="form" :model="form" label-width="80px">
-        <el-form-item label="物品名称">
+        <el-form-item label="捐献物品名称">
           <el-input v-model="form.name"></el-input>
         </el-form-item>
         <el-form-item label="物品简介">
@@ -81,6 +81,7 @@
   import {setUser} from '@/utils/auth'
   import manageApi from "../api/manage";
   import utils from "../utils/utils";
+  import utilApi from "../utils/utils";
 
   export default {
     data() {
@@ -114,6 +115,9 @@
         }
       }
     },
+    mounted() {
+      this.refresh_user();
+    },
     created() {
       //  初始化用户数据
       manageApi.get_recycle_goods_category().then(res => {
@@ -130,7 +134,24 @@
       })
     },
     methods: {
-      applicantTypes(value){
+      refresh_user: function () {
+
+        let activeUser = utilApi.getActiveUser();
+        if (activeUser) {
+          // this.login_show = true;
+
+          this.user = activeUser;
+          this.username = this.user.username;
+          this.get_user_id();
+          // this.$router.push('/');
+        } else {
+          this.$router.push('/user/login');
+          this.$message.error("您未登录，请登录后再操作！")
+          // this.login = false;
+          console.log("您尚未登录！")
+        }
+      },
+        applicantTypes(value){
         // this.applicantTypeList.forEach(item => {
         //   if(item.id===value){
         // console.log(item)

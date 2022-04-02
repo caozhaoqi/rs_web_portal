@@ -64,6 +64,7 @@
   import manageApi from "../api/manage";
   import utils from "../utils/utils";
   import orderApi from "../api/order";
+  import utilApi from "../utils/utils";
 
   export default {
     data() {
@@ -97,6 +98,10 @@
       this.init_data();
       this.get_user_address();
     },
+    mounted() {
+      //判断用户是否登录
+      this.refresh_user();
+    },
     methods: {
       select(val) {
 
@@ -114,7 +119,24 @@
         // console.log(label)
         this.form.fix_function = label;
       },
-      init_data() {
+      refresh_user: function () {
+
+        let activeUser = utilApi.getActiveUser();
+        if (activeUser) {
+          // this.login_show = true;
+
+          this.user = activeUser;
+          this.username = this.user.username;
+          this.get_user_id();
+          // this.$router.push('/');
+        } else {
+          this.$message.error("您未登录，请登录后再操作！")
+          this.$router.push('/user/login');
+          // this.login = false;
+          console.log("您尚未登录！")
+        }
+      },
+        init_data() {
 
         // this.form.express_name = ""
       },
