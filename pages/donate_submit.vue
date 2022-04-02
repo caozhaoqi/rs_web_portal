@@ -1,19 +1,14 @@
 <template>
 
-  <div class="layui-fulid" id="house-login"
-       style="height: 500px">
-    <div class="layui-form" style="width: 600px; height: 600px">
-      <p>输入您捐赠的物品详细信息！ </p>
+  <div class="layui-fulid" id="house-login" style="height: 1200px">
+    <div class="layui-form" style="width: 600px; height: 1200px">
+      <p>进一步确认您的捐赠信息! </p>
 
-      <el-form ref="form" :model="form" label-width="160px">
-        <el-form-item label="捐献物品名称">
-          <el-input v-model="form.name"></el-input>
-        </el-form-item>
-        <el-form-item label="选择物品种类">
-          <el-select v-model="form.category_id" placeholder="请选择回收物品种类"  >
+      <el-form ref="form" :model="form" label-width="80px">
+
+        <el-form-item label="选择你的地址信息">
+          <el-select v-model="form.address_select_id" placeholder="请选择回收物品种类">
             <!--           <div v-for="(item,index) in category" :key="index">-->
-
-
             <el-option
               v-for="item in category"
               :key="item.value"
@@ -24,184 +19,158 @@
             <!--           </div>-->
           </el-select>
         </el-form-item>
-        <el-form-item label="物品个数">
-            <el-input-number v-model="form.count" @change="handleChange" :min="1" :max="10000000000" label="个数"></el-input-number>
+
+        <el-form-item label="选择快递员">
+          <el-select v-model="form.deliver_user_id" placeholder="请选择回收物品种类">
+            <!--           <div v-for="(item,index) in category" :key="index">-->
+
+
+            <el-option
+              v-for="item in category2"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value">
+            </el-option>
+            <!--            <el-option label="区域二" value="beijing"></el-option>-->
+            <!--           </div>-->
+          </el-select>
+        </el-form-item>
+
+        <el-form-item label="选择时间">
+          <el-date-picker type="datetime" v-model="form.delivey_time"></el-date-picker>
+        </el-form-item>
+        <el-form-item label="寄送方式">
+          <el-input v-model="form.is_express"></el-input>
+        </el-form-item>
+        <el-form-item label="快递单号">
+          <el-input v-model="form.express_no"></el-input>
+        </el-form-item>
+        <el-form-item label="快递公司">
+          <el-input v-model="form.express_name"></el-input>
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="onSubmit">立即创建</el-button>
           <!--          <el-button>取消</el-button>-->
         </el-form-item>
       </el-form>
-
     </div>
   </div>
 
 </template>
 
 <script>
-  import userApi from '@/api/user'
+  import userApi from '@/api/users'
   import {setUser} from '@/utils/auth'
   import manageApi from "../api/manage";
   import utils from "../utils/utils";
-  import utilApi from "../utils/utils";
+  import orderApi from "../api/order";
 
   export default {
     data() {
       return {
-        picmax: 1,//最大上传文件的数量
-        uploadval: {fileTag: "recycle_img", businessKey: "businesskey", metadata: "metadata"},
-        fileList: [],
-        imgSrc: '',
         form: {
-          name: '',
-          goods_category_id: '',
-          count: null,
-          user_id: ''
-        },
-        category:[],
-        imageUrl: '',
-        goods_id:'',
-        pic: {
+          delivey_time: '',
+          user_id: '',
           goodsid: '',
-          userid: '',
-          src: '',
-          status: '1',
-          type: 'recycle_shop_type'
-        }
+          express_name: '',
+          is_express: '',
+          deliver_user_id: '',
+          goods_name: '',
+          express_no: '', //快递单号
+          goods_count_price: '',
+          type: 'donate_goods'
+        },
+        category: [],
+        category2:[]
       }
-    },
-    mounted() {
-      this.refresh_user();
     },
     created() {
       //  初始化用户数据
-      manageApi.get_recycle_goods_category().then(res => {
-        if (res.success){
-          // console.log(res)
-          this.category = res.queryResult.list;
-          // console.log(this.category.length)
-          for (let i = 0; i < this.category.length ; i++){
-            this.category[i].label = res.queryResult.list[i].name;
-            this.category[i].value = res.queryResult.list[i].id;
-          }
-          // console.log(this.category)
-        }
-      })
+      this.init_data();
+      this.get_user_address();
+      // 快递员
+      this.get_deliver_user();
     },
     methods: {
-      handleChange(value) {
-        console.log(value);
+      init_data(){
+        this.form.goodsid = this.$route.params.goods_id;
+        this.form.goods_name = this.$route.params.goods_name;
+        // this.form.goods_count_price = this.$route.params.goods_count_price;
+        // this.form.count = this.$route.params.product_count;
+        this.form.user_id = utils.getCookie("id");
+        // console.log(this.form)
+        // this.form.express_name = ""
       },
-      refresh_user: function () {
-
-        let activeUser = utilApi.getActiveUser();
-        if (activeUser) {
-          // this.login_show = true;
-
-          this.user = activeUser;
-          this.username = this.user.username;
-          this.form.user_id = utils.getCookie("id");
-          // this.get_user_id();
-          // this.$router.push('/');
-        } else {
-          this.$router.push('/user/login');
-          this.$message.error("您未登录，请登录后再操作！")
-          // this.login = false;
-          console.log("您尚未登录！")
-        }
+      get_user_address(){
+        userApi.get_user_address_api(utils.getCookie("id")).then(res => {
+          if (res.success) {
+            this.category = res.queryResult.list;
+            // console.log(this.category.length)
+            for (let i = 0; i < this.category.length ; i++){
+              this.category[i].label = res.queryResult.list[i].address_name;
+              this.category[i].value = res.queryResult.list[i].id;
+            }
+          }
+        })
       },
-        applicantTypes(value){
-        // this.applicantTypeList.forEach(item => {
-        //   if(item.id===value){
-        // console.log(item)
-        this.form.is_postage =value // console.log(item)
-        // console.log(this.form.is_postage)
+      get_deliver_user(){
+        userApi.get_deliver_user_api().then(res => {
+          if (res.success) {
+            this.category2 = res.queryResult.list;
+            // console.log(this.category.length)
+            for (let i = 0; i < this.category2.length ; i++){
+              this.category2[i].label = res.queryResult.list[i].name;
+              this.category2[i].value = res.queryResult.list[i].id;
+            }
+            // console.log(this.category)
+          }
+        })
+      },
+      transformTimestamp(timestamp){
 
-        // }
-        // })
+        let a = new Date(timestamp).getTime();
+
+        const date = new Date(a);
+
+        const Y = date.getFullYear() + '-';
+
+        const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1) + '-';
+
+        const D = (date.getDate() < 10 ? '0'+date.getDate() : date.getDate()) + '  ';
+
+        const h = (date.getHours() < 10 ? '0'+date.getHours() : date.getHours()) + ':';
+
+        const m = (date.getMinutes() <10 ? '0'+date.getMinutes() : date.getMinutes()) +':';
+
+        const s = (date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds());
+
+        // const s = date.getSeconds(); // 秒
+
+        const dateString = Y + M + D + h + m + s;
+
+        // console.log('dateString', dateString); // > dateString 2021-07-06 14:23
+
+        return dateString;
+
       },
       onSubmit() {
-
+        // console.log('submit!');
         //  提交物品信息
-        manageApi.add_manage_api(this.form).then(res => {
-          if (res.success){
+        this.form.delivey_time = this.transformTimestamp(this.form.delivey_time);
+
+        orderApi.addExpress(this.form).then(res => {
+          if (res.success) {
             this.$message.success("添加成功！")
-            this.goods_id = res.recycleGoods.id;
-            this.uploadImage();
+            // this.goods_id = res.recycleGoods.id;
             this.$router.push({
-              name: 'donate_submit',
-              params: {
-                goods_name: this.form.name,
-                product_count: this.form.count
-              }
+              name: 'index',
             })
           }else {
             alert(res.message)
           }
         })
       },
-      rejectupload() {
-        this.$message.error("最多上传" + this.picmax + "个图片");
-      },
-      //在上传前设置上传请求的数据
-      setuploaddata() {
 
-      },
-      handleupload(index, row) {
-        // this.fileList = [];
-        // this.fileList.pull({name: 'pic', url: '', fileId: ''})
-
-
-      },
-      //删除图片
-      handleRemove(file, fileList) {
-        // console.log(file);
-        //调用服务端去删除课程图片信息，如果返回false，前端停止删除
-        //异步调用
-        return new Promise((resolve, rejct) => {
-
-        });
-      },
-      //上传成功的钩子方法
-      handleSuccess(response, file, fileList) {
-        // console.log(response);
-//        alert('上传成功')
-        //调用保存图片信息
-        //从response得到新的图片文件的地址
-        if (response.success) {
-          let fileId = response.fileSystem.fileId;
-          this.form.goods_src = fileId;
-          // this.pic.userid = localStorage.getItem('user_id');
-          // this.pic.goodsid = this.goods_id;
-          alert("上传成功！")
-
-        }
-
-      },
-      //上传失败执行的钩子方法
-      handleError(err, file, fileList) {
-        this.$message.error('上传失败');
-        //清空文件队列
-        this.fileList = []
-      },
-      imageuploaded(res) {
-        // console.log(res)
-        this.fileList = [];
-      },
-      uploadImage() {
-        this.pic.src = this.form.goods_src;
-        this.pic.goodsid = this.goods_id;
-        this.pic.userid = utils.getCookie("id");
-
-        manageApi.add_recycle_pic(this.pic).then(res => {
-          if (res.success){
-            alert("图片添加成功")
-          }else {
-            alert("图片添加失败")
-          }
-        })
-        //https://www.zdyouxian.com/api/img/group1/M00/00/02/rB8AQ2JFWVmAYIqVAAEYLbJqd7s643.jpg
-      },
     }
 
 

@@ -103,7 +103,8 @@
               name: 'donate_submit',
               params: {
                 goods_name: this.form.name,
-                product_count: this.form.count
+                // product_count: this.form.count,
+                goods_id: this.goods_id
               }
             })
           } else {

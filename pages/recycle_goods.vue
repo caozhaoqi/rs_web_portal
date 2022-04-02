@@ -68,10 +68,6 @@
   export default {
     data() {
       return {
-        picmax: 1,//最大上传文件的数量
-        uploadval: {fileTag: "recycle_img", businessKey: "businesskey", metadata: "metadata"},
-        fileList: [],
-        imgSrc: '',
         form: {
           delivey_time: '',
           user_id: '',
@@ -147,7 +143,7 @@
 
         const h = (date.getHours() < 10 ? '0'+date.getHours() : date.getHours()) + ':';
 
-        const m = (date.getMinutes() <10 ? '0'+date.getMinutes() : date.getMinutes()) ;
+        const m = (date.getMinutes() <10 ? '0'+date.getMinutes() : date.getMinutes()) + ':';
 
         const s = (date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds());
 
@@ -185,56 +181,7 @@
           }
         })
       },
-      rejectupload() {
-        this.$message.error("最多上传" + this.picmax + "个图片");
-      },
-      //在上传前设置上传请求的数据
-      setuploaddata() {
 
-      },
-      handleupload(index, row) {
-        // this.fileList = [];
-        // this.fileList.pull({name: 'pic', url: '', fileId: ''})
-
-
-      },
-      //删除图片
-      handleRemove(file, fileList) {
-        // console.log(file);
-        //调用服务端去删除课程图片信息，如果返回false，前端停止删除
-        //异步调用
-        return new Promise((resolve, rejct) => {
-
-        });
-      },
-      //上传成功的钩子方法
-      handleSuccess(response, file, fileList) {
-        // console.log(response);
-//        alert('上传成功')
-        //调用保存图片信息
-        //从response得到新的图片文件的地址
-        if (response.success) {
-          let fileId = response.fileSystem.fileId;
-          this.form.goods_src = fileId;
-          // this.pic.userid = localStorage.getItem('user_id');
-          // this.pic.goodsid = this.goods_id;
-
-        }
-
-      },
-      //上传失败执行的钩子方法
-      handleError(err, file, fileList) {
-        this.$message.error('上传失败');
-        //清空文件队列
-        this.fileList = []
-      },
-      imageuploaded(res) {
-        // console.log(res)
-        this.fileList = [];
-      },
-      uploadImage() {
-        //https://www.zdyouxian.com/api/img/group1/M00/00/02/rB8AQ2JFWVmAYIqVAAEYLbJqd7s643.jpg
-      },
     }
 
 
