@@ -26,7 +26,7 @@ export default{
     return request({
       url: `/${api_group}/${api_name}/addshopCart`,
       method:'post',
-      data:id
+      params:id
     })
   },
 //  添加物流信息

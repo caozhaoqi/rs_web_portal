@@ -107,7 +107,7 @@
           name:'',
           img:'',
           title:'',
-          amount:'',
+          amount:0,
           type:'recycle_goods'
         }
       };
@@ -135,7 +135,7 @@
             if (res.success){
               this.productPicture = sysConfig.imgApi + res.recycleGoodsList.goodsPic.src;
               this.productDetails = res.recycleGoodsList;
-              console.log(this.productDetails)
+              // console.log(this.productDetails)
             }
           })
       },
@@ -156,7 +156,7 @@
           this.$router.push("/user/login");
         }else {
           //每次加入一个
-          this.shopcart.amount = '1';
+          this.shopcart.amount = 1;
           this.shopcart.img = this.productPicture;
           this.shopcart.title = this.productDetails.goods_name;
           this.shopcart.name = this.productDetails.description;

@@ -1,4 +1,4 @@
-<template>
+<template xmlns:v-swiper="http://www.w3.org/1999/xhtml">
   <div>
     <!--图片轮播组件-->
     <div class="layui-fulid swiper swiperBox" v-swiper:swiper="swiperOption" ref="swiperBox" @mouseenter="stopSwiper"
