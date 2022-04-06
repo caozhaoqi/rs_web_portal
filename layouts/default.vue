@@ -17,7 +17,7 @@
             <span v-if="user.username !== undefined">
               <router-link to="/my_msg"> <a href="javascript:void(0);">用户:{{user.username}},你好！</a></router-link>
               <a class="margin-left-right10">|</a>
-              <a href="javascript:void(0);">我的订单</a>
+              <router-link to="/my_order"> <a href="javascript:void(0);">我的订单</a></router-link>
               <a class="margin-left-right10">|</a>
               <router-link to="/user/logout"><a href="javascript:void(0);">退出</a></router-link>
               <a class="margin-left-right10">|</a>

@@ -54,4 +54,12 @@ export default{
       params:data
     })
   },
+//  查询订单信息
+  findorderlist(page,size,userid) {
+    return request({
+      url: `/${api_group}/${api_name}/getorderandgoods/list/${page}/${size}`,
+      method: 'get',
+      query:userid
+    })
+  },
 }
