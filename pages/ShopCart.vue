@@ -102,66 +102,12 @@
   import shop_cart_api from '@/api/order';
   import utilApi from '@/utils/utils'
   import order from "../api/order";
+  import sysConfig from '../utils/sysConfig'
   export default {
     data() {
       return {
         activeIndex: '1',
-        cartList: [{
-          id: '1',
-          name: '露肩裙子',
-          img: '',	//主要,需要加上require转化一下才可以正常显示图片
-          title: '白糖大码女装2021早春胖妹妹显瘦连衣裙遮肚减龄露肩裙子长袖新款',
-          price: '2.5',
-          amount: 3,
-        },
-          {
-            id: '2',
-            name: '一字肩轻婚纱',
-            img: '',
-            title: '一字肩轻婚纱2021新款气质主纱新娘夏季奢华遮粗手臂大拖尾公主风',
-            price: '2.5',
-            amount: 1,
-          },
-          {
-            id: '3',
-            name: '连衣裙',
-            img: '',
-            title: '高端棉麻连衣裙女夏2021年新款小个子亚麻女装套装裙两件套裙子夏',
-            price: '2.5',
-            amount: 1,
-          },
-          {
-            id: '4',
-            name: '碎花连衣裙',
-            img: '',
-            title: '2021年夏季新款法式复古茶歇裙碎花仙女显瘦长裙气质高级感连衣裙',
-            price: '2.5',
-            amount: 1,
-          },
-          {
-            id: '5',
-            name: '过膝雪纺裙子',
-            img: '',
-            title: '碎花连衣裙夏天女2021年新款v领荷叶边气质女神范过膝雪纺裙子潮',
-            price: '2.5',
-            amount: 1,
-          },
-          {
-            id: '6',
-            name: '素雅复古旗袍',
-            img: '',
-            title: '旗袍2021年新款女夏季素雅复古中国风花朵中长款年轻款改良连衣裙',
-            price: '2.5',
-            amount: 1,
-          },
-          {
-            id: '7',
-            name: '蚀骨旗袍',
-            img: '',
-            title: '蚀骨旗袍年轻款优雅性感中国风时尚改良少女小香风连衣裙学生短款',
-            price: '2.5',
-            amount: 1,
-          },
+        cartList: [
         ],
         selectGoodsList: [],
         multipleSelection: [],
@@ -219,6 +165,9 @@ this.init_data();
         shop_cart_api.findshopcartlist(this.currentPage,this.pageSize,this.query).then(res => {
           if (res.success){
             this.cartList = res.queryResult.list;
+            for (let i =0;i<this.cartList.length;i++){
+              this.cartList[i].img = sysConfig.imgApi + this.cartList[i].img
+            }
 
           }else {
             alert("错误！")
@@ -257,7 +206,8 @@ this.init_data();
           // 这里调用接口删除的方法、
           order.delshopcart(row.id).then(res => {
             if (res.success){
-              alert("成功！")
+              this.$message.success("成功！");
+              this.init_data();
             }else {
               alert("失败！")
             }

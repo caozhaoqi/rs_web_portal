@@ -84,6 +84,9 @@
           size:10,
           total:0,
         },
+        query:{
+          user_id:''
+        },
         tableData: []
       }
     },
@@ -102,8 +105,8 @@
       },
       init_data(){
       //  获取用户id
-       let userid =  utilApi.getCookie("id");
-       orderApi.findorderlist(this.pageParam.page,this.pageParam.size,userid).then(res => {
+       this.query.user_id =  utilApi.getCookie("id");
+       orderApi.findorderlist(this.pageParam.page,this.pageParam.size,this.query).then(res => {
          if (res.success){
            this.tableData = res.queryResult.list;
            this.pageParam.total = res.queryResult.total;
@@ -114,7 +117,8 @@
       },
       handleClick(row) {
         console.log(row);
-      }
+      },
+
     }
   }
 </script>

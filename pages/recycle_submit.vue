@@ -69,13 +69,39 @@
     },
     methods: {
       onSubmit() {
-
+      this.form.deliver_time = this.transformTimestamp(this.form.deliver_time);
       orderApi.addOrder(this.form).then(res => {
         if (res.success){
           alert("确认成功！")
           this.$router.push('/')
         }
       })
+      },
+      transformTimestamp(timestamp) {
+
+        let a = new Date(timestamp).getTime();
+
+        const date = new Date(a);
+
+        const Y = date.getFullYear() + '-';
+
+        const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1) + '-';
+
+        const D = (date.getDate() < 10 ? '0' + date.getDate() : date.getDate()) + '  ';
+
+        const h = (date.getHours() < 10 ? '0' + date.getHours() : date.getHours()) + ':';
+
+        const m = (date.getMinutes() < 10 ? '0' + date.getMinutes() : date.getMinutes()) + ':';
+
+        const s = (date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds());
+
+        // const s = date.getSeconds(); // 秒
+
+        const dateString = Y + M + D + h + m + s;
+
+        // console.log('dateString', dateString); // > dateString 2021-07-06 14:23
+
+        return dateString;
       },
       init_data() {
         this.form.goods_id = this.$route.params.goods_id;

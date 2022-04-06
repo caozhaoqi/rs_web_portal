@@ -12,14 +12,13 @@ export default{
     return request({
       url: `/${api_group}/${api_name}/getshopCart/list/${page}/${size}`,
       method: 'get',
-      query:userid
+      params:userid
       })
   },
   delshopcart(id) {
     return request({
-      url: `/${api_group}/${api_name}/delshopCart`,
-      method: 'post',
-      params:id
+      url: `/${api_group}/${api_name}/delshopCart?id=`+id ,
+      method: 'delete',
     })
   },
 //  加入购物车
@@ -59,7 +58,7 @@ export default{
     return request({
       url: `/${api_group}/${api_name}/getorderandgoods/list/${page}/${size}`,
       method: 'get',
-      query:userid
+      params:userid
     })
   },
 }
