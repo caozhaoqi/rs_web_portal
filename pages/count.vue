@@ -1,60 +1,121 @@
 <template>
 
-  <div class="layui-fulid" id="house-login">
-    <div class="layui-form">
-      <p>积分页面  </p>
+  <div class="layui-fulid" id="house-login" style="height: 1024px">
+    <div class="layui-form" style="width: 1000px">
+      <p>积分兑换页面 </p>
+      <el-link type="info">您当前积分为：{{count}}</el-link>
+      <br>
+      <el-link type="info" style="margin-top: 20px;margin-bottom: 20px">可选择兑换物品：</el-link>
 
-      <div class="layui-input-block login">
-        <i class="layui-icon layui-icon-username"></i>
-        <input type="text" required lay-verify="required" v-model="pojo.mobile" placeholder="请输入手机号码" class="layui-input">
-      </div>
+      <el-table
+        :data="tableData"
+        border
+        style="width: 100%">
+        <el-table-column
+          fixed
+          prop="grade_goods_name"
+          label="物品名"
+          width="250">
+        </el-table-column>
+        <el-table-column
+          prop="recycleGoodsCategory.name"
+          label="分类名"
+          width="220">
+        </el-table-column>
+        <el-table-column
+          prop="goods_count"
+          label="数目"
+          width="220">
+        </el-table-column>
+        <el-table-column
+          prop="grade_count"
+          label="所需积分数"
+          width="120">
+        </el-table-column>
+        <el-table-column
+          fixed="right"
+          label="操作"
+          width="100">
+          <template slot-scope="scope">
+            <el-button @click="handleClick(scope.row)" type="text" size="small">兑换</el-button>
+          </template>
+        </el-table-column>
 
-      <div class="layui-input-block login">
-        <i class="layui-icon layui-icon-vercode"></i>
-        <input type="text" required lay-verify="required" v-model="pojo.password"  placeholder="请输入密码" class="layui-input">
+      </el-table>
+      <div class="pagination">
+        <el-pagination
+          @size-change="handleSizeChange"
+          @current-change="handleCurrentChange"
+          :current-page="pageParam.page"
+          :page-sizes="[10, 20, 30, 40]"
+          :page-size="10"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="pageParam.total">
+        </el-pagination>
       </div>
-
-      <div class="layui-input-block getCode">
-        <input type="text" required lay-verify="required" placeholder="请输入验证码" class="layui-input">
-        <button class="layui-btn">获取验证码</button>
-      </div>
-      <button class="layui-btn" @click="login" lay-submit lay-filter="user-login">登录</button>
     </div>
+
   </div>
 
 </template>
 
 <script>
   import userApi from '@/api/user'
-  import { setUser } from '@/utils/auth'
+  import {setUser} from '@/utils/auth'
+  import points from "../api/points";
+
   export default {
-    data(){
+    data() {
       return {
-        pojo: {
-          "loginType":"PC",
-          "deviceInfor":"LENOVO-PC"
-        }
+        pageParam: {
+          page: 1,
+          size: 10,
+          total: 0,
+        },
+        count: 0,
+        tableData: []
       }
     },
+    created(){
+      //TODO 查询用户积分信息
+
+      this.init_data()
+    },
     methods: {
-      login(){
-        userApi.login( this.pojo ).then(res => {
-          if(res.data.flag){
-            this.$message({
-              message: '登录成功',
-              type: 'success'
-            })
-            //保存用户信息
-            setUser(res.data.data.token, res.data.data.name, res.data.data.avatar)
-            this.pojo={}
-          }else{
-            this.$message({
-              message: res.data.msg,
-              type: 'error'
-            })
+      init_data(){
+        //  获取用户id
+        points.find_grade_goods_list(this.pageParam.page,this.pageParam.size).then(res => {
+          if (res.success){
+            this.tableData = res.queryResult.list;
+            this.pageParam.total = res.queryResult.total;
+          } else {
+            this.$message.error("网络错误！")
           }
         })
+      },
+      handleSizeChange(val) {
+        // console.log(`每页 ${val} 条`);
+        this.pageParam.size = val;
+        this.init_data();
+      },
+      handleCurrentChange(val) {
+        this.pageParam.page = val;
+        this.init_data();
+      },
+      handleClick(row) {
+        //TODO 判断用户积分是否足够兑换物物品
+        //TODO 调用兑换物品接口
+        console.log(row);
       }
+
     }
   }
 </script>
+<style>
+  .pagination {
+    margin: 20px 0;
+    text-align: left;
+    width: 20px;
+  }
+
+</style>

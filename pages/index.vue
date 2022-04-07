@@ -40,12 +40,16 @@
         <div class="layui-row">
           <div class="layui-col-xs4 cateFir cate" style="margin-bottom: 30px;text-align: center"
                v-for="(banner,i) in recycle_goods" :key="i">
-            <a href="javascript:void(0);">
-              <div><img :src="banner.goodsPic.src" width="200px" height="250px" @click="recycle_goods_click(banner.id)">
+            <a href="javascript:void(0);" >
+              <div><img :src="banner.goodsPic.src" width="300px" height="300px" @click="recycle_goods_click(banner.id)">
               </div>
-              <p style="margin-top: 20px">商品名：{{banner.goods_name}}</p>
-              <p class="price" style="margin-top: 5px; color: red">￥：{{banner.single_price}} 元</p>
-              <p class="old-price" style="margin-top: 5px">原价：￥：{{banner.old_price}} 元</p>
+              <el-tag type="success">{{banner.is_postage}}</el-tag>
+              <el-tag type="success">{{banner.recycleGoodsCategory.name}}</el-tag>
+              <el-tag type="info" style="margin-top: 25px;margin-right: 110px; margin-left: 20px; font-size: 18px" >{{banner.goods_name}}</el-tag>
+              <br>
+              <el-link class="price" style="margin-top: 20px; color: red;margin-right: 10px;font-size: 22px">￥{{banner.single_price}}
+              </el-link>
+              <el-link class="old-price" style="margin-top: 20px;margin-right: 190px">{{banner.old_price}}</el-link>
             </a>
           </div>
         </div>
@@ -67,7 +71,7 @@
     </div>
 
 
-    <div class="layui-container">
+    <div class="layui-container" style="margin-bottom: 60px">
       <div class="hot-sell">
         <p class="house-title">优惠活动<a href="">更多活动 &gt;</a></p>
         <div class="layui-row layui-col-space25">
@@ -154,7 +158,7 @@
       this.init_danate_goods()
     },
     methods: {
-      fix_click(){
+      fix_click() {
         if (this.login_show) {
           this.$router.push({
             name: 'fix',
@@ -269,7 +273,7 @@
         })
       },
       init_danate_goods() {
-        homeApi.get_donate(1,10,'').then(res => {
+        homeApi.get_donate(1, 1000, '').then(res => {
 
           if (res.success) {
             this.donate = res.queryResult.list;

@@ -107,19 +107,13 @@
 <script>
   import utilApi from '@/utils/utils'
   import sysConfig from '@/utils/sysConfig'
+  import util from "../utils/utils";
   export default {
     data() {
       return {
         dialogVisible: false,
         editFlag: false,
         ruleForm: {
-          id:'2018324141',	//用户ID
-          name: 'Amy',	//用户昵称
-          region: '广东 / 湛江',	//用户地址
-          date1: '2000-07-12',	//用户生日
-          type: ["看书","游泳"],	//用户爱好
-          resource: '女',	//用户性别
-          desc: '咔咔咔咔咔咔扩扩扩扩扩扩扩扩扩扩',	//用户简介
         },
         activeIndex: '1',
         rules: {
@@ -237,7 +231,7 @@
       };
     },
     created() {
-
+    //TODO 获取用户等级积分信息
     },
     mounted() {
       this.refresh_user();
@@ -250,9 +244,10 @@
           // this.logined = true;
           this.ruleForm = activeUser;
           this.ruleForm.userpic = sysConfig.imgApi + this.ruleForm.userpic;
+          this.ruleForm.userid = util.getCookie("id")
           // this.$router.push('/');
         } else {
-          // this.$router.push('/user/login');
+          this.$router.push('/user/login');
           console.log("您尚未登录！")
         }
 
@@ -262,30 +257,6 @@
         this.ruleForm.date1 = date;
         console.log(this.ruleForm.date1); //这个数据就可以直接拿过去传给后台用
       },
-      changePage(path) {
-        var pathNow = this.$route.path;
-        var pathSplit = pathNow.split("/");
-        var nameNow = pathSplit[pathSplit.length - 1];
-        if (path == "Index") {
-          console.log(pathSplit);
-          console.log(nameNow);
-          console.log('/Index/' + nameNow);
-          this.$router.push('/Index/' + nameNow);
-        } else if (path == "ShopCart") {
-          console.log('/ShopCart/' + nameNow)
-          this.$router.push('/ShopCart/' + nameNow);
-        } else if (path == "Favorites") {
-          console.log('/Favorites/' + nameNow)
-          this.$router.push('/Favorites/' + nameNow);
-        }  else if (path == "PerCenter"){
-          console.log('/PerCenter/' + nameNow)
-          this.$router.push('/PerCenter/' + nameNow);
-        }else if (path == "exit"){
-          console.log('/PerCenter/' + nameNow)
-          this.$router.push('/login');
-        }
-      },
-
       //头像遮罩层点击事件
       //点击上传头像
       hover_click() {
