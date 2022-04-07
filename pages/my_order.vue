@@ -1,7 +1,7 @@
 <template>
 
   <div id="house-login" style="margin-top: -120px; height: 1150px">
-    <div class="layui-form" style="width: 1024px; height: 1150px">
+    <div class="layui-form" style="width: 1224px; height: 1150px">
       <p>我的订单  </p>
         <el-table
           stripe
@@ -28,6 +28,11 @@
           <el-table-column
             prop="order_status"
             label="订单状态"
+            width="120">
+          </el-table-column>
+          <el-table-column
+            prop="type"
+            label="订单类型"
             width="120">
           </el-table-column>
           <el-table-column
@@ -76,6 +81,7 @@
 <script>
   import orderApi from '../api/order'
   import utilApi from '../utils/utils'
+  import manage from "../api/manage";
   export default {
     data(){
       return {
@@ -84,6 +90,7 @@
           size:10,
           total:0,
         },
+        type:'',
         query:{
           user_id:''
         },
@@ -110,6 +117,16 @@
          if (res.success){
            this.tableData = res.queryResult.list;
            this.pageParam.total = res.queryResult.total;
+           for (let i = 0; i < this.tableData.length ; i++){
+             manage.get_dict_code(this.tableData[i].order_status).then(res => {
+               if (res.success){
+                 this.tableData[i].order_status = res.dictionary.content;
+                 this.tableData[i].type = res.dictionary.type;
+               }else {
+                 this.$message.error("网络错误")
+               }
+             })
+           }
          } else {
            this.$message.error("网络错误！")
          }

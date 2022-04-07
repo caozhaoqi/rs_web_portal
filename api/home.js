@@ -44,9 +44,9 @@ export default {
    * get 请求方式，通常用作查询GET /manage/getrecyclegoods/list/{page}/{size}
    * banner 查询
    */
-  get_donate() {
+  get_donate(page,size,user_id) {
     return request({
-      url: '/' + api_group + '/' + api_name + '/donate/getdonate/list/1/10',
+      url: '/' + api_group + '/' + api_name + '/donate/getdonate/list/'+page+'/'+size+'?user_id='+user_id,
       method: 'get'
     });
   },

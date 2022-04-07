@@ -108,7 +108,8 @@
           img:'',
           title:'',
           amount:0,
-          type:'recycle_goods'
+          type:'recycle_goods',
+          price:''
         }
       };
     },
@@ -161,6 +162,7 @@
           this.shopcart.title = this.productDetails.goods_name;
           this.shopcart.name = this.productDetails.description;
           this.shopcart.user_id = utils.getCookie("id");
+          this.shopcart.price = this.productDetails.single_price;
           //  加入购物车
           orderApi.addShopCart(this.shopcart).then(res => {
             if (res.success){

@@ -17,6 +17,7 @@
     "Base64": "^1.1.0",
     "axios": "^0.19.2",
     "cookie-universal-nuxt": "^2.1.5",
+    "echarts": "^5.3.2",
     "element-ui": "^2.13.2",
     "js-cookie": "^2.2.1",
     "jwt-decode": "^3.1.2",

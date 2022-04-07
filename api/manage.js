@@ -63,5 +63,12 @@ export default {
       method: 'post',
       params:data
     });
-  }
+  },
+//  manage/dict/getdictbycode 数据字典查询接口
+  get_dict_code(id) {
+    return request({
+      url: '/' + api_group + '/' + api_name + '/dict/getdictbycode/'+id,
+      method: 'get'
+    });
+  },
 }

@@ -36,7 +36,7 @@
 
       </div>
       <div class="hot-sell">
-        <p class="house-title">二手物品<a href="">更多物品 &gt;</a></p>
+        <p class="house-title">二手物品<a href="">更多物品&gt;</a></p>
         <div class="layui-row">
           <div class="layui-col-xs4 cateFir cate" style="margin-bottom: 30px;text-align: center"
                v-for="(banner,i) in recycle_goods" :key="i">
@@ -53,19 +53,10 @@
       </div>
       <div class="hot-sell">
         <p class="house-title">爱心捐赠<a @click="donate_click()">我的捐赠 &gt;</a></p>
-        <div class="layui-row">
-          <div class="layui-col-space20" style="margin-bottom: 30px;text-align: center" v-for="(banner,i) in donate"
-               :key="i">
-            <a href="javascript:void(0);" class="layui-col-xs3 text">
-              <div><img src="~/assets/static/img/donate.png" ></div>
-              <p>{{banner.name}}</p>
-              <!--            <p class="price">￥200</p>-->
-            </a>
-          </div>
-        </div>
+        <div id="main" style="width: 1224px;height:400px;"></div>
       </div>
       <div class="hot-sell">
-        <p class="house-title">物品寄修<a href="">更多 &gt;</a></p>
+        <p class="house-title">物品寄修<a @click="fix_click()">点击寄修 &gt;</a></p>
         <el-steps :active="0" align-center style="margin-top: 30px; margin-bottom: 30px">
           <el-step title="步骤一：注册并登录" description="注册并登录网站"></el-step>
           <el-step title="步骤二：填写需维修物品信息" description="输入需要维修的物品信息并确认"></el-step>
@@ -88,10 +79,6 @@
         </div>
       </div>
     </div>
-
-    <div class="layui-fulid" id="champ">
-
-    </div>
   </div>
 
 </template>
@@ -102,6 +89,7 @@
   import utilApi from '@/utils/utils'
   import usersApi from "../api/users";
   import utils from "../utils/utils";
+  import * as echarts from "echarts";
 
   export default {
     data() {
@@ -149,8 +137,10 @@
           preloadImages: false,
           lazy: true
         },
-        username: ''
+        username: '',
+        myChart: ''
       }
+
     },
     swiper() {
       //如果你需要得到当前的swiper对象来做一些事情，
@@ -160,8 +150,21 @@
     },
     mounted() {
       this.refresh_user()
+      //初始化 图报数据
+      this.init_danate_goods()
     },
     methods: {
+      fix_click(){
+        if (this.login_show) {
+          this.$router.push({
+            name: 'fix',
+
+          })
+        } else {
+          alert("您未登录。请登录后操作！")
+          this.$router.push('/user/login')
+        }
+      },
       activity_click(id) {
 
         this.$router.push({
@@ -179,7 +182,7 @@
             name: 'donate_order',
 
           })
-        }else {
+        } else {
           alert("您未登录。请登录后操作！")
           this.$router.push('/user/login')
         }
@@ -266,10 +269,34 @@
         })
       },
       init_danate_goods() {
-        homeApi.get_donate().then(res => {
+        homeApi.get_donate(1,10,'').then(res => {
 
           if (res.success) {
             this.donate = res.queryResult.list;
+            var myChart = echarts.init(document.getElementById('main'));
+            var option = {
+              title: {
+                text: '捐赠物品概览'
+              },
+              tooltip: {},
+              legend: {
+                data: ['销量']
+              },
+              xAxis: {
+                data: []
+              },
+              yAxis: {},
+              series: [{
+                name: '数目',
+                type: 'bar',
+                data: []
+              }]
+            }
+            for (let i = 0; i < this.donate.length; i++) {
+              option.xAxis.data[i] = this.donate[i].name;
+              option.series[0].data[i] = this.donate[i].count;
+            }
+            myChart.setOption(option);
           } else {
             alert("internet error!")
           }
@@ -287,7 +314,9 @@
             alert("internet error!")
           }
         })
-      }
+      },
+
+
     },
     created() {
       //查询轮播图
@@ -297,9 +326,10 @@
       //  查询回收物品信息
       this.init_recycle_goods();
       //  捐赠物品
-      this.init_danate_goods();
+      // this.init_danate_goods();
       //  查询优惠活动信息
       this.init_activity();
+
     }
   }
 
