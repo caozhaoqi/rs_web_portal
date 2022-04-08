@@ -1,7 +1,8 @@
 <template>
 
-  <div class="layui-fulid" id="house-login" style="height: 1024px">
-    <div class="layui-form" style="width: 1000px">
+  <div class="layui-fulid" id="house-login"
+       style=" height: 1024px">
+    <div class="layui-form" style="width: 900px;height: 1024px">
       <p>积分兑换页面 </p>
       <el-link type="info">您当前积分为：{{points_count}}</el-link>
       <br>

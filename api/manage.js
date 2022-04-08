@@ -71,4 +71,40 @@ export default {
       method: 'get'
     });
   },
+
+  /**
+   * <input type="text" value="" id="code"  placeholder="请输入验证码">
+   <img id="checkImg"  onclick="changeCheckCode(this)"> <br/><br/>
+   <button onclick="ValidataCode()">验证</button>
+
+   <script>
+
+   var verKey;  //验证码key
+   //图片点击事件切换图片
+   function changeCheckCode(img) {
+    $.get('/captcha', function(res) {
+        verKey = res.data.key;
+        $(img).attr('src', res.data.image);
+    },'json');
+}
+   //验证码
+   $.get('/captcha', function(res) {
+    verKey = res.data.key;
+    $('#checkImg').attr('src', res.data.image);
+}, 'json');
+
+   //验证
+   function ValidataCode() {
+    var code = $("#Code").val();
+    $.post("/verification", {verKey:verKey,verCode: code}, 				                   function (data) {
+            if (data) {
+                alert("验证码正确")
+            } else {
+                 alert("验证码错误")
+            }
+        });
+}
+   </script>
+
+   * */
 }

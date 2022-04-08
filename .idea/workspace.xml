@@ -10,14 +10,13 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="弹窗信息优化&#10;表单微调&#10;console优化">
+    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="积分商品兑换功能完成&#10;部分bug修复">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LICENSE" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/points.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/points.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/manage.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/manage.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/count.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/count.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/count_count.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/count_count.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/my_msg.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/my_msg.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/user_detail.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/user/login.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/user/login.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -126,6 +125,7 @@
       <workItem from="1648863900519" duration="8614000" />
       <workItem from="1649218292383" duration="13814000" />
       <workItem from="1649297250744" duration="12584000" />
+      <workItem from="1649411693425" duration="2138000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -330,11 +330,18 @@
       <option name="project" value="LOCAL" />
       <updated>1649306327269</updated>
     </task>
-    <option name="localTasksCounter" value="30" />
+    <task id="LOCAL-00030" summary="积分商品兑换功能完成&#10;部分bug修复">
+      <created>1649399190834</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1649399190834</updated>
+    </task>
+    <option name="localTasksCounter" value="31" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
-    <option name="version" value="1" />
+    <option name="version" value="2" />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
     <option name="TAB_STATES">
@@ -364,7 +371,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
-    <MESSAGE value="register  api finish" />
     <MESSAGE value="add my_msg.vue&#10;add ShopCart.vue&#10;add activity_detail.vue&#10;update default.vue&#10;update index.vue&#10;other update &#10;fix bugs" />
     <MESSAGE value="add README.md" />
     <MESSAGE value="对接购物车查询接口&#10;修复部分bug" />
@@ -389,7 +395,8 @@
     <MESSAGE value="修复购物车图片显示问题 删除问题" />
     <MESSAGE value="修复添加购物车商品 购物车无法查询bug" />
     <MESSAGE value="1.修复添加购物车商品无价格&#10;2.订单列表页面增加订单状态 订单类型&#10;3.更新主页捐赠信息展示方式&#10;4.添加我的捐赠物品页面并对接接口&#10;5.主页更新展示内容" />
-    <option name="LAST_COMMIT_MESSAGE" value="1.修复添加购物车商品无价格&#10;2.订单列表页面增加订单状态 订单类型&#10;3.更新主页捐赠信息展示方式&#10;4.添加我的捐赠物品页面并对接接口&#10;5.主页更新展示内容" />
+    <MESSAGE value="积分商品兑换功能完成&#10;部分bug修复" />
+    <option name="LAST_COMMIT_MESSAGE" value="积分商品兑换功能完成&#10;部分bug修复" />
   </component>
   <component name="WindowStateProjectService">
     <state x="-1138" y="404" key="#ESLint" timestamp="1648304938095">
@@ -414,36 +421,36 @@
     </state>
     <state x="-1233" y="211" key="FileChooserDialogImpl/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648352121936" />
     <state x="458" y="63" key="FileChooserDialogImpl/0.0.1280.672@0.0.1280.672" timestamp="1649380953976" />
-    <state width="1227" height="135" key="GridCell.Tab.0.bottom" timestamp="1649390848793">
+    <state width="1227" height="202" key="GridCell.Tab.0.bottom" timestamp="1649412791953">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state width="1894" height="263" key="GridCell.Tab.0.bottom/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010406677" />
-    <state width="1227" height="135" key="GridCell.Tab.0.bottom/0.0.1280.672@0.0.1280.672" timestamp="1649390848793" />
-    <state width="1227" height="135" key="GridCell.Tab.0.center" timestamp="1649390848793">
+    <state width="1227" height="202" key="GridCell.Tab.0.bottom/0.0.1280.672@0.0.1280.672" timestamp="1649412791953" />
+    <state width="1227" height="202" key="GridCell.Tab.0.center" timestamp="1649412791953">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state width="1894" height="263" key="GridCell.Tab.0.center/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010406677" />
-    <state width="1227" height="135" key="GridCell.Tab.0.center/0.0.1280.672@0.0.1280.672" timestamp="1649390848793" />
-    <state width="1227" height="135" key="GridCell.Tab.0.left" timestamp="1649390848793">
+    <state width="1227" height="202" key="GridCell.Tab.0.center/0.0.1280.672@0.0.1280.672" timestamp="1649412791953" />
+    <state width="1227" height="202" key="GridCell.Tab.0.left" timestamp="1649412791952">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state width="1894" height="263" key="GridCell.Tab.0.left/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010406677" />
-    <state width="1227" height="135" key="GridCell.Tab.0.left/0.0.1280.672@0.0.1280.672" timestamp="1649390848793" />
-    <state width="1227" height="135" key="GridCell.Tab.0.right" timestamp="1649390848793">
+    <state width="1227" height="202" key="GridCell.Tab.0.left/0.0.1280.672@0.0.1280.672" timestamp="1649412791952" />
+    <state width="1227" height="202" key="GridCell.Tab.0.right" timestamp="1649412791953">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state width="1894" height="263" key="GridCell.Tab.0.right/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010406677" />
-    <state width="1227" height="135" key="GridCell.Tab.0.right/0.0.1280.672@0.0.1280.672" timestamp="1649390848793" />
+    <state width="1227" height="202" key="GridCell.Tab.0.right/0.0.1280.672@0.0.1280.672" timestamp="1649412791953" />
     <state x="20" y="0" key="SettingsEditor" timestamp="1648538709383">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1591" y="73" key="SettingsEditor/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010928609" />
     <state x="20" y="0" key="SettingsEditor/0.0.1280.672@0.0.1280.672" timestamp="1648538709383" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1648893973486">
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1649399196163">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648382771583" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1648893973486" />
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1649399196163" />
     <state x="93" y="93" width="1095" height="487" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1648801355345">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
@@ -456,10 +463,10 @@
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="213" y="145" key="run.anything.popup/0.0.1280.672@0.0.1280.672" timestamp="1649392207384" />
-    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup" timestamp="1649389214167">
+    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup" timestamp="1649411766607">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1402" y="0" width="880" height="1030" key="search.everywhere.popup/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648360597114" />
-    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup/0.0.1280.672@0.0.1280.672" timestamp="1649389214167" />
+    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup/0.0.1280.672@0.0.1280.672" timestamp="1649411766607" />
   </component>
 </project>
