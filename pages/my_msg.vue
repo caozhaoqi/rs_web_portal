@@ -18,16 +18,22 @@
             <div>
               <ul>
                 <li>
-                  <P>用户昵称:&nbsp;<span>{{ruleForm.username}}</span></P>
+                  <P>昵称:&nbsp;<span>{{ruleForm.username}}</span></P>
                 </li>
                 <li>
-                  <P>用户ID:&nbsp;<span>{{ruleForm.userid}}</span></P>
+                  <P>ID:&nbsp;<span>{{ruleForm.userid}}</span></P>
                 </li>
                 <li>
-                  <P>性别:&nbsp;<span>{{ruleForm.utype}}</span></P>
+                  <P>性别:&nbsp;<span>男</span></P>
                 </li>
                 <li>
-                  <P>所在地区:&nbsp;<span>天津</span></P>
+                  <P>等级:&nbsp;<span>Lv: {{points_grade}}</span></P>
+                </li>
+                <li>
+                  <P>积分:&nbsp;<span>{{points_count}}</span></P>
+                </li>
+                <li>
+                  <P>地区:&nbsp;<span>天津</span></P>
                 </li>
                 <li>
                   <P>出生日期:&nbsp;<span>1997.8.28</span></P>
@@ -108,6 +114,8 @@
   import utilApi from '@/utils/utils'
   import sysConfig from '@/utils/sysConfig'
   import util from "../utils/utils";
+  import points from "../api/points";
+  import utils from "../utils/utils";
   export default {
     data() {
       return {
@@ -161,25 +169,7 @@
         options: [{
           value: '广东',
           label: '广东',
-          children: [{
-            value: '广州',
-            label: '广州',
-          }, {
-            value: '深圳',
-            label: '深圳',
-          }, {
-            value: '东莞',
-            label: '东莞',
-          }, {
-            value: '湛江',
-            label: '湛江',
-          }, {
-            value: '云浮',
-            label: '云浮',
-          }, {
-            value: '其他',
-            label: '其他',
-          }]
+          children: []
         }, {
           value: '上海',
           label: '上海',
@@ -217,6 +207,8 @@
         db: null,
         // 全部任务清单
         List: [],
+        points_count:'',
+        points_grade:'',
         // 添加任务清单
         addList: {
           id: '2018324141',
@@ -231,12 +223,21 @@
       };
     },
     created() {
-    //TODO 获取用户等级积分信息
+    //获取用户等级积分信息
+      this.get_grade_count();
     },
     mounted() {
       this.refresh_user();
     },
     methods: {
+      get_grade_count(){
+        points.get_points_id(utils.getCookie("id")).then(res => {
+          if (res.success){
+            this.points_count = res.points.count;
+            this.points_grade = res.points.grade;
+          }
+        })
+      },
       refresh_user: function () {
 
         let activeUser = utilApi.getActiveUser();

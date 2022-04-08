@@ -14,5 +14,28 @@ export default{
       method: 'get',
       })
   },
+// getPointsByUserId 根据用户id获取用户积分信息
+  get_points_id(id){
+    return request({
+      url: `/${api_group}/${api_name}/getpointsbyuserid?userid=`+id,
+      method: 'get',
+    })
+  },
+//  更新用户积分信息
+  update_goods_count_api(id,data) {
+    return request({
+      url: `/${api_group}/${api_name}/updatepoints/`+id,
+      method:'put',
+      data:data
+    })
+  },
+//  points/gradegoods/updategoodsgrade 更新积分物品信息
+  update_goods_grade_api(id,data) {
+    return request({
+      url: `/${api_group}/${api_name}/gradegoods/updategoodsgrade/`+id,
+      method:'put',
+      params:data
+    })
+  },
 
 }

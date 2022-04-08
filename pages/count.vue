@@ -3,7 +3,7 @@
   <div class="layui-fulid" id="house-login" style="height: 1024px">
     <div class="layui-form" style="width: 1000px">
       <p>积分兑换页面 </p>
-      <el-link type="info">您当前积分为：{{count}}</el-link>
+      <el-link type="info">您当前积分为：{{points_count}}</el-link>
       <br>
       <el-link type="info" style="margin-top: 20px;margin-bottom: 20px">可选择兑换物品：</el-link>
 
@@ -63,6 +63,7 @@
   import userApi from '@/api/user'
   import {setUser} from '@/utils/auth'
   import points from "../api/points";
+  import utils from "../utils/utils";
 
   export default {
     data() {
@@ -72,16 +73,22 @@
           size: 10,
           total: 0,
         },
-        count: 0,
+        points_count: '',
         tableData: []
       }
     },
     created(){
-      //TODO 查询用户积分信息
-
       this.init_data()
+      this.get_grade_count();
     },
     methods: {
+      get_grade_count(){
+        points.get_points_id(utils.getCookie("id")).then(res => {
+          if (res.success){
+            this.points_count = res.points.count;
+          }
+        })
+      },
       init_data(){
         //  获取用户id
         points.find_grade_goods_list(this.pageParam.page,this.pageParam.size).then(res => {
@@ -103,9 +110,21 @@
         this.init_data();
       },
       handleClick(row) {
-        //TODO 判断用户积分是否足够兑换物物品
-        //TODO 调用兑换物品接口
-        console.log(row);
+        console.log(row)
+        let goods_count = row.grade_count;
+        if (goods_count > this.points_count || row.goods_count < 0){
+          this.$message.error("你的积分不足或物品已兑换完！")
+        }else {
+          this.$message.success("开始兑换")
+          this.$router.push({
+            name: 'count_count',
+            params: {
+              goods_id: row.id,
+              goods_count: row.goods_count,
+              goods_name: row.grade_goods_name,
+            }
+          })
+        }
       }
 
     }
