@@ -35,7 +35,7 @@ export default {
    */
   get_recycle_goods() {
     return request({
-      url: '/' + api_group + '/' + api_name + '/getrecyclegoodsbyapp/list/1/10',
+      url: '/' + api_group + '/' + api_name + '/getrecyclegoodsbyapp/list/1/12',
       method: 'get'
     });
   },

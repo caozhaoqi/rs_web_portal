@@ -1,7 +1,7 @@
 <template>
 
-  <div class="layui-fulid" id="house-login" style="height: 920px">
-    <div class="layui-form" style="height: 820px;width:800px; text-align: center">
+  <div class="layui-fulid" id="house-login" style="height: 720px">
+    <div class="layui-form" style="height: 720px;width:400px; text-align: center">
       <p>用户注册  </p>
 
       <div class="layui-input-block login">
@@ -20,13 +20,14 @@
 
       <div class="layui-input-block login">
 
-<!--        <div class="layui-input-inline">-->
-        <el-radio-group v-model="user.sex" label-width="920px" style="display: flex; flex-direction: row">
-<!--          <i class="layui-icon layui-icon-home"></i>-->
-          <el-radio label="男"></el-radio>
-          <el-radio label="女"></el-radio>
+        <div class="layui-input-inline" style="width:400px; height: 60px; margin-right:90px;display: flex; flex-direction: row;margin-bottom: 20px;justify-content: left; align-content: start">
+          <i class="layui-icon layui-icon-home"></i>
+        <el-radio-group v-model="user.sex" class="layui-input" label-width="20px"  >
+
+          <el-radio label="男" style="margin-top: 20px;"></el-radio>
+          <el-radio label="女" ></el-radio>
         </el-radio-group>
-<!--        </div>-->
+        </div>
       </div>
       <el-upload
         :before-remove="handleRemove"
@@ -38,6 +39,7 @@
         :on-success="handleSuccess"
         action="/api/filesystem/upload"
         list-type="picture-card"
+        style="margin-bottom: 20px"
         name="multipartFile">
         <i class="el-icon-plus"></i>
       </el-upload>
