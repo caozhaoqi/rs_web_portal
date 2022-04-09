@@ -1,6 +1,6 @@
 <template>
 
-  <div class="layui-fulid" id="house-login" style="height: 720px">
+  <div class="layui-fulid" id="house-login" style="height: 820px">
     <div class="layui-form" style="height: 720px;width:400px; text-align: center">
       <p>用户注册  </p>
 
