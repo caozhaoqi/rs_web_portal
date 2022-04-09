@@ -45,7 +45,7 @@
           </router-link>
 
           <div class="layui-input-inline">
-            <input type="text" placeholder="搜索好物" class="layui-input"><i class="layui-icon layui-icon-house-find"></i>
+            <input type="text" placeholder="搜索所需服务或物品" class="layui-input"><i class="layui-icon layui-icon-house-find"></i>
           </div>
           <router-link to="/ShopCart"> <a class="shop"><i class="layui-icon layui-icon-house-shop"></i><span
             class="layui-badge">1</span></a></router-link>
@@ -57,7 +57,7 @@
           <router-link to="/fix" class="layui-nav-item" tag="li" active-class="active" exact><a>物品寄修</a></router-link>
           <router-link to="/donate" class="layui-nav-item" tag="li" active-class="active" exact><a>爱心捐赠</a></router-link>
           <router-link to="/count" class="layui-nav-item" tag="li" active-class="active" exact><a>积分兑换</a></router-link>
-          <router-link to="/more" class="layui-nav-item" tag="li" active-class="active" exact><a>更多</a></router-link>
+          <router-link to="" class="layui-nav-item" tag="li" active-class="active" exact><a>更多</a></router-link>
         </ul>
         <button id="switch">
           <span></span><span class="second"></span><span class="third"></span>

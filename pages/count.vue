@@ -79,10 +79,31 @@
       }
     },
     created(){
+
       this.init_data()
       this.get_grade_count();
     },
+    mounted(){
+      this.refresh_user();
+    },
     methods: {
+      refresh_user: function () {
+
+        let activeUser = utils.getActiveUser();
+        if (activeUser) {
+          // this.login_show = true;
+
+          // this.user = activeUser;
+          // this.username = this.user.username;
+          // this.get_user_id();
+          // this.$router.push('/');
+        } else {
+          this.$router.push('/user/login');
+          // this.login = false;
+          console.log("您尚未登录！")
+          this.$message.error("您未登录，请登录后再操作！")
+        }
+      },
       get_grade_count(){
         points.get_points_id(utils.getCookie("id")).then(res => {
           if (res.success){

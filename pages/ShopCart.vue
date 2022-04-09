@@ -125,9 +125,27 @@
     mounted() {
       //  拉取购物车数据
       //获取用户id
+      this.refresh_user();
       this.init_data();
     },
     methods: {
+      refresh_user: function () {
+
+        let activeUser = utilApi.getActiveUser();
+        if (activeUser) {
+          // this.login_show = true;
+
+          // this.user = activeUser;
+          // this.username = this.user.username;
+          // this.get_user_id();
+          // this.$router.push('/');
+        } else {
+          this.$router.push('/user/login');
+          // this.login = false;
+          console.log("您尚未登录！")
+          this.$message.error("您未登录，请登录后再操作！")
+        }
+      },
       //解决触发两次handleSelectionChange
       getkey(row) {
         //row.id的id必须存在并且是唯一的值
