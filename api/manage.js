@@ -87,5 +87,15 @@ export default {
       url: '/' + api_group + '/' + api_name + '/verification?verCode='+verCode+'&verKey='+verKey,
       method: 'post'
     });
-  }
+  },
+
+//  获取物品评论信息GET /manage/getgoodscomment/list/{page}/{size}
+  get_goods_comment(page,size,goods_id) {
+    return request({
+      url: '/' + api_group + '/' + api_name + '/getgoodscomment/list/'+page+'/'+size+'?goods_id='+goods_id,
+      method: 'get'
+    });
+  },
+//  p评论
+
 }

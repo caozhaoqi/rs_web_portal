@@ -16,7 +16,7 @@
     <!-- 主要内容 -->
     <div class="main">
       <!-- 左侧商品轮播图 -->
-      <div class="block">
+      <div class="block" style="margin-right: 20px">
         <el-carousel height="560px" v-if="productPicture.length>0">
           <el-carousel-item >
             <img style="height:560px;" :src="productPicture"  />
@@ -64,7 +64,7 @@
         <!-- 内容区底部按钮 -->
         <div class="button">
           <el-button class="shop-cart" :disabled="dis" @click="addShoppingCart">加入购物车</el-button>
-          <el-button class="like" @click="addCollect">喜欢</el-button>
+          <el-button class="like" @click="addCollect">立即购买</el-button>
         </div>
         <!-- 内容区底部按钮END -->
         <div class="pro-policy">
@@ -81,6 +81,9 @@
             <li>
               <i class="el-icon-circle-check"></i> 7天价格保护
             </li>
+            <li>
+              <i class="el-icon-s-comment" @click="comment()"></i> 查看评价
+            </li>
           </ul>
         </div>
       </div>
@@ -95,6 +98,7 @@
   import sysConfig from '@/utils/sysConfig'
   import utils from "../utils/utils";
   import orderApi from "../api/order";
+
   export default {
     data() {
       return {
@@ -128,6 +132,14 @@
       // }
     },
     methods: {
+      comment(){
+        this.$router.push({
+          name: 'evaluate',
+          params: {
+            goods_id: this.productID,
+          }
+        })
+      },
       // ...mapActions(["unshiftShoppingCart"a, "addShoppingCartNum"]),
       // 获取商品详细信息
       getDetails(id) {
