@@ -79,7 +79,7 @@ export default{
     return request({
       url: '/' + api_group + '/' + api_name + '/updateuseraddress/'+id,
       method: 'put',
-      params: data
+      data: data
     })
   },
 //  删除地址信息

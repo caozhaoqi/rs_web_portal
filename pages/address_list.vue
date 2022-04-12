@@ -182,7 +182,7 @@
           "area": 0,
           "address_name": "",
           "address_details": "",
-          "is_default": 1,
+          "is_default": 0,
           "zip_code": "",
           "realname": "",
           "home_phone": "",
@@ -281,9 +281,12 @@
         this.$refs[formName].validate((valid) => {
           if (valid) {
             // alert('submit!');
-
-
-            console.log(this.ruleForm.id)
+            if (this.ruleForm.is_default){
+              this.ruleForm.is_default = 1;
+            }else {
+              this.ruleForm.is_default = 0;
+            }
+            // console.log(this.ruleForm)
             //add
             users.edit_address(this.ruleForm.id,this.ruleForm).then(res => {
               if (res.success){

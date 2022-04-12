@@ -25,12 +25,7 @@
     </select>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="add address manage">
-      <change afterPath="$PROJECT_DIR$/pages/address_list.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/users.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/users.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/my_msg.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/my_msg.vue" afterDir="false" />
-    </list>
+    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="add address manage" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -147,6 +142,7 @@
       <workItem from="1649741080130" duration="13623000" />
       <workItem from="1649756395323" duration="5000" />
       <workItem from="1649757358975" duration="249000" />
+      <workItem from="1649757973689" duration="929000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -488,35 +484,35 @@
     </state>
     <state x="-1296" y="200" key="#com.intellij.refactoring.safeDelete.UnsafeUsagesDialog/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648306303615" />
     <state x="416" y="41" key="#com.intellij.refactoring.safeDelete.UnsafeUsagesDialog/0.0.1280.672@0.0.1280.672" timestamp="1649380963072" />
-    <state x="93" y="93" width="1095" height="487" key="DiffContextDialog" timestamp="1649742398950">
+    <state x="93" y="93" width="1095" height="487" key="DiffContextDialog" timestamp="1649758143208">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state x="93" y="93" width="1095" height="487" key="DiffContextDialog/0.0.1280.672@0.0.1280.672" timestamp="1649742398950" />
+    <state x="93" y="93" width="1095" height="487" key="DiffContextDialog/0.0.1280.672@0.0.1280.672" timestamp="1649758143208" />
     <state x="458" y="63" key="FileChooserDialogImpl" timestamp="1649658154178">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1233" y="211" key="FileChooserDialogImpl/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648352121936" />
     <state x="458" y="63" key="FileChooserDialogImpl/0.0.1280.672@0.0.1280.672" timestamp="1649658154178" />
-    <state width="1227" height="3" key="GridCell.Tab.0.bottom" timestamp="1649755443475">
+    <state width="1227" height="161" key="GridCell.Tab.0.bottom" timestamp="1649758907142">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state width="1894" height="263" key="GridCell.Tab.0.bottom/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010406677" />
-    <state width="1227" height="3" key="GridCell.Tab.0.bottom/0.0.1280.672@0.0.1280.672" timestamp="1649755443475" />
-    <state width="1227" height="3" key="GridCell.Tab.0.center" timestamp="1649755443475">
+    <state width="1227" height="161" key="GridCell.Tab.0.bottom/0.0.1280.672@0.0.1280.672" timestamp="1649758907142" />
+    <state width="1227" height="161" key="GridCell.Tab.0.center" timestamp="1649758907141">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state width="1894" height="263" key="GridCell.Tab.0.center/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010406677" />
-    <state width="1227" height="3" key="GridCell.Tab.0.center/0.0.1280.672@0.0.1280.672" timestamp="1649755443475" />
-    <state width="1227" height="3" key="GridCell.Tab.0.left" timestamp="1649755443475">
+    <state width="1227" height="161" key="GridCell.Tab.0.center/0.0.1280.672@0.0.1280.672" timestamp="1649758907141" />
+    <state width="1227" height="161" key="GridCell.Tab.0.left" timestamp="1649758907141">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state width="1894" height="263" key="GridCell.Tab.0.left/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010406677" />
-    <state width="1227" height="3" key="GridCell.Tab.0.left/0.0.1280.672@0.0.1280.672" timestamp="1649755443475" />
-    <state width="1227" height="3" key="GridCell.Tab.0.right" timestamp="1649755443475">
+    <state width="1227" height="161" key="GridCell.Tab.0.left/0.0.1280.672@0.0.1280.672" timestamp="1649758907141" />
+    <state width="1227" height="161" key="GridCell.Tab.0.right" timestamp="1649758907142">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state width="1894" height="263" key="GridCell.Tab.0.right/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010406677" />
-    <state width="1227" height="3" key="GridCell.Tab.0.right/0.0.1280.672@0.0.1280.672" timestamp="1649755443475" />
+    <state width="1227" height="161" key="GridCell.Tab.0.right/0.0.1280.672@0.0.1280.672" timestamp="1649758907142" />
     <state x="20" y="0" key="SettingsEditor" timestamp="1649741537362">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
