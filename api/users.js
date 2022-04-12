@@ -57,5 +57,43 @@ export default{
       method: 'post',
       params: id
     })
-  }
+  },
+//  http://zdyouxian.com:42000/users/getuseraddress/list/1/10?userId=1
+//   根据用户id查询地址信息
+  find_user_address(page,size,userId){
+    return request({
+      url: '/' + api_group + '/' + api_name + '/getuseraddress/list/'+page+'/'+size+'?userId='+userId,
+      method: 'get'
+    });
+  },
+//  添加地址信息GET /users/getuseraddress
+  add_address(data){
+    return request({
+      url: '/' + api_group + '/' + api_name + '/adduseraddress',
+      method: 'post',
+      params: data
+    })
+  },
+//  修改地址信息
+  edit_address(id,data){
+    return request({
+      url: '/' + api_group + '/' + api_name + '/updateuseraddress/'+id,
+      method: 'put',
+      params: data
+    })
+  },
+//  删除地址信息
+  del_useraddress(id) {
+    return request({
+      url: `/${api_group}/${api_name}/deluseraddress?id=`+id ,
+      method: 'delete',
+    })
+  },
+//  查询详细地址
+  get_address_details(id) {
+    return request({
+      url: '/' + api_group + '/' + api_name + '/getuseraddressbyid?id='+id,
+      method: 'get'
+    });
+  },
 }

@@ -45,6 +45,9 @@
                   <P>个人简介:&nbsp;<span>无</span></P>
                 </li>
                 <li>
+                  <P @click="address_list()">地址信息:&nbsp;<span>点击查看</span></P>
+                </li>
+                <li>
                   <p>
                     <el-button type="primary" class="edit" @click="EditInfo">编辑</el-button>
                   </p>
@@ -230,6 +233,9 @@
       this.refresh_user();
     },
     methods: {
+      address_list(){
+        this.$router.push("address_list")
+      },
       get_grade_count(){
         points.get_points_id(utils.getCookie("id")).then(res => {
           if (res.success){
