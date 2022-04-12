@@ -6,17 +6,40 @@
         <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
         <item name="LOCAL_ROOT" type="e8cecc67:BranchNodeDescriptor" />
       </path>
+      <path>
+        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="REMOTE_ROOT" type="e8cecc67:BranchNodeDescriptor" />
+      </path>
+      <path>
+        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="REMOTE_ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="GROUP_NODE:origin" type="e8cecc67:BranchNodeDescriptor" />
+      </path>
     </expand>
-    <select />
+    <select>
+      <path>
+        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="LOCAL_ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="BRANCH:master" type="e8cecc67:BranchNodeDescriptor" />
+      </path>
+    </select>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="2022 04 09">
-      <change afterPath="$PROJECT_DIR$/pages/evaluate.vue" afterDir="false" />
+    <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="add evaluate.vue">
+      <change afterPath="$PROJECT_DIR$/assets/json/emoji.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/doc/jizhang.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/doc/mybatis.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/doc/recycle_shop.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/doc/rs_user.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/manage.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/manage.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/recycle_detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/recycle_detail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/order.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/order.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/reply-input.vue" beforeDir="false" afterPath="$PROJECT_DIR$/components/reply-input.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/reply-list.vue" beforeDir="false" afterPath="$PROJECT_DIR$/components/reply-list.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/基于微服务架构的校园线上二手回收与寄修系统设计与实现.docx" beforeDir="false" afterPath="$PROJECT_DIR$/doc/基于微服务架构的校园线上二手回收与寄修系统设计与实现.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/layouts/default.vue" beforeDir="false" afterPath="$PROJECT_DIR$/layouts/default.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/evaluate.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/evaluate.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,7 +72,7 @@
     <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
     <property name="editor.config.ad.shown" value="true" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/pages" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/doc" />
     <property name="node.js.detected.package.eslint" value="true" />
     <property name="node.js.detected.package.standard" value="true" />
     <property name="node.js.path.for.package.eslint" value="project" />
@@ -57,16 +80,16 @@
     <property name="node.js.selected.package.eslint" value="(autodetect)" />
     <property name="node.js.selected.package.standard" value="" />
     <property name="nodejs_package_manager_path" value="npm" />
-    <property name="settings.editor.selected.configurable" value="copyright.filetypes.Vue.js" />
+    <property name="settings.editor.selected.configurable" value="settings.gitee" />
     <property name="ts.external.directory.path" value="D:\Program Files\JetBrains\WebStorm 2020.1\plugins\JavaScriptLanguage\jsLanguageServicesImpl\external" />
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Download\vue_portal-master\vue_portal-master\doc" />
       <recent name="D:\Download\vue_portal-master\vue_portal-master\pages" />
       <recent name="E:\czq\personFile\bishe_file\rs_web_portal\doc" />
       <recent name="E:\czq\personFile\bishe_file\rs_web_portal\api" />
       <recent name="E:\czq\personFile\bishe_file\rs_web_portal\pages" />
-      <recent name="D:\Download\vue_portal-master\vue_portal-master\api" />
     </key>
   </component>
   <component name="RunManager">
@@ -127,6 +150,11 @@
       <workItem from="1649658552772" duration="1490000" />
       <workItem from="1649660170106" duration="5244000" />
       <workItem from="1649665980434" duration="4138000" />
+      <workItem from="1649671959057" duration="1055000" />
+      <workItem from="1649726891520" duration="6817000" />
+      <workItem from="1649735386250" duration="717000" />
+      <workItem from="1649739549341" duration="1168000" />
+      <workItem from="1649741080130" duration="454000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -366,7 +394,14 @@
       <option name="project" value="LOCAL" />
       <updated>1649518048127</updated>
     </task>
-    <option name="localTasksCounter" value="35" />
+    <task id="LOCAL-00035" summary="add evaluate.vue">
+      <created>1649672561448</created>
+      <option name="number" value="00035" />
+      <option name="presentableId" value="LOCAL-00035" />
+      <option name="project" value="LOCAL" />
+      <updated>1649672561448</updated>
+    </task>
+    <option name="localTasksCounter" value="36" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -377,7 +412,19 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State />
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="master" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
           </value>
         </entry>
       </map>
@@ -400,9 +447,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
-    <MESSAGE value="update recycle shop" />
-    <MESSAGE value="搭建购买页面大体框架" />
-    <MESSAGE value="对接活动详情请页面接口&#10;对接回收物品详情页面接口" />
     <MESSAGE value="回收页面&#10;回收物流生成页面&#10;回收信息确认页面&#10;功能添加接口对接" />
     <MESSAGE value="修复用户未登录可操作购物车 回收物品操作bug" />
     <MESSAGE value="修复物品提交参数传递bug&#10;修复图片上传bug&#10;修复其余bug&#10;物品回收功能完成" />
@@ -425,13 +469,17 @@
     <MESSAGE value="注册界面美化" />
     <MESSAGE value="add doc" />
     <MESSAGE value="2022 04 09" />
-    <option name="LAST_COMMIT_MESSAGE" value="2022 04 09" />
+    <MESSAGE value="add evaluate.vue" />
+    <MESSAGE value="fix evaluate.vue" />
+    <MESSAGE value="fix evaluation" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix evaluation" />
   </component>
   <component name="WindowStateProjectService">
-    <state x="-1138" y="404" key="#ESLint" timestamp="1648304938095">
-      <screen x="-1920" y="0" width="1920" height="1032" />
+    <state x="521" y="263" key="#ESLint" timestamp="1649733127597">
+      <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1138" y="404" key="#ESLint/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648304938095" />
+    <state x="521" y="263" key="#ESLint/0.0.1280.672@0.0.1280.672" timestamp="1649733127597" />
     <state x="92" y="0" width="1164" height="672" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1648627827818">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
@@ -450,36 +498,36 @@
     </state>
     <state x="-1233" y="211" key="FileChooserDialogImpl/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648352121936" />
     <state x="458" y="63" key="FileChooserDialogImpl/0.0.1280.672@0.0.1280.672" timestamp="1649658154178" />
-    <state width="1227" height="40" key="GridCell.Tab.0.bottom" timestamp="1649665963071">
+    <state width="1227" height="3" key="GridCell.Tab.0.bottom" timestamp="1649733868400">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state width="1894" height="263" key="GridCell.Tab.0.bottom/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010406677" />
-    <state width="1227" height="40" key="GridCell.Tab.0.bottom/0.0.1280.672@0.0.1280.672" timestamp="1649665963071" />
-    <state width="1227" height="40" key="GridCell.Tab.0.center" timestamp="1649665963070">
+    <state width="1227" height="3" key="GridCell.Tab.0.bottom/0.0.1280.672@0.0.1280.672" timestamp="1649733868400" />
+    <state width="1227" height="3" key="GridCell.Tab.0.center" timestamp="1649733868399">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state width="1894" height="263" key="GridCell.Tab.0.center/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010406677" />
-    <state width="1227" height="40" key="GridCell.Tab.0.center/0.0.1280.672@0.0.1280.672" timestamp="1649665963070" />
-    <state width="1227" height="40" key="GridCell.Tab.0.left" timestamp="1649665963070">
+    <state width="1227" height="3" key="GridCell.Tab.0.center/0.0.1280.672@0.0.1280.672" timestamp="1649733868399" />
+    <state width="1227" height="3" key="GridCell.Tab.0.left" timestamp="1649733868399">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state width="1894" height="263" key="GridCell.Tab.0.left/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010406677" />
-    <state width="1227" height="40" key="GridCell.Tab.0.left/0.0.1280.672@0.0.1280.672" timestamp="1649665963070" />
-    <state width="1227" height="40" key="GridCell.Tab.0.right" timestamp="1649665963071">
+    <state width="1227" height="3" key="GridCell.Tab.0.left/0.0.1280.672@0.0.1280.672" timestamp="1649733868399" />
+    <state width="1227" height="3" key="GridCell.Tab.0.right" timestamp="1649733868400">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state width="1894" height="263" key="GridCell.Tab.0.right/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010406677" />
-    <state width="1227" height="40" key="GridCell.Tab.0.right/0.0.1280.672@0.0.1280.672" timestamp="1649665963071" />
-    <state x="20" y="0" key="SettingsEditor" timestamp="1649666292221">
+    <state width="1227" height="3" key="GridCell.Tab.0.right/0.0.1280.672@0.0.1280.672" timestamp="1649733868400" />
+    <state x="20" y="0" key="SettingsEditor" timestamp="1649741537362">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1591" y="73" key="SettingsEditor/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010928609" />
-    <state x="20" y="0" key="SettingsEditor/0.0.1280.672@0.0.1280.672" timestamp="1649666292221" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1649399196163">
+    <state x="20" y="0" key="SettingsEditor/0.0.1280.672@0.0.1280.672" timestamp="1649741537362" />
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1649741069100">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648382771583" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1649399196163" />
+    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1649741069100" />
     <state x="93" y="93" width="1095" height="487" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1648801355345">
       <screen x="0" y="0" width="1280" height="672" />
     </state>

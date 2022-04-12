@@ -98,4 +98,11 @@ export default {
   },
 //  p评论
 
+  add_goods_comment(data){
+    return request({
+      url: '/' + api_group + '/' + api_name + '/addgoodscomment',
+      method: 'post',
+      params:data
+    });
+  }
 }

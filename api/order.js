@@ -61,4 +61,11 @@ export default{
       params:userid
     })
   },
+//查询购物车解耦  http://zdyouxian.com:43000/order/getshopCart/count?
+  find_shopcart_count(user_id) {
+    return request({
+      url: `/${api_group}/${api_name}/getshopCart/count?user_id=`+user_id,
+      method: 'get'
+    })
+  },
 }

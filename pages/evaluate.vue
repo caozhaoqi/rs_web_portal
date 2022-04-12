@@ -1,13 +1,13 @@
-<template>
-  <div class="layui-fulid"
-       id="house-login"
-       style="height: 500px; margin-top: -60px">
-    <div class="layui-form" style="width: 600px; height: 420px">
+<template xmlns:width="http://www.w3.org/1999/xhtml">
+  <div class="layui-main"
+       >
+    <div class="layui-form" ref="form" :style="{'width': '600px','height': 220+this.count*160+'px',
+     'margin-left':'260px'}">
 
     <div class="reply-wrap">
       <h3>相关评论</h3>
       <h6 style="margin_bottom: 20px; margin-top: 20px">发表评论</h6>
-      <reply-input :id="''" v-model="textarea"></reply-input>
+      <reply-input :id="''" v-model="textarea" @input="input" @isclick="isclick"></reply-input>
       <h6>评论列表（{{count}}条）</h6>
       <reply-list :curIndex="curIndex" :list="list" @change="change"></reply-list>
     </div>
@@ -18,6 +18,8 @@
   import ReplyList from '../components/reply-list'
   import ReplyInput from '../components/reply-input'
   import manage from '../api/manage'
+  import utils from "../utils/utils";
+  import * as sysConfig from "../utils/sysConfig";
 
   export default {
     data() {
@@ -31,42 +33,77 @@
         page: 1,
         size: 10,
         list: [],
-        detailObj: {}
+        detailObj: {},
+        is_click: false,
+        content:'',
+        "goodsComment": {
+          "all_reply": 0,
+          "content_text": "",
+          "goods_id": "",
+          "like_num": 0,
+          "name": "",
+          "parent_id": "",
+          "url": ""
+        },
+        user:{
+
+        }
       }
     },
     components: {
       ReplyList,
       ReplyInput
     },
+    mounted() {
+      this.user = utils.getActiveUser();
+      this.init_data();
+
+    },
     created() {
-      // this.replyList = this.deepSetList(this.list)
-      //根据商品id查询当前评论信息
-      this.goods_id = this.$route.params.goods_id;
-      manage.get_goods_comment(this.page, this.size, this.goods_id).then(res => {
-        if (res.success) {
-          if (res.queryResult.list !== [] || this.goods_id !== undefined) {
-            this.list = res.queryResult.list;
-            for (let i = 0; i < this.list.length; i++) {
-              this.list[i].time = this.transformTimestamp(res.queryResult.list[i].date);
-              this.list[i].userName = res.queryResult.list[i].name
-              this.list[i].support = res.queryResult.list[i].like_num
-              this.list[i].list = [];
-            }
-            this.count = res.queryResult.total;
-          }else {
-            this.list = [];
-            this.$message.info("暂无评论!")
-          }
-          console.log(this.list)
-        } else {
-          this.$message.error("网络错误，请返回首页刷新重试！")
-        }
-      })
-      // this.replyList = this.list
-      // console.log(this.replyList)
 
     },
     methods: {
+      init_data(){
+        // this.replyList = this.deepSetList(this.list)
+        //根据商品id查询当前评论信息
+        this.goods_id = this.$route.params.goods_id;
+        this.goodsComment.goods_id = this.goods_id;
+        manage.get_goods_comment(this.page, this.size, this.goods_id).then(res => {
+          if (res.success) {
+            if (res.queryResult.list !== [] || this.goods_id !== undefined) {
+              this.list = res.queryResult.list;
+              for (let i = 0; i < this.list.length; i++) {
+                this.list[i].time = this.transformTimestamp(res.queryResult.list[i].date);
+                this.list[i].userName = res.queryResult.list[i].name
+                this.list[i].support = res.queryResult.list[i].like_num
+                this.list[i].content = res.queryResult.list[i].content_text;
+                if (res.queryResult.list[i].url != null){
+                  this.list[i].avatar = sysConfig.imgApi + res.queryResult.list[i].url
+                }else {
+                  //无 则置空
+                  this.list[i].url = null;
+                }
+                // this.list[i].list = [];
+              }
+              this.count = res.queryResult.total;
+              //  动态改变 回复页面高度
+              if (res.queryResult.total > 2) {
+                this.$refs.form.height = 520 + 300 * res.queryResult.total + 'px';
+                console.log(this.$refs.form.height)
+              }
+            }else {
+              this.list = [];
+              this.$message.info("暂无评论!")
+            }
+
+          } else {
+            this.$message.error("网络错误，请返回首页刷新重试！")
+          }
+        })
+        // this.replyList = this.list
+        // console.log(this.replyList)
+
+      },
       transformTimestamp(timestamp) {
 
         let a = new Date(timestamp).getTime();
@@ -96,6 +133,28 @@
       change(obj) {
         this.curIndex = obj.id
         this.changeValById(this.replyList, obj.id)
+        // console.log(obj)
+      },
+      input(obj){
+        // this.console.log(obj)
+        this.content = obj;
+      },
+      isclick(obj){
+        this.is_click = obj;
+        if (this.is_click){
+        //  调用新增接口
+          this.goodsComment.name = this.user.username;
+          this.goodsComment.content_text =  this.content
+          this.goodsComment.url = this.user.userpic;
+          manage.add_goods_comment(this.goodsComment).then(res => {
+            if (res.success){
+              this.$message.success("评论成功！");
+              this.init_data();
+            }else {
+              this.$message.error("评论失败！")
+            }
+          })
+        }
       },
       // 重置
       changeValById(arr, id) {

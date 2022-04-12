@@ -2,7 +2,9 @@
   <div class="reply-item">
     <div v-for="item in list" :key="item.id" v-if="list.length">
       <div class="cont-wrap">
-        <el-avatar size="medium" :src="user.userpic"></el-avatar>
+        <el-avatar size="medium" v-show="!item.url" :src="user.userpic"></el-avatar>
+        <el-avatar size="medium" v-if="item.url" :src="item.avatar"></el-avatar>
+
         <div class="right-cont">
           <span class="user-name">{{item.userName}}</span>
           <span class="cont">{{item.content}}</span>
@@ -14,11 +16,11 @@
             </div>
           </div>
           <div v-show="item.showReply&&curIndex==item.id">
-            <reply-input :id="item.id" v-model="item.reply"></reply-input>
+            <reply-input :id="item.id" v-model="item.reply" @input="input"></reply-input>
           </div>
         </div>
       </div>
-      <div class="item-children" v-if="item.list&&item.list.length">
+      <div class="item-children" v-if="item.list">
         <reply-list :curIndex="curIndex" :list="item.list" @change="change"></reply-list>
       </div>
     </div>
@@ -57,9 +59,13 @@
     methods: {
       replyHandle(obj){
         this.$emit('change',obj)
+      //  回复 评价
       },
       change(obj){
         this.$emit('change',obj)
+      },
+      input(obj){
+        this.$emit('input',obj)
       }
     }
   }

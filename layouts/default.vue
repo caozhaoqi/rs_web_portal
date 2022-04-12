@@ -22,8 +22,6 @@
               <router-link to="/user/logout"><a href="javascript:void(0);">退出</a></router-link>
               <a class="margin-left-right10">|</a>
               <a href="http://wpa.qq.com/msgrd?v=3&uin=483966038&site=qq&menu=yes">在线客服</a>
-<!--                 <a class="margin-left-right10">|</a>-->
-<!--              <router-link to="/ShopCart"><a href="javascript:void(0);">购物车</a></router-link>-->
 
               <a class="margin-left-right10">|</a>
               <a href="http://app.zdyouxian.com">后台系统</a>
@@ -45,17 +43,20 @@
           </router-link>
 
           <div class="layui-input-inline">
-            <input type="text" placeholder="搜索所需服务或物品" class="layui-input"><i class="layui-icon layui-icon-house-find"></i>
+            <input type="text" placeholder="搜索所需服务或物品" class="layui-input"><i
+            class="layui-icon layui-icon-house-find"></i>
           </div>
-          <router-link to="/ShopCart"> <a class="shop"><i class="layui-icon layui-icon-house-shop"></i><span
-            class="layui-badge">1</span></a></router-link>
+          <router-link to="/ShopCart"><a class="shop"><i class="layui-icon layui-icon-house-shop"></i><span
+            class="layui-badge">{{count}}</span></a></router-link>
         </div>
         <ul class="layui-nav close">
           <router-link to="/" tag="li" class="layui-nav-item layui-this" active-class="active" exact><a>首页</a>
           </router-link>
-          <router-link to="/recycle" tag="li" class="layui-nav-item" active-class="active" exact><a>物品回收</a></router-link>
+          <router-link to="/recycle" tag="li" class="layui-nav-item" active-class="active" exact><a>物品回收</a>
+          </router-link>
           <router-link to="/fix" class="layui-nav-item" tag="li" active-class="active" exact><a>物品寄修</a></router-link>
-          <router-link to="/donate" class="layui-nav-item" tag="li" active-class="active" exact><a>爱心捐赠</a></router-link>
+          <router-link to="/donate" class="layui-nav-item" tag="li" active-class="active" exact><a>爱心捐赠</a>
+          </router-link>
           <router-link to="/count" class="layui-nav-item" tag="li" active-class="active" exact><a>积分兑换</a></router-link>
           <router-link to="" class="layui-nav-item" tag="li" active-class="active" exact><a>更多</a></router-link>
         </ul>
@@ -105,11 +106,14 @@
   import '~/assets/static/css/index.css'
   import {getUser} from '@/utils/auth'
   import utilApi from '@/utils/utils'
+  import order from "../api/order";
+  import utils from "../utils/utils";
 
   export default {
     data() {
       return {
-        user: {}
+        user: {},
+        count:0,
       }
     },
     created() {
@@ -126,6 +130,14 @@
           // this.logined = true;
           this.user = activeUser;
           // this.$router.push('/');
+          // http://zdyouxian.com:43000/order/getshopCart/count?
+        //用户登录后  调用查询购物车接口
+          order.find_shopcart_count(utils.getCookie("id")).then(res => {
+            if (res.success){
+              this.count = res.shopCartCount.count;
+            }
+          })
+
         } else {
           // this.$router.push('/user/login');
           console.log("您尚未登录！")
