@@ -1,8 +1,8 @@
 <template>
 
-  <div id="house-login" style="margin-top: -120px; height: 1150px">
-    <div class="layui-form" style="width: 1224px; height: 1150px">
-      <p>我的订单  </p>
+  <div class="layui-main" style="margin-top: 20px; height: 650px">
+    <div class="layui-form" style="width: 1224px; height: 650px">
+      <p style="margin-bottom: 20px">我的订单  </p>
         <el-table
           stripe
           :data="tableData"

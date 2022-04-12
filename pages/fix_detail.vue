@@ -1,9 +1,9 @@
 <template>
 
-  <div class="layui-fulid" id="house-login" style="height: 1200px">
-    <div class="layui-form" style="width: 600px; height: 1200px">
-      <p>进一步填写您的物流信息！ </p>
-      <el-form ref="form" :model="form" label-width="160px">
+  <div class="layui-main"  style="height: 600px">
+    <div class="layui-form" style="width: 1000px; height: 800px">
+      <h1 style="margin-left: 20px;margin-top: 20px;margin-bottom: 20px">进一步填写您的物流信息！ </h1>
+      <el-form ref="form" :model="form" label-width="200">
         <el-form-item label="维修人员">
           <el-select v-model="form.fix_user_id" placeholder="请选择维修人员" @change="select">
             <el-option

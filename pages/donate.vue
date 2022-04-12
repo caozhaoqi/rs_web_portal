@@ -1,11 +1,11 @@
 <template>
 
-  <div class="layui-fulid" id="house-login"
+  <div class="layui-main"
        style="height: 500px">
-    <div class="layui-form" style="width: 600px; height: 600px">
-      <p>捐赠您的爱心！ </p>
+    <div class="layui-form" style="width: 1000px; height: 400px">
+      <h1 style="margin-top: 40px;margin-bottom: 30px;margin-left: 30px">捐赠您的爱心！ </h1>
 
-      <el-form ref="form" :model="form" label-width="160px">
+      <el-form ref="form" :model="form" label-width="200px">
         <el-form-item label="捐献物品名称">
           <el-input v-model="form.name"></el-input>
         </el-form-item>

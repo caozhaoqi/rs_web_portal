@@ -1,9 +1,9 @@
 <template>
 
-  <div class="layui-fulid" id="house-login" style="height: 1200px">
-    <div class="layui-form" style="width: 600px; height: 1200px">
-      <p>即将完成！ </p>
-      <el-form ref="form" :model="form" label-width="160px">
+  <div class="layui-main"  style="height: 600px">
+    <div class="layui-form" style="width: 1000px; height: 600px">
+      <h1 style="margin-top: 30px;margin-bottom: 30px;margin-left: 30px">即将完成！ </h1>
+      <el-form ref="form" :model="form" label-width="200">
         <el-form-item label="支付价格">
           <el-input v-model="form.goods_count_price"></el-input>
         </el-form-item>

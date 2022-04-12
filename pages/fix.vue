@@ -1,10 +1,10 @@
 <template>
 
-  <div class="layui-fulid" id="house-login" style="height: 900px">
-    <div class="layui-form" style="width: 600px; height: 900px">
-      <p>物品寄修 </p>
+  <div class="layui-main" style="height: 600px">
+    <div class="layui-form" style="width: 1000px;height: 600px">
+      <h1 style="margin-top: 20px;margin-bottom: 31px;margin-left: 30px">物品寄修 </h1>
 
-      <el-form ref="form" :model="form" label-width="120px">
+      <el-form ref="form" :model="form" label-width="200px">
         <el-form-item label="产品名称">
           <el-input v-model="form.name"></el-input>
         </el-form-item>

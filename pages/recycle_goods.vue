@@ -1,10 +1,10 @@
 <template>
 
-  <div class="layui-fulid" id="house-login" style="height: 1200px">
-    <div class="layui-form" style="width: 600px; height: 1200px">
-      <p>进一步确认您的信息! </p>
+  <div class="layui-main"  style="height: 800px">
+    <div class="layui-form" style="width: 1000px; height: 800px">
+      <h1 style="margin-top: 30px;margin-bottom: 30px">进一步确认您的信息! </h1>
 
-      <el-form ref="form" :model="form" label-width="120px">
+      <el-form ref="form" :model="form" label-width="200px">
 
         <el-form-item label="选择你的地址信息">
           <el-select v-model="form.address_select_id" placeholder="请选择回收物品种类">

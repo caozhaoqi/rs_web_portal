@@ -1,10 +1,10 @@
 <template>
 
-  <div class="layui-fulid" id="house-login" style="height: 1200px">
-    <div class="layui-form" style="width: 600px; height: 1200px">
-      <p>回收你的物品 </p>
+  <div class="layui-main" style="height: 1200px">
+    <div class="layui-form" style="width: 1000px;height: 1200px">
+      <h1 style="margin-top: 50px;margin-bottom: 51px;margin-left: 100px">回收你的物品 </h1>
 
-      <el-form ref="form" :model="form" label-width="120px">
+      <el-form ref="form" :model="form" label-width="200px">
         <el-form-item label="物品名称">
           <el-input v-model="form.name"></el-input>
         </el-form-item>

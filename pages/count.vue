@@ -1,9 +1,9 @@
 <template>
 
-  <div class="layui-fulid" id="house-login"
-       style=" height: 1024px">
-    <div class="layui-form" style="width: 900px;height: 1024px">
-      <p>积分兑换页面 </p>
+  <div class="layui-main"
+       style=" height: 724px">
+    <div class="layui-form" style="height: 724px">
+      <h2 style="margin-top: 20px;margin-bottom: 20px">积分兑换页面 </h2>
       <el-link type="info">您当前积分为：{{points_count}}</el-link>
       <br>
       <el-link type="info" style="margin-top: 20px;margin-bottom: 20px">可选择兑换物品：</el-link>
@@ -31,7 +31,7 @@
         <el-table-column
           prop="grade_count"
           label="所需积分数"
-          width="120">
+          width="250">
         </el-table-column>
         <el-table-column
           fixed="right"

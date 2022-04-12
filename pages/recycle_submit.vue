@@ -1,8 +1,8 @@
 <template>
 
-  <div class="layui-fulid" id="house-login" style="height: 600px">
-    <div class="layui-form" style="width: 600px; height: 600px">
-      <p>确认您的回收物品信息 </p>
+  <div class="layui-main" style="height: 600px">
+    <div class="layui-form" style="width: 1000px; height: 600px">
+      <h1 style="margin-top: 30px;margin-bottom: 30px;margin-left: 20px">确认您的回收物品信息! </h1>
       <el-table
         :data="tableData"
         :props="tableData"
@@ -10,15 +10,15 @@
         <el-table-column
           prop="label"
           label="项目"
-          width="180">
+          width="500">
         </el-table-column>
         <el-table-column
           prop="value"
           label="内容"
-          width="360">
+          width="500">
         </el-table-column>
       </el-table>
-      <el-button type="primary" @click="onSubmit"> 提交信息</el-button>
+      <el-button type="primary" style="margin-top: 20px"  @click="onSubmit"> 提交信息</el-button>
     </div>
   </div>
 

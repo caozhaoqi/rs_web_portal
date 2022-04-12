@@ -1,11 +1,11 @@
 <template>
 
-  <div class="layui-fulid" id="house-login"
+  <div class="layui-main"
        style="height: 500px">
-    <div class="layui-form" style="width: 600px; height: 1200px">
-      <p>感谢使用，请您对服务做出评价！ </p>
+    <div class="layui-form" style="width: 1000px; height: 500px">
+      <h1 style="margin-top: 30px;margin-bottom: 30px;margin-left: 30px">感谢使用，请您对服务做出评价！ </h1>
 
-      <el-form ref="form" :model="form" label-width="160px">
+      <el-form ref="form" :model="form" label-width="200">
         <el-form-item label="请评价：">
           <el-rate
             v-model="form.rating"

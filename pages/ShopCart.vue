@@ -1,9 +1,8 @@
 <template>
-  <div class="layui-fulid" id="house-login" style="height: 720px">
-    <div id="ShopCart" style="margin-top: 200px">
-      <el-container>
-        <el-main>
-          <div style="text-align: left">
+  <div class="layui-main" style="height: 720px;margin-top: 20px;">
+<!--    <div id="ShopCart" style="margin-top: 200px">-->
+<!--        <el-main>-->
+          <div style="text-align: left;margin-top: 20px" class="layui-form">
             <!--          <p>-->
             <!--            <input type="search" name="" id="" value="" placeholder="请输入搜索内容" />-->
             <!--            <el-button type="primary" icon="el-icon-search">搜索</el-button>-->
@@ -68,24 +67,24 @@
                 </template>
               </el-table-column>
             </el-table>
-            <div class="cart-option">
-              <el-button type="danger" @click="batchDeleteCartGoods">删除选中商品</el-button>
-              <div class="other-info">
-                <div class="submit">
-                  <!--                <van-submit-bar :price="totalPrice*100" :disabled='cartList.length<=0' button-color='#bfa548' button-text="去结算" label='产品总额：'>-->
-                  <p class="submitBar">
-                    <span>继续购物</span>
-                    <span>去支付</span>
-                    <span>
-              共 <b>{{cartList.length}}</b> 件商品,
-              已选择 <b>{{multipleSelection.length}}</b> 件
-            </span>
-                  </p>
-                  <!--                </van-submit-bar>-->
-                </div>
-                >
-              </div>
-            </div>
+<!--            <div class="cart-option">-->
+<!--              <el-button type="danger" @click="batchDeleteCartGoods">删除选中商品</el-button>-->
+<!--              <div class="other-info">-->
+<!--                <div class="submit">-->
+<!--                  &lt;!&ndash;                <van-submit-bar :price="totalPrice*100" :disabled='cartList.length<=0' button-color='#bfa548' button-text="去结算" label='产品总额：'>&ndash;&gt;-->
+<!--                  <p class="submitBar">-->
+<!--                    <span>继续购物</span>-->
+<!--                    <span>去支付</span>-->
+<!--                    <span>-->
+<!--              共 <b>{{cartList.length}}</b> 件商品,-->
+<!--              已选择 <b>{{multipleSelection.length}}</b> 件-->
+<!--            </span>-->
+<!--                  </p>-->
+<!--                  &lt;!&ndash;                </van-submit-bar>&ndash;&gt;-->
+<!--                </div>-->
+<!--                >-->
+<!--              </div>-->
+<!--            </div>-->
             <!-- 分页器 -->
             <div class="block" style="margin-top:15px;">
               <el-pagination align='center' @size-change="handleSizeChange"
@@ -95,10 +94,9 @@
               </el-pagination>
             </div>
           </div>
-        </el-main>
-      </el-container>
+<!--        </el-main>-->
     </div>
-  </div>
+<!--  </div>-->
 </template>
 <script>
   import shop_cart_api from '@/api/order';
@@ -273,36 +271,36 @@
 </script>
 
 <style scoped>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+  /** {*/
+  /*  box-sizing: border-box;*/
+  /*  margin: 0;*/
+  /*  padding: 0;*/
+  /*}*/
 
-  #ShopCart {
-    position: absolute;
-    display: flex;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    /* background-color: #faffe5; */
-  }
+  /*#ShopCart {*/
+  /*  position: absolute;*/
+  /*  display: flex;*/
+  /*  top: 0;*/
+  /*  left: 0;*/
+  /*  width: 100%;*/
+  /*  height: 100%;*/
+  /*  !* background-color: #faffe5; *!*/
+  /*}*/
 
-  .el-header {
-    background-color: #cccccc;
-    color: #333;
-    text-align: center;
-    height: 5%;
-    line-height: 25px;
-  }
+  /*.el-header {*/
+  /*  background-color: #cccccc;*/
+  /*  color: #333;*/
+  /*  text-align: center;*/
+  /*  height: 5%;*/
+  /*  line-height: 25px;*/
+  /*}*/
 
-  .el-main {
-    /* background-color: #00ffff; */
-    text-align: center;
-    width: 100%;
-    height: 95%;
-  }
+  /*.el-main {*/
+  /*  !* background-color: #00ffff; *!*/
+  /*  text-align: center;*/
+  /*  width: 100%;*/
+  /*  height: 95%;*/
+  /*}*/
 
   .el-main > div {
     width: 90%;
