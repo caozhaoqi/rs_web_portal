@@ -1,8 +1,8 @@
 <template>
 
-  <div class="layui-main" style="height: 600px">
-    <div class="layui-form" style="width: 1000px; height: 600px">
-      <h1 style="margin-top: 30px;margin-bottom: 30px;margin-left: 20px">确认您的回收物品信息! </h1>
+  <div class="layui-main" style="height: 400px">
+    <div class="layui-form" style="width: 1000px; height: 400px">
+      <h1 style="margin-top: 30px;margin-bottom: 30px;margin-left: 410px">确认您的回收物品信息! </h1>
       <el-table
         :data="tableData"
         :props="tableData"
@@ -18,7 +18,7 @@
           width="500">
         </el-table-column>
       </el-table>
-      <el-button type="primary" style="margin-top: 20px"  @click="onSubmit"> 提交信息</el-button>
+      <el-button  type="primary" style="margin-top: 20px;margin-left: 480px"   @click="onSubmit"> 提交信息</el-button>
     </div>
   </div>
 

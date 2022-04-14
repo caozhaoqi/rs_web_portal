@@ -1,8 +1,8 @@
 <template>
 
   <div class="layui-main"
-       style=" height: 824px">
-    <div class="layui-form" style="width: 1100px;height: 1024px; margin-bottom: 100px;margin-left: 80px" >
+       style=" height: 724px">
+    <div class="layui-form" style="width: 1100px;height: 724px; margin-bottom: 100px;margin-left: 80px" >
       <h2 style="margin-top: 50px">地址信息 </h2>
 <!--      <el-link type="info">您当前积分为：{{沫}}</el-link>-->
       <br>

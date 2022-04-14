@@ -1,10 +1,10 @@
 <template>
 
-  <div class="layui-main"  style="height: 800px">
-    <div class="layui-form" style="width: 1000px; height: 800px">
-      <h1 style="margin-top: 30px;margin-bottom: 30px">进一步确认您的信息! </h1>
+  <div class="layui-main"  style="height: 500px">
+    <div class="layui-form" style="width: 750px; height: 500px">
+      <h1 style="margin-left:430px;margin-top: 30px;margin-bottom: 30px">进一步确认您的信息! </h1>
 
-      <el-form ref="form" :model="form" label-width="200px">
+      <el-form ref="form" :model="form" label-width="450px">
 
         <el-form-item label="选择你的地址信息">
           <el-select v-model="form.address_select_id" placeholder="请选择回收物品种类">
@@ -49,7 +49,7 @@
           <el-input v-model="form.express_name"></el-input>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="onSubmit">立即创建</el-button>
+          <el-button style="margin-left: 60px" type="primary" @click="onSubmit">立即创建</el-button>
           <!--          <el-button>取消</el-button>-->
         </el-form-item>
       </el-form>

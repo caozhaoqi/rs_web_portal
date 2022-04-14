@@ -1,11 +1,11 @@
 <template>
 
   <div class="layui-main"
-       style="height: 500px">
-    <div class="layui-form" style="width: 1000px; height: 400px">
-      <h1 style="margin-top: 40px;margin-bottom: 30px;margin-left: 30px">捐赠您的爱心！ </h1>
+       style="height: 400px">
+    <div class="layui-form" style="width: 800px; height: 400px">
+      <h1 style="margin-top: 40px;margin-bottom: 30px;margin-left: 500px">捐赠您的爱心！ </h1>
 
-      <el-form ref="form" :model="form" label-width="200px">
+      <el-form ref="form" :model="form" label-width="460px">
         <el-form-item label="捐献物品名称">
           <el-input v-model="form.name"></el-input>
         </el-form-item>
@@ -23,9 +23,10 @@
             <el-input-number v-model="form.count" @change="handleChange" :min="1" :max="10000000000" label="个数"></el-input-number>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="onSubmit">立即创建</el-button>
-          <!--          <el-button>取消</el-button>-->
+
         </el-form-item>
+        <el-button style="margin-left: 550px" type="primary" @click="onSubmit">立即创建</el-button>
+        <!--          <el-button>取消</el-button>-->
       </el-form>
 
     </div>

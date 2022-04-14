@@ -1,9 +1,18 @@
 <template>
 
-  <div class="layui-main"  style="height: 600px">
-    <div class="layui-form" style="width: 1000px; height: 800px">
-      <h1 style="margin-left: 20px;margin-top: 20px;margin-bottom: 20px">进一步填写您的物流信息！ </h1>
-      <el-form ref="form" :model="form" label-width="200">
+  <div class="layui-main"  style="height: 500px">
+    <div class="layui-form" style="width: 800px; height: 500px">
+      <h1 style="margin-left: 460px;margin-top: 20px;margin-bottom: 20px">进一步填写您的物流信息！ </h1>
+      <el-form ref="form" :model="form" label-width="450px">
+        <el-form-item label="寄送方式">
+          <el-input v-model="form.is_express"></el-input>
+        </el-form-item>
+        <el-form-item label="快递单号">
+          <el-input v-model="form.express_no"></el-input>
+        </el-form-item>
+        <el-form-item label="快递公司">
+          <el-input v-model="form.express_name"></el-input>
+        </el-form-item>
         <el-form-item label="维修人员">
           <el-select v-model="form.fix_user_id" placeholder="请选择维修人员" @change="select">
             <el-option
@@ -36,19 +45,9 @@
 <!--        </el-form-item>-->
 
 
-        <el-form-item label="寄送方式">
-          <el-input v-model="form.is_express"></el-input>
-        </el-form-item>
-        <el-form-item label="快递单号">
-          <el-input v-model="form.express_no"></el-input>
-        </el-form-item>
-        <el-form-item label="快递公司">
-          <el-input v-model="form.express_name"></el-input>
-        </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="onSubmit">确认信息</el-button>
+
+          <el-button style="margin-left: 550px" type="primary" @click="onSubmit">确认信息</el-button>
           <!--          <el-button>取消</el-button>-->
-        </el-form-item>
       </el-form>
       <!--      </el-form>-->
     </div>

@@ -1,7 +1,7 @@
 <template xmlns:width="http://www.w3.org/1999/xhtml">
   <div class="layui-main"
        >
-    <div class="layui-form" ref="form" :style="{'width': '600px','height': 220+this.count*160+'px',
+    <div class="layui-form" ref="form" :style="{'width': '600px','height': 320+this.count*160+'px',
      'margin-left':'260px'}">
 
     <div class="reply-wrap">

@@ -1,10 +1,10 @@
 <template>
 
-  <div class="layui-main" style="height: 600px">
-    <div class="layui-form" style="width: 1000px;height: 600px">
-      <h1 style="margin-top: 20px;margin-bottom: 31px;margin-left: 30px">物品寄修 </h1>
+  <div class="layui-main" style="height: 500px">
+    <div class="layui-form" style="width: 800px;height: 500px">
+      <h1 style="margin-top: 20px;margin-bottom: 31px;margin-left: 530px">物品寄修 </h1>
 
-      <el-form ref="form" :model="form" label-width="200px">
+      <el-form ref="form" :model="form" label-width="400px">
         <el-form-item label="产品名称">
           <el-input v-model="form.name"></el-input>
         </el-form-item>
@@ -49,7 +49,7 @@
           <el-input v-model="form.content"></el-input>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="onSubmit">确认信息</el-button>
+          <el-button style="margin-left: 140px" type="primary" @click="onSubmit">确认信息</el-button>
           <!--          <el-button>取消</el-button>-->
         </el-form-item>
       </el-form>

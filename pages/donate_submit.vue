@@ -1,10 +1,10 @@
 <template>
 
-  <div class="layui-main" style="height: 700px">
-    <div class="layui-form" style="width: 1000px; height: 700px">
-      <h1 style="margin-top: 30px;margin-bottom: 30px;margin-left: 30px">进一步确认您的捐赠信息! </h1>
+  <div class="layui-main" style="height: 340px">
+    <div class="layui-form" style="width: 1000px; height: 340px">
+      <h1 style="margin-top: 30px;margin-bottom: 30px;margin-left: 430px">进一步确认您的捐赠信息! </h1>
 
-      <el-form ref="form" :model="form" label-width="200">
+      <el-form ref="form" :model="form" label-width="500px">
 
         <el-form-item label="选择你的地址信息">
           <el-select v-model="form.address_select_id" placeholder="请选择回收物品种类">
@@ -21,7 +21,7 @@
         </el-form-item>
 
         <el-form-item label="选择快递员">
-          <el-select v-model="form.deliver_user_id" placeholder="请选择回收物品种类">
+          <el-select v-model="form.deliver_user_id" >
             <!--           <div v-for="(item,index) in category" :key="index">-->
 
 
@@ -39,19 +39,9 @@
         <el-form-item label="选择时间">
           <el-date-picker type="datetime" v-model="form.delivey_time"></el-date-picker>
         </el-form-item>
-        <el-form-item label="寄送方式">
-          <el-input v-model="form.is_express"></el-input>
-        </el-form-item>
-        <el-form-item label="快递单号">
-          <el-input v-model="form.express_no"></el-input>
-        </el-form-item>
-        <el-form-item label="快递公司">
-          <el-input v-model="form.express_name"></el-input>
-        </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="onSubmit">立即创建</el-button>
+
+          <el-button style="margin-left: 530px" type="primary" @click="onSubmit">立即创建</el-button>
           <!--          <el-button>取消</el-button>-->
-        </el-form-item>
       </el-form>
     </div>
   </div>

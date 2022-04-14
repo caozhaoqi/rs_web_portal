@@ -1,9 +1,9 @@
 <template>
 
-  <div class="layui-main"  style="height: 600px">
-    <div class="layui-form" style="width: 1000px; height: 600px">
-      <h1 style="margin-top: 30px;margin-bottom: 30px;margin-left: 30px">即将完成！ </h1>
-      <el-form ref="form" :model="form" label-width="200">
+  <div class="layui-main"  style="height: 400px">
+    <div class="layui-form" style="width: 800px; height: 400px">
+      <h1 style="margin-top: 30px;margin-bottom: 30px;margin-left: 540px">即将完成！ </h1>
+      <el-form ref="form" :model="form" label-width="400px">
         <el-form-item label="支付价格">
           <el-input v-model="form.goods_count_price"></el-input>
         </el-form-item>
@@ -25,7 +25,7 @@
           <el-input type="textarea" v-model="form.content"></el-input>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="onSubmit">确认信息</el-button>
+          <el-button style="margin-left: 160px" type="primary" @click="onSubmit">确认信息</el-button>
           <!--          <el-button>取消</el-button>-->
         </el-form-item>
       </el-form>

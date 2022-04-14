@@ -1,10 +1,10 @@
 <template>
 
-  <div class="layui-main" style="height: 1200px">
-    <div class="layui-form" style="width: 1000px;height: 1200px">
-      <h1 style="margin-top: 50px;margin-bottom: 51px;margin-left: 100px">回收你的物品 </h1>
+  <div class="layui-main" style="height: 920px">
+    <div class="layui-form" style="width: 800px;height: 920px">
+      <h1 style="margin-top: 50px;margin-bottom: 51px;margin-left: 500px">回收你的物品 </h1>
 
-      <el-form ref="form" :model="form" label-width="200px">
+      <el-form ref="form" :model="form" label-width="400px">
         <el-form-item label="物品名称">
           <el-input v-model="form.name"></el-input>
         </el-form-item>
@@ -67,7 +67,7 @@
         </el-form-item>
 
         <el-form-item>
-          <el-button type="primary" @click="onSubmit">立即创建</el-button>
+          <el-button style="margin-left: 120px" type="primary" @click="onSubmit">立即创建</el-button>
           <!--          <el-button>取消</el-button>-->
         </el-form-item>
       </el-form>

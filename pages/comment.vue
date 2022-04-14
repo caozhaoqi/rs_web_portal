@@ -1,11 +1,11 @@
 <template>
 
   <div class="layui-main"
-       style="height: 500px">
-    <div class="layui-form" style="width: 1000px; height: 500px">
-      <h1 style="margin-top: 30px;margin-bottom: 30px;margin-left: 30px">感谢使用，请您对服务做出评价！ </h1>
+       style="height: 300px">
+    <div class="layui-form" style="width: 900px; height: 300px">
+      <h1 style="margin-top: 40px;margin-bottom: 30px;margin-left: 430px">感谢使用，请您对服务做出评价！ </h1>
 
-      <el-form ref="form" :model="form" label-width="200">
+      <el-form ref="form" :model="form" label-width="320px">
         <el-form-item label="请评价：">
           <el-rate
             v-model="form.rating"
@@ -18,7 +18,7 @@
           <el-input type="textarea" v-model="form.content"></el-input>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="onSubmit">提交</el-button>
+          <el-button  style="margin-left: 280px" type="primary" @click="onSubmit">提交</el-button>
           <!--          <el-button>取消</el-button>-->
         </el-form-item>
       </el-form>

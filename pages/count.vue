@@ -1,9 +1,9 @@
 <template>
 
   <div class="layui-main"
-       style=" height: 724px">
-    <div class="layui-form" style="height: 724px">
-      <h2 style="margin-top: 20px;margin-bottom: 20px">积分兑换页面 </h2>
+       style=" height: 624px">
+    <div class="layui-form" style="height: 624px">
+      <h2 style="margin-top: 20px;margin-left:500px; margin-bottom: 20px">积分兑换页面 </h2>
       <el-link type="info">您当前积分为：{{points_count}}</el-link>
       <br>
       <el-link type="info" style="margin-top: 20px;margin-bottom: 20px">可选择兑换物品：</el-link>
