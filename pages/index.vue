@@ -40,14 +40,17 @@
         <div class="layui-row">
           <div class="layui-col-xs4 cateFir cate" style="margin-bottom: 30px;text-align: center"
                v-for="(banner,i) in recycle_goods" :key="i">
-            <a href="javascript:void(0);" >
+            <a href="javascript:void(0);">
               <div><img :src="banner.goodsPic.src" width="300px" height="300px" @click="recycle_goods_click(banner.id)">
               </div>
               <el-tag type="success">{{banner.is_postage}}</el-tag>
               <el-tag type="success">{{banner.recycleGoodsCategory.name}}</el-tag>
-              <el-tag type="info" style="margin-top: 25px;margin-right: 110px; margin-left: 20px; font-size: 18px" >{{banner.goods_name}}</el-tag>
+              <el-tag type="info" style="margin-top: 25px;margin-right: 110px; margin-left: 20px; font-size: 18px">
+                {{banner.goods_name}}
+              </el-tag>
               <br>
-              <el-link class="price" style="margin-top: 20px; color: red;margin-right: 10px;font-size: 22px">￥{{banner.single_price}}
+              <el-link class="price" style="margin-top: 20px; color: red;margin-right: 10px;font-size: 22px">
+                ￥{{banner.single_price}}
               </el-link>
               <el-link class="old-price" style="margin-top: 20px;margin-right: 190px">{{banner.old_price}}</el-link>
             </a>
@@ -173,7 +176,7 @@
 
         this.$router.push({
           name: 'activity_detail',
-          params: {
+          query: {
             id: id
           }
         })
@@ -196,7 +199,7 @@
         if (this.login_show) {
           this.$router.push({
             name: 'recycle_detail',
-            params: {
+            query: {
               id: id
             }
           })

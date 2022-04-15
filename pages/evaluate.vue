@@ -1,16 +1,16 @@
 <template xmlns:width="http://www.w3.org/1999/xhtml">
   <div class="layui-main"
-       >
+  >
     <div class="layui-form" ref="form" :style="{'width': '600px','height': 320+this.count*160+'px',
      'margin-left':'260px'}">
 
-    <div class="reply-wrap">
-      <h3>相关评论</h3>
-      <h6 style="margin_bottom: 20px; margin-top: 20px">发表评论</h6>
-      <reply-input :id="''" v-model="textarea" @input="input" @isclick="isclick"></reply-input>
-      <h6>评论列表（{{count}}条）</h6>
-      <reply-list :curIndex="curIndex" :list="list" @change="change"></reply-list>
-    </div>
+      <div class="reply-wrap">
+        <h3>相关评论</h3>
+        <h6 style="margin_bottom: 20px; margin-top: 20px">发表评论</h6>
+        <reply-input :id="''" v-model="textarea" @input="input" @isclick="isclick"></reply-input>
+        <h6>评论列表（{{count}}条）</h6>
+        <reply-list :curIndex="curIndex" :list="list" @change="change"></reply-list>
+      </div>
     </div>
   </div>
 </template>
@@ -35,7 +35,7 @@
         list: [],
         detailObj: {},
         is_click: false,
-        content:'',
+        content: '',
         "goodsComment": {
           "all_reply": 0,
           "content_text": "",
@@ -45,9 +45,7 @@
           "parent_id": "",
           "url": ""
         },
-        user:{
-
-        }
+        user: {}
       }
     },
     components: {
@@ -63,10 +61,10 @@
 
     },
     methods: {
-      init_data(){
+      init_data() {
         // this.replyList = this.deepSetList(this.list)
         //根据商品id查询当前评论信息
-        this.goods_id = this.$route.params.goods_id;
+        this.goods_id = this.$route.query.goods_id;
         this.goodsComment.goods_id = this.goods_id;
         manage.get_goods_comment(this.page, this.size, this.goods_id).then(res => {
           if (res.success) {
@@ -77,9 +75,9 @@
                 this.list[i].userName = res.queryResult.list[i].name
                 this.list[i].support = res.queryResult.list[i].like_num
                 this.list[i].content = res.queryResult.list[i].content_text;
-                if (res.queryResult.list[i].url != null){
+                if (res.queryResult.list[i].url != null) {
                   this.list[i].avatar = sysConfig.imgApi + res.queryResult.list[i].url
-                }else {
+                } else {
                   //无 则置空
                   this.list[i].url = null;
                 }
@@ -91,7 +89,7 @@
                 this.$refs.form.height = 520 + 300 * res.queryResult.total + 'px';
                 console.log(this.$refs.form.height)
               }
-            }else {
+            } else {
               this.list = [];
               this.$message.info("暂无评论!")
             }
@@ -135,22 +133,22 @@
         this.changeValById(this.replyList, obj.id)
         // console.log(obj)
       },
-      input(obj){
+      input(obj) {
         // this.console.log(obj)
         this.content = obj;
       },
-      isclick(obj){
+      isclick(obj) {
         this.is_click = obj;
-        if (this.is_click){
-        //  调用新增接口
+        if (this.is_click) {
+          //  调用新增接口
           this.goodsComment.name = this.user.username;
-          this.goodsComment.content_text =  this.content
+          this.goodsComment.content_text = this.content
           this.goodsComment.url = this.user.userpic;
           manage.add_goods_comment(this.goodsComment).then(res => {
-            if (res.success){
+            if (res.success) {
               this.$message.success("评论成功！");
               this.init_data();
-            }else {
+            } else {
               this.$message.error("评论失败！")
             }
           })

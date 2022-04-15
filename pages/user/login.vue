@@ -18,13 +18,13 @@
 
       <div class="layui-input-block login">
         <div class="layui-input-inline">
-        <i class="layui-icon layui-icon-code-circle"></i>
+          <i class="layui-icon layui-icon-code-circle"></i>
 
-        <input type="text" v-model="code" required lay-verify="required" placeholder="请输入验证码"
-               style="margin-bottom: 38px" class="layui-input">
+          <input type="text" v-model="code" required lay-verify="required" placeholder="请输入验证码"
+                 style="margin-bottom: 38px" class="layui-input">
 
         </div>
-        <el-image :src="img" @click="get_verifycode" ></el-image>
+        <el-image :src="img" @click="get_verifycode"></el-image>
       </div>
       <button class="layui-btn" @click="login" lay-submit lay-filter="user-login">登录</button>
     </div>

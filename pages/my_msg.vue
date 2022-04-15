@@ -1,116 +1,116 @@
 <template>
   <div class="layui-fulid" id="house-login" style="height: 1020px">
-  <div id="PerCenter">
-    <el-container>
-      <el-main>
-        <div>
+    <div id="PerCenter">
+      <el-container>
+        <el-main>
           <div>
-<!--            <img src="../../public/imgs/1.jpg">-->
-            <img :src="ruleForm.userpic">
-            <div id="active_hover" @click="hover_click">
+            <div>
+              <!--            <img src="../../public/imgs/1.jpg">-->
               <img :src="ruleForm.userpic">
+              <div id="active_hover" @click="hover_click">
+                <img :src="ruleForm.userpic">
+              </div>
+            </div>
+            <div class="baseInfo">
+              <div>
+                <h3>基本信息</h3>
+              </div>
+              <div>
+                <ul>
+                  <li>
+                    <P>昵称:&nbsp;<span>{{ruleForm.username}}</span></P>
+                  </li>
+                  <li>
+                    <P>ID:&nbsp;<span>{{ruleForm.userid}}</span></P>
+                  </li>
+                  <li>
+                    <P>性别:&nbsp;<span>男</span></P>
+                  </li>
+                  <li>
+                    <P>等级:&nbsp;<span>Lv: {{points_grade}}</span></P>
+                  </li>
+                  <li>
+                    <P>积分:&nbsp;<span>{{points_count}}</span></P>
+                  </li>
+                  <li>
+                    <P>地区:&nbsp;<span>天津</span></P>
+                  </li>
+                  <li>
+                    <P>出生日期:&nbsp;<span>1997.8.28</span></P>
+                  </li>
+                  <li>
+                    <P>兴趣爱好:&nbsp;<span>无</span></P>
+                  </li>
+                  <li>
+                    <P>个人简介:&nbsp;<span>无</span></P>
+                  </li>
+                  <li>
+                    <P @click="address_list()">地址信息:&nbsp;<span>点击查看</span></P>
+                  </li>
+                  <li>
+                    <p>
+                      <el-button type="primary" class="edit" @click="EditInfo">编辑</el-button>
+                    </p>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
-          <div class="baseInfo">
-            <div>
-              <h3>基本信息</h3>
-            </div>
-            <div>
-              <ul>
-                <li>
-                  <P>昵称:&nbsp;<span>{{ruleForm.username}}</span></P>
-                </li>
-                <li>
-                  <P>ID:&nbsp;<span>{{ruleForm.userid}}</span></P>
-                </li>
-                <li>
-                  <P>性别:&nbsp;<span>男</span></P>
-                </li>
-                <li>
-                  <P>等级:&nbsp;<span>Lv: {{points_grade}}</span></P>
-                </li>
-                <li>
-                  <P>积分:&nbsp;<span>{{points_count}}</span></P>
-                </li>
-                <li>
-                  <P>地区:&nbsp;<span>天津</span></P>
-                </li>
-                <li>
-                  <P>出生日期:&nbsp;<span>1997.8.28</span></P>
-                </li>
-                <li>
-                  <P>兴趣爱好:&nbsp;<span>无</span></P>
-                </li>
-                <li>
-                  <P>个人简介:&nbsp;<span>无</span></P>
-                </li>
-                <li>
-                  <P @click="address_list()">地址信息:&nbsp;<span>点击查看</span></P>
-                </li>
-                <li>
-                  <p>
-                    <el-button type="primary" class="edit" @click="EditInfo">编辑</el-button>
-                  </p>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </el-main>
-    </el-container>
-    <el-dialog title="请上传图片" :visible.sync="dialogVisible" width="30%" :before-close="handleClose">
-      <el-upload class="upload-demo" drag action="https://jsonplaceholder.typicode.com/posts/" multiple>
-        <i class="el-icon-upload"></i>
-        <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
-        <div class="el-upload__tip" slot="tip">只能上传jpg/png文件，且不超过500kb</div>
-      </el-upload>
-      <span slot="footer" class="dialog-footer">
+        </el-main>
+      </el-container>
+      <el-dialog title="请上传图片" :visible.sync="dialogVisible" width="30%" :before-close="handleClose">
+        <el-upload class="upload-demo" drag action="https://jsonplaceholder.typicode.com/posts/" multiple>
+          <i class="el-icon-upload"></i>
+          <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+          <div class="el-upload__tip" slot="tip">只能上传jpg/png文件，且不超过500kb</div>
+        </el-upload>
+        <span slot="footer" class="dialog-footer">
 				<el-button @click="dialogVisible = false">取 消</el-button>
 				<el-button type="primary" @click="dialogVisible = false">确 定</el-button>
 			</span>
-    </el-dialog>
-    <el-dialog title="个人信息编辑区域" :visible.sync="editFlag" width="30%" :before-close="handleClose">
-      <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
-        <el-form-item label="用户昵称:" prop="name">
-          <el-input v-model="ruleForm.name"></el-input>
-        </el-form-item>
-        <el-form-item label="性别:" prop="resource">
-          <el-radio-group v-model="ruleForm.resource">
-            <el-radio label="男"></el-radio>
-            <el-radio label="女"></el-radio>
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item label="所在地区:" prop="region">
-          <el-cascader v-model="ruleForm.region" :options="options" :props="{ expandTrigger: 'hover' }"
-                       @change="handleChange"></el-cascader>
-        </el-form-item>
-        <el-form-item label="出生日期:" required>
-          <el-col :span="13">
-            <el-date-picker type="date" value-format="yyyy-MM-dd" @change="getTime" placeholder="选择日期"
-                            v-model="ruleForm.date1" style="width: 100%;">
-            </el-date-picker>
-          </el-col>
-        </el-form-item>
-        <el-form-item label="兴趣爱好:" prop="type">
-          <el-checkbox-group v-model="ruleForm.type">
-            <el-checkbox label="看书" name="type"></el-checkbox>
-            <el-checkbox label="游泳" name="type"></el-checkbox>
-            <el-checkbox label="打羽毛球" name="type"></el-checkbox>
-            <el-checkbox label="打篮球" name="type"></el-checkbox>
-            <el-checkbox label="其他" name="type"></el-checkbox>
-          </el-checkbox-group>
-        </el-form-item>
-        <el-form-item label="个人简介" prop="desc">
-          <el-input type="textarea" v-model="ruleForm.desc"></el-input>
-        </el-form-item>
-        <el-form-item class="last_footer">
-          <el-button type="primary" @click="submitForm('ruleForm')" class="edit">提交</el-button>
-          <el-button @click="resetForm('ruleForm')" class="edit">重置</el-button>
-          <el-button type="primary" @click="editFlag=false" class="edit">取消</el-button>
-        </el-form-item>
-      </el-form>
-    </el-dialog>
-  </div>
+      </el-dialog>
+      <el-dialog title="个人信息编辑区域" :visible.sync="editFlag" width="30%" :before-close="handleClose">
+        <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
+          <el-form-item label="用户昵称:" prop="name">
+            <el-input v-model="ruleForm.name"></el-input>
+          </el-form-item>
+          <el-form-item label="性别:" prop="resource">
+            <el-radio-group v-model="ruleForm.resource">
+              <el-radio label="男"></el-radio>
+              <el-radio label="女"></el-radio>
+            </el-radio-group>
+          </el-form-item>
+          <el-form-item label="所在地区:" prop="region">
+            <el-cascader v-model="ruleForm.region" :options="options" :props="{ expandTrigger: 'hover' }"
+                         @change="handleChange"></el-cascader>
+          </el-form-item>
+          <el-form-item label="出生日期:" required>
+            <el-col :span="13">
+              <el-date-picker type="date" value-format="yyyy-MM-dd" @change="getTime" placeholder="选择日期"
+                              v-model="ruleForm.date1" style="width: 100%;">
+              </el-date-picker>
+            </el-col>
+          </el-form-item>
+          <el-form-item label="兴趣爱好:" prop="type">
+            <el-checkbox-group v-model="ruleForm.type">
+              <el-checkbox label="看书" name="type"></el-checkbox>
+              <el-checkbox label="游泳" name="type"></el-checkbox>
+              <el-checkbox label="打羽毛球" name="type"></el-checkbox>
+              <el-checkbox label="打篮球" name="type"></el-checkbox>
+              <el-checkbox label="其他" name="type"></el-checkbox>
+            </el-checkbox-group>
+          </el-form-item>
+          <el-form-item label="个人简介" prop="desc">
+            <el-input type="textarea" v-model="ruleForm.desc"></el-input>
+          </el-form-item>
+          <el-form-item class="last_footer">
+            <el-button type="primary" @click="submitForm('ruleForm')" class="edit">提交</el-button>
+            <el-button @click="resetForm('ruleForm')" class="edit">重置</el-button>
+            <el-button type="primary" @click="editFlag=false" class="edit">取消</el-button>
+          </el-form-item>
+        </el-form>
+      </el-dialog>
+    </div>
   </div>
 </template>
 <script>
@@ -119,13 +119,13 @@
   import util from "../utils/utils";
   import points from "../api/points";
   import utils from "../utils/utils";
+
   export default {
     data() {
       return {
         dialogVisible: false,
         editFlag: false,
-        ruleForm: {
-        },
+        ruleForm: {},
         activeIndex: '1',
         rules: {
           name: [{
@@ -210,35 +210,35 @@
         db: null,
         // 全部任务清单
         List: [],
-        points_count:'',
-        points_grade:'',
+        points_count: '',
+        points_grade: '',
         // 添加任务清单
         addList: {
           id: '2018324141',
           name: 'Amy',
-          password:'123456',
+          password: '123456',
           sex: '',
-          address:'',
-          birth:'',
-          hobby:'',
-          introduction:'',
+          address: '',
+          birth: '',
+          hobby: '',
+          introduction: '',
         },
       };
     },
     created() {
-    //获取用户等级积分信息
+      //获取用户等级积分信息
       this.get_grade_count();
     },
     mounted() {
       this.refresh_user();
     },
     methods: {
-      address_list(){
+      address_list() {
         this.$router.push("address_list")
       },
-      get_grade_count(){
+      get_grade_count() {
         points.get_points_id(utils.getCookie("id")).then(res => {
-          if (res.success){
+          if (res.success) {
             this.points_count = res.points.count;
             this.points_grade = res.points.grade;
           }
@@ -262,7 +262,7 @@
 
       getTime(date) {
         this.ruleForm.date1 = date;
-        console.log(this.ruleForm.date1); //这个数据就可以直接拿过去传给后台用
+        // console.log(this.ruleForm.date1); //这个数据就可以直接拿过去传给后台用
       },
       //头像遮罩层点击事件
       //点击上传头像
@@ -275,33 +275,29 @@
           .then(_ => {
             done();
           })
-          .catch(_ => {});
+          .catch(_ => {
+          });
       },
 
       //修改个人信息
       EditInfo() {
         this.editFlag = true;
-        console.log(this.$route.params.name);
       },
       //更新用户信息
       updateUserInfor() {
-        this.addList.id=this.ruleForm.id;
+        this.addList.id = this.ruleForm.id;
         this.addList.name = this.ruleForm.name;
         this.addList.password = this.ruleForm.checkPass;
         this.addList.address = this.ruleForm.region;
         this.addList.birth = this.ruleForm.date1;
         this.addList.sex = this.ruleForm.resource;
         this.addList.hobby = this.ruleForm.type;
-        console.log(this.ruleForm.type);
+        // console.log(this.ruleForm.type);
         this.addList.introduction = this.ruleForm.desc;
         if (this.addList.name !== '') {
           var request = this.db.transaction('UserList', 'readwrite')
             .objectStore('UserList')
             .put(this.addList)
-
-
-
-
         } else {
           this.$message.error('内容不能为空哦')
         }
@@ -311,7 +307,7 @@
         this.$refs[formName].validate((valid) => {
           if (valid) {
             // alert('submit!');
-            this.editFlag=false;
+            this.editFlag = false;
             this.updateUserInfor();
             // this.$message.success("更新成功!");
 
@@ -325,13 +321,13 @@
         this.$refs[formName].resetFields();
       },
       handleChange(value) {
-        console.log(value);
+        // console.log(value);
       },
     }
   }
 </script>
 
-<style scoped >
+<style scoped>
   * {
     box-sizing: border-box;
     margin: 0;
@@ -374,19 +370,19 @@
     margin: 0;
   }
 
-  .el-header>ul {
+  .el-header > ul {
     position: absolute;
     right: 5px;
   }
 
-  .el-header>ul>li {
+  .el-header > ul > li {
     float: left;
     list-style: none;
     margin: 5px;
     user-select: none;
   }
 
-  .el-header>ul>li:not(:first-child):hover {
+  .el-header > ul > li:not(:first-child):hover {
     color: red;
     text-decoration: underline;
   }
@@ -405,7 +401,7 @@
     font-size: 35px;
   }
 
-  .el-main>div {
+  .el-main > div {
     /* display: flex; */
     width: 60%;
     height: 100%;
@@ -414,7 +410,7 @@
     background-color: rgba(255, 255, 255, .6);
   }
 
-  .el-main>div>div:nth-child(1) {
+  .el-main > div > div:nth-child(1) {
     display: block;
     position: relative;
     width: 150px;
@@ -425,14 +421,14 @@
     background-color: #ffff00;
   }
 
-  .el-main>div>div:nth-child(1)>img {
+  .el-main > div > div:nth-child(1) > img {
     position: relative;
     width: 100%;
     height: 100%;
     border-radius: 50%;
   }
 
-  .el-main>div>div:nth-child(1)>div {
+  .el-main > div > div:nth-child(1) > div {
     display: none;
     position: absolute;
     width: 149px;
@@ -443,7 +439,7 @@
     background-color: rgba(0, 0, 0, .5);
   }
 
-  .el-main>div>div:nth-child(1)>div>img {
+  .el-main > div > div:nth-child(1) > div > img {
     position: relative;
     width: 50%;
     height: 50%;
@@ -453,31 +449,31 @@
     border-radius: 50%;
   }
 
-  .el-main>div>div:nth-child(1):hover #active_hover {
+  .el-main > div > div:nth-child(1):hover #active_hover {
     display: block;
   }
 
-  .el-main>div>div:nth-child(2) {
+  .el-main > div > div:nth-child(2) {
     width: 100%;
     height: 100%;
     /* border: 2px solid #0000FF; */
   }
 
-  .baseInfo>div:nth-child(1) {
+  .baseInfo > div:nth-child(1) {
     height: 35px;
     border-bottom: 2px solid #bababa;
   }
 
-  .baseInfo>div:nth-child(2) {
+  .baseInfo > div:nth-child(2) {
     text-align: left;
     padding: 10px 300px;
   }
 
-  .baseInfo>div:nth-child(2)>ul {
+  .baseInfo > div:nth-child(2) > ul {
     /* background-color: #0000FF; */
   }
 
-  .baseInfo>div:nth-child(2)>ul>li {
+  .baseInfo > div:nth-child(2) > ul > li {
     text-align: left;
     line-height: 50px;
     list-style: none;
@@ -490,13 +486,16 @@
     /* margin: 0px 120px; */
     font-size: 20px;
   }
-  .demo-ruleForm{
+
+  .demo-ruleForm {
     text-align: left;
   }
-  .el-form-item{
+
+  .el-form-item {
     margin: 15px 5px;
   }
-  .last_footer{
+
+  .last_footer {
     padding-left: 50px;
   }
 </style>

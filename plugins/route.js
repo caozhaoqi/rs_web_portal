@@ -1,9 +1,9 @@
-import { Message, MessageBox } from 'element-ui'
+import {Message, MessageBox} from 'element-ui'
 import utilApi from '@/utils/utils'
 import axios from 'axios'
 import userApi from '@/api/user'
 
-export default ({ app, store }) => {
+export default ({app, store}) => {
   app.router.beforeEach((to, from, next) => {
     // console.log(from)
     //***********身份校验***************
@@ -41,19 +41,19 @@ export default ({ app, store }) => {
         } else {//不成功重新登陆
           //跳转到统一登陆
           // console.log("window.location")
-          // window.location = "/user/login";//?returnUrl=" + Base64.encode(window.location);
+          window.location = "/user/login";//?returnUrl=" + Base64.encode(window.location);
           next();
         }
       })
     } else {//没有登陆 重新登陆
       //跳转到统一登陆
-      // window.location = "/user/login";//?returnUrl=" + Base64.encode(window.location);
+      window.location = "/user/login";//?returnUrl=" + Base64.encode(window.location);
       // console.log(window.location)
       next();
 
     }
   });
-  app.router.afterEach((to,from,next) => {
+  app.router.afterEach((to, from, next) => {
     let activeUser;
     // console.log(activeUser)
     try {

@@ -2,31 +2,35 @@
 
   <div class="layui-fulid" id="house-login" style="height: 820px">
     <div class="layui-form" style="height: 720px;width:400px; text-align: center">
-      <p>用户注册  </p>
+      <p>用户注册 </p>
 
       <div class="layui-input-block login">
         <i class="layui-icon layui-icon-house-mobile"></i>
-        <input type="phone" required lay-verify="required" v-model="user.phone" placeholder="请输入手机号码" class="layui-input">
+        <input type="phone" required lay-verify="required" v-model="user.phone" placeholder="请输入手机号码"
+               class="layui-input">
       </div>
       <div class="layui-input-block login">
         <i class="layui-icon layui-icon-menu-fill"></i>
-        <input type="text" required lay-verify="required" v-model="user.email" placeholder="请输入邮件号码" class="layui-input">
+        <input type="text" required lay-verify="required" v-model="user.email" placeholder="请输入邮件号码"
+               class="layui-input">
       </div>
 
       <div class="layui-input-block login">
         <i class="layui-icon layui-icon-username"></i>
-        <input type="text" required lay-verify="required" v-model="user.username" placeholder="请输入用户名" class="layui-input">
+        <input type="text" required lay-verify="required" v-model="user.username" placeholder="请输入用户名"
+               class="layui-input">
       </div>
 
       <div class="layui-input-block login">
 
-        <div class="layui-input-inline" style="width:400px; height: 60px; margin-right:90px;display: flex; flex-direction: row;margin-bottom: 20px;justify-content: left; align-content: start">
+        <div class="layui-input-inline"
+             style="width:400px; height: 60px; margin-right:90px;display: flex; flex-direction: row;margin-bottom: 20px;justify-content: left; align-content: start">
           <i class="layui-icon layui-icon-home"></i>
-        <el-radio-group v-model="user.sex" class="layui-input" label-width="20px"  >
+          <el-radio-group v-model="user.sex" class="layui-input" label-width="20px">
 
-          <el-radio label="男" style="margin-top: 20px;"></el-radio>
-          <el-radio label="女" ></el-radio>
-        </el-radio-group>
+            <el-radio label="男" style="margin-top: 20px;"></el-radio>
+            <el-radio label="女"></el-radio>
+          </el-radio-group>
         </div>
       </div>
       <el-upload
@@ -46,11 +50,13 @@
 
       <div class="layui-input-block login">
         <i class="layui-icon layui-icon-vercode"></i>
-        <input type="password" required lay-verify="required" v-model="user.password"  placeholder="请输入密码" class="layui-input">
+        <input type="password" required lay-verify="required" v-model="user.password" placeholder="请输入密码"
+               class="layui-input">
       </div>
       <div class="layui-input-block login">
         <i class="layui-icon layui-icon-vercode"></i>
-        <input type="password" required lay-verify="required" v-model="user.twice"  placeholder="请再次输入密码" class="layui-input">
+        <input type="password" required lay-verify="required" v-model="user.twice" placeholder="请再次输入密码"
+               class="layui-input">
       </div>
       <button class="layui-btn" @click="register" lay-submit lay-filter="user-login">注册</button>
     </div>
@@ -60,9 +66,10 @@
 
 <script>
   import registerApi from '@/api/register'
-  import { setUser } from '@/utils/auth'
+  import {setUser} from '@/utils/auth'
+
   export default {
-    data(){
+    data() {
       return {
         fileList: [],
         uploadval: {fileTag: "avatar", businessKey: "businesskey", metadata: "metadata"},
@@ -75,7 +82,7 @@
           value: '1',
           label: '女'
         }
-      ],
+        ],
         user: {
           username: '',
           password: '',
@@ -109,7 +116,7 @@
         //调用保存图片信息
         //从response得到新的图片文件的地址
         if (response.success) {
-          this.user.userpic =  response.fileSystem.fileId;
+          this.user.userpic = response.fileSystem.fileId;
         }
       },
       //上传失败执行的钩子方法
@@ -128,17 +135,17 @@
         this.fileList = [];
       },
       register() {
-        if(this.user.password === this.user.twice && this.user.userpic !== '' && this.user.sex !== '' && this.user.username !== ''
-        && this.user.phone !== '' && this.user.email !== ''){
+        if (this.user.password === this.user.twice && this.user.userpic !== '' && this.user.sex !== '' && this.user.username !== ''
+          && this.user.phone !== '' && this.user.email !== '') {
           registerApi.register_user(this.user).then(res => {
-            if (res.success){
+            if (res.success) {
               alert("成功，即将跳转登录页面！")
               window.location = '/user/login'
-            }else {
+            } else {
               alert("错误！")
             }
           })
-        }else {
+        } else {
           alert("请确保输入信息符合规范！")
         }
 
@@ -154,9 +161,11 @@
     position: relative;
     overflow: hidden;
   }
+
   .avatar-uploader .el-upload:hover {
     border-color: #409EFF;
   }
+
   .avatar-uploader-icon {
     font-size: 28px;
     color: #8c939d;
@@ -165,12 +174,14 @@
     line-height: 178px;
     text-align: center;
   }
+
   .avatar {
     width: 178px;
     height: 178px;
     display: block;
   }
-  td .layui-form-select{
+
+  td .layui-form-select {
     margin-top: -10px;
     margin-left: -15px;
     margin-right: -15px;

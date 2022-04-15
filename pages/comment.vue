@@ -11,14 +11,14 @@
             v-model="form.rating"
             show-text>
           </el-rate>
-<!--          </el-select>-->
+          <!--          </el-select>-->
         </el-form-item>
 
         <el-form-item label="输入您的建议：">
           <el-input type="textarea" v-model="form.content"></el-input>
         </el-form-item>
         <el-form-item>
-          <el-button  style="margin-left: 280px" type="primary" @click="onSubmit">提交</el-button>
+          <el-button style="margin-left: 280px" type="primary" @click="onSubmit">提交</el-button>
           <!--          <el-button>取消</el-button>-->
         </el-form-item>
       </el-form>
@@ -42,12 +42,12 @@
         // value: 3.7,
         form: {
           fix_user_id: {
-            id:''
+            id: ''
           },
           rating: '',
           content: '',
           user_id: '',
-          fix_goods_id:''
+          fix_goods_id: ''
           // goods_id:''
         },
         // value2: null,
@@ -62,7 +62,7 @@
     },
     methods: {
       init_data() {
-        this.form.fix_user_id.id = this.$route.params.fix_user_id;
+        this.form.fix_user_id.id = this.$route.query.fix_user_id;
         this.form.user_id = utils.getCookie("id");
         // this.form.express_name = ""
         // console.log(this.form.fix_user_id.id)
@@ -85,12 +85,12 @@
 
         //添加评论信息
         userApi.add_comment(this.form).then(res => {
-          if (res.success){
+          if (res.success) {
             this.$message.success("评价成功，即将返回首页")
             this.$router.push({
-              name:'index'
+              name: 'index'
             })
-          }else {
+          } else {
             this.$message.error("错误")
           }
         })

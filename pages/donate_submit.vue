@@ -21,7 +21,7 @@
         </el-form-item>
 
         <el-form-item label="选择快递员">
-          <el-select v-model="form.deliver_user_id" >
+          <el-select v-model="form.deliver_user_id">
             <!--           <div v-for="(item,index) in category" :key="index">-->
 
 
@@ -40,8 +40,8 @@
           <el-date-picker type="datetime" v-model="form.delivey_time"></el-date-picker>
         </el-form-item>
 
-          <el-button style="margin-left: 530px" type="primary" @click="onSubmit">立即创建</el-button>
-          <!--          <el-button>取消</el-button>-->
+        <el-button style="margin-left: 530px" type="primary" @click="onSubmit">立即创建</el-button>
+        <!--          <el-button>取消</el-button>-->
       </el-form>
     </div>
   </div>
@@ -71,7 +71,7 @@
           type: 'donate_goods'
         },
         category: [],
-        category2:[]
+        category2: []
       }
     },
     created() {
@@ -82,33 +82,33 @@
       this.get_deliver_user();
     },
     methods: {
-      init_data(){
-        this.form.goodsid = this.$route.params.goods_id;
-        this.form.goods_name = this.$route.params.goods_name;
+      init_data() {
+        this.form.goodsid = this.$route.query.goods_id;
+        this.form.goods_name = this.$route.query.goods_name;
         // this.form.goods_count_price = this.$route.params.goods_count_price;
         // this.form.count = this.$route.params.product_count;
         this.form.user_id = utils.getCookie("id");
         // console.log(this.form)
         // this.form.express_name = ""
       },
-      get_user_address(){
+      get_user_address() {
         userApi.get_user_address_api(utils.getCookie("id")).then(res => {
           if (res.success) {
             this.category = res.queryResult.list;
             // console.log(this.category.length)
-            for (let i = 0; i < this.category.length ; i++){
+            for (let i = 0; i < this.category.length; i++) {
               this.category[i].label = res.queryResult.list[i].address_name;
               this.category[i].value = res.queryResult.list[i].id;
             }
           }
         })
       },
-      get_deliver_user(){
+      get_deliver_user() {
         userApi.get_deliver_user_api().then(res => {
           if (res.success) {
             this.category2 = res.queryResult.list;
             // console.log(this.category.length)
-            for (let i = 0; i < this.category2.length ; i++){
+            for (let i = 0; i < this.category2.length; i++) {
               this.category2[i].label = res.queryResult.list[i].name;
               this.category2[i].value = res.queryResult.list[i].id;
             }
@@ -116,7 +116,7 @@
           }
         })
       },
-      transformTimestamp(timestamp){
+      transformTimestamp(timestamp) {
 
         let a = new Date(timestamp).getTime();
 
@@ -126,11 +126,11 @@
 
         const M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1) + '-';
 
-        const D = (date.getDate() < 10 ? '0'+date.getDate() : date.getDate()) + '  ';
+        const D = (date.getDate() < 10 ? '0' + date.getDate() : date.getDate()) + '  ';
 
-        const h = (date.getHours() < 10 ? '0'+date.getHours() : date.getHours()) + ':';
+        const h = (date.getHours() < 10 ? '0' + date.getHours() : date.getHours()) + ':';
 
-        const m = (date.getMinutes() <10 ? '0'+date.getMinutes() : date.getMinutes()) +':';
+        const m = (date.getMinutes() < 10 ? '0' + date.getMinutes() : date.getMinutes()) + ':';
 
         const s = (date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds());
 
@@ -155,7 +155,7 @@
             this.$router.push({
               name: 'index',
             })
-          }else {
+          } else {
             alert(res.message)
           }
         })

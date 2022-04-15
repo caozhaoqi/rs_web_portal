@@ -2,11 +2,11 @@
 
   <div class="layui-main"
        style=" height: 724px">
-    <div class="layui-form" style="width: 1100px;height: 724px; margin-bottom: 100px;margin-left: 80px" >
+    <div class="layui-form" style="width: 1100px;height: 724px; margin-bottom: 100px;margin-left: 80px">
       <h2 style="margin-top: 50px">地址信息 </h2>
-<!--      <el-link type="info">您当前积分为：{{沫}}</el-link>-->
+      <!--      <el-link type="info">您当前积分为：{{沫}}</el-link>-->
       <br>
-<!--      <el-link type="info" style="margin-top: 20px;margin-bottom: 20px">可选择兑换物品：</el-link>-->
+      <!--      <el-link type="info" style="margin-top: 20px;margin-bottom: 20px">可选择兑换物品：</el-link>-->
       <el-button @click="addClick()" type="text" size="small">新增</el-button>
 
       <el-table
@@ -20,10 +20,10 @@
           width="120">
         </el-table-column>
         <el-table-column
-        prop="realname"
-        label="真实姓名"
-        width="120">
-      </el-table-column>
+          prop="realname"
+          label="真实姓名"
+          width="120">
+        </el-table-column>
         <el-table-column
           prop="home_phone"
           label="手机号"
@@ -78,7 +78,7 @@
         </el-pagination>
       </div>
     </div>
-<!--    添加地址信息-->
+    <!--    添加地址信息-->
     <el-dialog title="添加地址信息" :visible.sync="addShow" width="30%" :before-close="handleClose">
       <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
         <el-form-item label="用户昵称:" prop="realname">
@@ -110,7 +110,7 @@
           </el-input>
         </el-form-item>
         <el-form-item label="是否默认:" required prop="is_default">
-         <el-switch v-model="ruleForm.is_default"></el-switch>
+          <el-switch v-model="ruleForm.is_default"></el-switch>
         </el-form-item>
         <el-form-item class="last_footer">
           <el-button type="primary" @click="submitForm('ruleForm')" class="edit">提交</el-button>
@@ -119,7 +119,7 @@
         </el-form-item>
       </el-form>
     </el-dialog>
-<!--    编辑-->
+    <!--    编辑-->
     <!--    修改地址信息-->
     <el-dialog title="修改地址信息" :visible.sync="editShow" width="30%" :before-close="handleClose">
       <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
@@ -192,7 +192,7 @@
           "userId": "",
           // "status": 1
         },
-        editShow:false,
+        editShow: false,
         pageParam: {
           page: 1,
           size: 10,
@@ -240,11 +240,11 @@
       }
 
     },
-    created(){
+    created() {
 
       this.init_data()
     },
-    mounted(){
+    mounted() {
       this.refresh_user();
     },
     methods: {
@@ -254,18 +254,18 @@
           if (valid) {
             // alert('submit!');
             this.ruleForm.userId = utils.getCookie("id");
-            if (this.ruleForm.is_default){
+            if (this.ruleForm.is_default) {
               this.ruleForm.is_default = 1;
-            }else {
+            } else {
               this.ruleForm.is_default = 0;
             }
             //add
             users.add_address(this.ruleForm).then(res => {
-              if (res.success){
+              if (res.success) {
                 this.$message.success("成功！");
                 this.addShow = false;
                 this.init_data();
-              }else {
+              } else {
                 this.$message.error("失败！")
               }
             })
@@ -281,19 +281,19 @@
         this.$refs[formName].validate((valid) => {
           if (valid) {
             // alert('submit!');
-            if (this.ruleForm.is_default){
+            if (this.ruleForm.is_default) {
               this.ruleForm.is_default = 1;
-            }else {
+            } else {
               this.ruleForm.is_default = 0;
             }
             // console.log(this.ruleForm)
             //add
-            users.edit_address(this.ruleForm.id,this.ruleForm).then(res => {
-              if (res.success){
+            users.edit_address(this.ruleForm.id, this.ruleForm).then(res => {
+              if (res.success) {
                 this.$message.success("成功！");
                 this.editShow = false;
                 this.init_data();
-              }else {
+              } else {
                 this.$message.error("失败！")
               }
             })
@@ -333,15 +333,16 @@
           .then(_ => {
             done();
           })
-          .catch(_ => {});
+          .catch(_ => {
+          });
       },
-      init_data(){
+      init_data() {
         //  获取用户id
         let userId = utils.getCookie("id");
-        users.find_user_address(this.pageParam.page,this.pageParam.size,userId).then(res => {
-          if(res.success){
+        users.find_user_address(this.pageParam.page, this.pageParam.size, userId).then(res => {
+          if (res.success) {
             this.tableData = res.queryResult.list;
-          }else {
+          } else {
             this.$message.error(res.message);
           }
         })
@@ -361,16 +362,16 @@
       },
       deleteClick(row) {
         users.del_useraddress(row.id).then(res => {
-          if (res.success){
+          if (res.success) {
             this.$message.success("删除成功！")
             this.init_data();
-          }else {
+          } else {
             this.$message.error("删除失败！")
           }
         })
 
       },
-      addClick(){
+      addClick() {
         this.addShow = true;
       }
 

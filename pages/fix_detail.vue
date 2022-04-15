@@ -1,6 +1,6 @@
 <template>
 
-  <div class="layui-main"  style="height: 500px">
+  <div class="layui-main" style="height: 500px">
     <div class="layui-form" style="width: 800px; height: 500px">
       <h1 style="margin-left: 460px;margin-top: 20px;margin-bottom: 20px">进一步填写您的物流信息！ </h1>
       <el-form ref="form" :model="form" label-width="450px">
@@ -40,14 +40,13 @@
           <el-date-picker type="datetime" v-model="form.delivey_time"></el-date-picker>
         </el-form-item>
         <!--      <el-form ref="form" :model="form" label-width="80px">-->
-<!--        <el-form-item label="产品名称">-->
-<!--          <el-input v-model="form.name"></el-input>-->
-<!--        </el-form-item>-->
+        <!--        <el-form-item label="产品名称">-->
+        <!--          <el-input v-model="form.name"></el-input>-->
+        <!--        </el-form-item>-->
 
 
-
-          <el-button style="margin-left: 550px" type="primary" @click="onSubmit">确认信息</el-button>
-          <!--          <el-button>取消</el-button>-->
+        <el-button style="margin-left: 550px" type="primary" @click="onSubmit">确认信息</el-button>
+        <!--          <el-button>取消</el-button>-->
       </el-form>
       <!--      </el-form>-->
     </div>
@@ -108,9 +107,9 @@
         this.get_fix_user_status();
       },
       init_data() {
-        this.form.goodsid = this.$route.params.goods_id;
+        this.form.goodsid = this.$route.query.goods_id;
 
-        this.form.address_id = this.$route.params.address_id;
+        this.form.address_id = this.$route.query.address_id;
         this.form.user_id = utils.getCookie("id");
         // this.form.express_name = ""
         // console.log(this.form)
@@ -153,7 +152,7 @@
 
         const h = (date.getHours() < 10 ? '0' + date.getHours() : date.getHours()) + ':';
 
-        const m = (date.getMinutes() < 10 ? '0' + date.getMinutes() : date.getMinutes())+ ':';
+        const m = (date.getMinutes() < 10 ? '0' + date.getMinutes() : date.getMinutes()) + ':';
         const s = (date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds());
 
         // const s = date.getSeconds(); // 秒
@@ -228,7 +227,7 @@
             // this.goods_id = res.recycleGoods.id;
             this.$router.push({
               name: 'fix_finish',
-              params: {
+              query: {
                 goods_id: this.form.goods_id,
                 fix_user_id: this.id.id,
                 order_id: res.orderList.id,

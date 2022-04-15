@@ -10,7 +10,7 @@
           <el-input v-model="form.name"></el-input>
         </el-form-item>
         <el-form-item label="选择物品种类">
-          <el-select v-model="form.category_id" placeholder="请选择捐赠物品种类"  @change="select">
+          <el-select v-model="form.category_id" placeholder="请选择捐赠物品种类" @change="select">
             <el-option
               v-for="item in category"
               :key="item.value"
@@ -20,7 +20,8 @@
           </el-select>
         </el-form-item>
         <el-form-item label="物品个数">
-            <el-input-number v-model="form.count" @change="handleChange" :min="1" :max="10000000000" label="个数"></el-input-number>
+          <el-input-number v-model="form.count" @change="handleChange" :min="1" :max="10000000000"
+                           label="个数"></el-input-number>
         </el-form-item>
         <el-form-item>
 
@@ -69,7 +70,7 @@
       })
     },
     methods: {
-      select(value){
+      select(value) {
         this.form.goods_category_id = value;
       },
       handleChange(value) {
@@ -102,7 +103,7 @@
             this.goods_id = res.donateGoods.id;
             this.$router.push({
               name: 'donate_submit',
-              params: {
+              query: {
                 goods_name: this.form.name,
                 // product_count: this.form.count,
                 goods_id: this.goods_id

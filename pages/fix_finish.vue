@@ -1,6 +1,6 @@
 <template>
 
-  <div class="layui-main"  style="height: 400px">
+  <div class="layui-main" style="height: 400px">
     <div class="layui-form" style="width: 800px; height: 400px">
       <h1 style="margin-top: 30px;margin-bottom: 30px;margin-left: 540px">即将完成！ </h1>
       <el-form ref="form" :model="form" label-width="400px">
@@ -87,9 +87,9 @@
         this.form.pay_channel = id;
       },
       init_data() {
-        this.form.goods_id = this.$route.params.goods_id;
-        this.fix_user_id = this.$route.params.fix_user_id;
-        this.id = this.$route.params.order_id;
+        this.form.goods_id = this.$route.query.goods_id;
+        this.fix_user_id = this.$route.query.fix_user_id;
+        this.id = this.$route.query.order_id;
       },
       update_order(id) {
 
@@ -100,7 +100,7 @@
             this.$message.success('更新成功')
             this.$router.push({
               name: 'comment',
-              params: {
+              query: {
                 fix_user_id: this.fix_user_id,
               }
             })

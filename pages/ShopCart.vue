@@ -1,102 +1,102 @@
 <template>
   <div class="layui-main" style="height: 720px;margin-top: 20px;">
-<!--    <div id="ShopCart" style="margin-top: 200px">-->
-<!--        <el-main>-->
-          <div style="text-align: left;margin-top: 20px" class="layui-form">
-            <!--          <p>-->
-            <!--            <input type="search" name="" id="" value="" placeholder="请输入搜索内容" />-->
-            <!--            <el-button type="primary" icon="el-icon-search">搜索</el-button>-->
-            <!--            购物车-->
-            <h1 style="text-align: left; margin-left: 20px; margin-bottom: 20px">购物车</h1>
-            <!--          </p>-->
-            <div class="steps" style="text-align: left; margin-left: 20px; margin-bottom: 20px">
-              <el-steps :active="1" align-center>
-                <el-step title="购物车"></el-step>
-                <el-step title="订单信息"></el-step>
-                <el-step title="订单支付"></el-step>
-                <el-step title="成功提交订单"></el-step>
-              </el-steps>
+    <!--    <div id="ShopCart" style="margin-top: 200px">-->
+    <!--        <el-main>-->
+    <div style="text-align: left;margin-top: 20px" class="layui-form">
+      <!--          <p>-->
+      <!--            <input type="search" name="" id="" value="" placeholder="请输入搜索内容" />-->
+      <!--            <el-button type="primary" icon="el-icon-search">搜索</el-button>-->
+      <!--            购物车-->
+      <h1 style="text-align: left; margin-left: 20px; margin-bottom: 20px">购物车</h1>
+      <!--          </p>-->
+      <div class="steps" style="text-align: left; margin-left: 20px; margin-bottom: 20px">
+        <el-steps :active="1" align-center>
+          <el-step title="购物车"></el-step>
+          <el-step title="订单信息"></el-step>
+          <el-step title="订单支付"></el-step>
+          <el-step title="成功提交订单"></el-step>
+        </el-steps>
+      </div>
+      <el-table class="" ref="buyerTable" border stripe
+                :data="cartList.slice((currentPage-1)*pageSize,currentPage*pageSize)" tooltip-effect="dark"
+                style="width: 100%" height="360" @selection-change="handleSelectionChange"
+                :row-key="getkey">
+        <el-table-column type="selection" width="55" :reserve-selection="true">
+        </el-table-column>
+        <!--            </el-table-column>-->
+        <el-table-column label="商品名称" prop="name" width="130"/>
+        <el-table-column label="图片" width="100" align="center">
+          <template slot-scope="scope">
+            <el-popover placement="right" trigger="hover">
+              <el-image slot="reference" :src="scope.row.img" width="80" height="80"
+                        @click="getImgUrl(scope.row.img)"/>
+              <el-image style="width: 250px; height: 250px" :src="scope.row.img" fit="cover"/>
+            </el-popover>
+          </template>
+        </el-table-column>
+        <el-table-column label="商品简介" prop="title"/>
+        <el-table-column label="单价" prop="price" width="90" header-align="center" align="right">
+          <template slot-scope="scope">
+            <div>￥{{ scope.row.price }}</div>
+          </template>
+        </el-table-column>
+        <el-table-column label="数量" prop="title" width="100">
+          <template slot-scope="scope">
+            <div class="amount-warp">
+              <input class="border" @input="cartGoodsAmountChange($event,scope.row)"
+                     v-model="scope.row.amount"/>
+              <div class="quick-button">
+                <i class="border el-icon-arrow-up" @click="addAmountCount(scope.row)"></i>
+                <i class="border el-icon-arrow-down"
+                   @click="subtractAmountCount(scope.row)"></i>
+              </div>
             </div>
-            <el-table class="" ref="buyerTable" border stripe
-                      :data="cartList.slice((currentPage-1)*pageSize,currentPage*pageSize)" tooltip-effect="dark"
-                      style="width: 100%" height="360" @selection-change="handleSelectionChange"
-                      :row-key="getkey">
-              <el-table-column type="selection" width="55" :reserve-selection="true">
-              </el-table-column>
-              <!--            </el-table-column>-->
-              <el-table-column label="商品名称" prop="name" width="130"/>
-              <el-table-column label="图片" width="100" align="center">
-                <template slot-scope="scope">
-                  <el-popover placement="right" trigger="hover">
-                    <el-image slot="reference" :src="scope.row.img" width="80" height="80"
-                              @click="getImgUrl(scope.row.img)"/>
-                    <el-image style="width: 250px; height: 250px" :src="scope.row.img" fit="cover"/>
-                  </el-popover>
-                </template>
-              </el-table-column>
-              <el-table-column label="商品简介" prop="title"/>
-              <el-table-column label="单价" prop="price" width="90" header-align="center" align="right">
-                <template slot-scope="scope">
-                  <div>￥{{ scope.row.price }}</div>
-                </template>
-              </el-table-column>
-              <el-table-column label="数量" prop="title" width="100">
-                <template slot-scope="scope">
-                  <div class="amount-warp">
-                    <input class="border" @input="cartGoodsAmountChange($event,scope.row)"
-                           v-model="scope.row.amount"/>
-                    <div class="quick-button">
-                      <i class="border el-icon-arrow-up" @click="addAmountCount(scope.row)"></i>
-                      <i class="border el-icon-arrow-down"
-                         @click="subtractAmountCount(scope.row)"></i>
-                    </div>
-                  </div>
-                </template>
-              </el-table-column>
-              <el-table-column label="小计" width="90" header-align="center" align="right">
-                <template slot-scope="scope">
-                  <div>￥{{ (scope.row.price * scope.row.amount).toFixed(2) }}</div>
-                </template>
-              </el-table-column>
-              <el-table-column label="操作" width="80" align="center">
-                <template slot-scope="scope">
-                  <el-tooltip class="item" effect="dark" content="删除" placement="top">
-                    <el-button size="mini" type="danger" icon="el-icon-delete"
-                               @click="deleteCartGoods(scope.row)"/>
-                  </el-tooltip>
-                </template>
-              </el-table-column>
-            </el-table>
-<!--            <div class="cart-option">-->
-<!--              <el-button type="danger" @click="batchDeleteCartGoods">删除选中商品</el-button>-->
-<!--              <div class="other-info">-->
-<!--                <div class="submit">-->
-<!--                  &lt;!&ndash;                <van-submit-bar :price="totalPrice*100" :disabled='cartList.length<=0' button-color='#bfa548' button-text="去结算" label='产品总额：'>&ndash;&gt;-->
-<!--                  <p class="submitBar">-->
-<!--                    <span>继续购物</span>-->
-<!--                    <span>去支付</span>-->
-<!--                    <span>-->
-<!--              共 <b>{{cartList.length}}</b> 件商品,-->
-<!--              已选择 <b>{{multipleSelection.length}}</b> 件-->
-<!--            </span>-->
-<!--                  </p>-->
-<!--                  &lt;!&ndash;                </van-submit-bar>&ndash;&gt;-->
-<!--                </div>-->
-<!--                >-->
-<!--              </div>-->
-<!--            </div>-->
-            <!-- 分页器 -->
-            <div class="block" style="margin-top:15px;">
-              <el-pagination align='center' @size-change="handleSizeChange"
-                             @current-change="handleCurrentChange" :current-page="currentPage"
-                             :page-sizes="[1,5,10,20,50,100]" :page-size="pageSize"
-                             layout="total, sizes, prev, pager, next, jumper" :total="cartList.length">
-              </el-pagination>
-            </div>
-          </div>
-<!--        </el-main>-->
+          </template>
+        </el-table-column>
+        <el-table-column label="小计" width="90" header-align="center" align="right">
+          <template slot-scope="scope">
+            <div>￥{{ (scope.row.price * scope.row.amount).toFixed(2) }}</div>
+          </template>
+        </el-table-column>
+        <el-table-column label="操作" width="80" align="center">
+          <template slot-scope="scope">
+            <el-tooltip class="item" effect="dark" content="删除" placement="top">
+              <el-button size="mini" type="danger" icon="el-icon-delete"
+                         @click="deleteCartGoods(scope.row)"/>
+            </el-tooltip>
+          </template>
+        </el-table-column>
+      </el-table>
+      <!--            <div class="cart-option">-->
+      <!--              <el-button type="danger" @click="batchDeleteCartGoods">删除选中商品</el-button>-->
+      <!--              <div class="other-info">-->
+      <!--                <div class="submit">-->
+      <!--                  &lt;!&ndash;                <van-submit-bar :price="totalPrice*100" :disabled='cartList.length<=0' button-color='#bfa548' button-text="去结算" label='产品总额：'>&ndash;&gt;-->
+      <!--                  <p class="submitBar">-->
+      <!--                    <span>继续购物</span>-->
+      <!--                    <span>去支付</span>-->
+      <!--                    <span>-->
+      <!--              共 <b>{{cartList.length}}</b> 件商品,-->
+      <!--              已选择 <b>{{multipleSelection.length}}</b> 件-->
+      <!--            </span>-->
+      <!--                  </p>-->
+      <!--                  &lt;!&ndash;                </van-submit-bar>&ndash;&gt;-->
+      <!--                </div>-->
+      <!--                >-->
+      <!--              </div>-->
+      <!--            </div>-->
+      <!-- 分页器 -->
+      <div class="block" style="margin-top:15px;">
+        <el-pagination align='center' @size-change="handleSizeChange"
+                       @current-change="handleCurrentChange" :current-page="currentPage"
+                       :page-sizes="[1,5,10,20,50,100]" :page-size="pageSize"
+                       layout="total, sizes, prev, pager, next, jumper" :total="cartList.length">
+        </el-pagination>
+      </div>
     </div>
-<!--  </div>-->
+    <!--        </el-main>-->
+  </div>
+  <!--  </div>-->
 </template>
 <script>
   import shop_cart_api from '@/api/order';
@@ -155,7 +155,7 @@
         this.multipleSelection = val;
         // this.selectGoodsList = val;
         // this.select_lines = this.multipleSelection.length;
-        console.log(this.multipleSelection.length);
+        // console.log(this.multipleSelection.length);
       },
       //改变每页显示记录的条数
       handleSizeChange(val) {
@@ -169,7 +169,7 @@
       },
       //获取图片路径
       getImgUrl(row) {
-        console.log(row);
+        // console.log(row);
         // console.log(row.img);
         // return row.img;
       },

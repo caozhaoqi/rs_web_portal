@@ -93,7 +93,7 @@
           <a href="https://beian.miit.gov.cn"><p><img src="~/assets/static/img/beian.png" alt="备案信息">
             备案号：津ICP备2021002625号-2</p>
           </a>
-          <p>开发者：曹兆祺 版权所有 &copy; 2021-2022 </p>
+          <p>开发者：曹兆祺 | Designed By ZhaoQi Cao | 版权所有 侵权必究 | &copy; 2021-2022 </p>
         </div>
       </div>
     </div>
@@ -113,7 +113,7 @@
     data() {
       return {
         user: {},
-        count:0,
+        count: 0,
       }
     },
     created() {
@@ -131,9 +131,9 @@
           this.user = activeUser;
           // this.$router.push('/');
           // http://zdyouxian.com:43000/order/getshopCart/count?
-        //用户登录后  调用查询购物车接口
+          //用户登录后  调用查询购物车接口
           order.find_shopcart_count(utils.getCookie("id")).then(res => {
-            if (res.success){
+            if (res.success) {
               this.count = res.shopCartCount.count;
             }
           })

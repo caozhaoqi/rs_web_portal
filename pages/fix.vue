@@ -113,7 +113,7 @@
         // console.log(obj)
         this.form.address_id = obj.id;
         this.form.address = obj.label;//当前选中的select框的值
-       // console.log(obj.name)
+        // console.log(obj.name)
       },
       applicantTypes(label) {
         // console.log(label)
@@ -136,7 +136,7 @@
           // console.log("您尚未登录！")
         }
       },
-        init_data() {
+      init_data() {
 
         // this.form.express_name = ""
       },
@@ -192,7 +192,7 @@
             this.goods_id = res.fixGoods.id;
             this.$router.push({
               name: 'fix_detail',
-              params: {
+              query: {
                 goods_id: this.goods_id,
                 address_id: this.form.address_id,
               }

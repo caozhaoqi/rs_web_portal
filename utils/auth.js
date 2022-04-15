@@ -3,6 +3,7 @@ import Cookies from 'js-cookie'
 const TokenKey = 'User-Token'
 const NameKey = 'User-Name'
 const AvatarKey = 'User-Avatar'
+
 /*
 * cookie中设置用户信息
 * */
@@ -11,6 +12,7 @@ export function setUser(token, name, avatar) {
   Cookies.set(AvatarKey, avatar)
   Cookies.set(TokenKey, token)
 }
+
 /*
 * 从cookie中获取用户信息
 * */

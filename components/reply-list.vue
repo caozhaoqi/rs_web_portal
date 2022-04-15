@@ -11,7 +11,9 @@
           <div class="bottom-wrap">
             <span class="time">{{item.time}}</span>
             <div>
-              <el-button type="text" icon="el-icon-chat-dot-round" style="color:#222;" @click="replyHandle(item)">{{item.showReply&&curIndex==item.id?'取消回复':'回复'}}</el-button>
+              <el-button type="text" icon="el-icon-chat-dot-round" style="color:#222;" @click="replyHandle(item)">
+                {{item.showReply&&curIndex==item.id?'取消回复':'回复'}}
+              </el-button>
               <el-button type="text" icon="el-icon-thumb" style="color:#222;width:60px;">{{item.support}}</el-button>
             </div>
           </div>
@@ -31,13 +33,12 @@
   import replyInput from './reply-input.vue'
   import utils from "../utils/utils";
   import sysConfig from '../utils/sysConfig'
+
   export default {
     name: 'ReplyList',
-    data(){
-      return{
-       user:{
-
-       }
+    data() {
+      return {
+        user: {}
       }
     },
     props: {
@@ -57,56 +58,65 @@
       this.user.userpic = sysConfig.imgApi + this.user.userpic;
     },
     methods: {
-      replyHandle(obj){
-        this.$emit('change',obj)
-      //  回复 评价
+      replyHandle(obj) {
+        this.$emit('change', obj)
+        //  回复 评价
       },
-      change(obj){
-        this.$emit('change',obj)
+      change(obj) {
+        this.$emit('change', obj)
       },
-      input(obj){
-        this.$emit('input',obj)
+      input(obj) {
+        this.$emit('input', obj)
       }
     }
   }
 </script>
 
 <style scoped>
-  .reply-item{
-  .cont-wrap{
+  .reply-item {
+
+  .cont-wrap {
     display: flex;
-  > span{
+
+  > span {
     margin-right: 10px;
   }
-  .right-cont{
+
+  .right-cont {
     flex: 1;
     display: flex;
     flex-direction: column;
-  .bottom-wrap{
+
+  .bottom-wrap {
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
+
   }
-  .user-name{
+  .user-name {
     font-size: 15px;
     color: #222;
   }
-  .cont{
+
+  .cont {
     font-size: 13px;
     line-height: 22px;
     color: #222;
   }
-  .time{
+
+  .time {
     font-size: 13px;
     color: #9195a3;
   }
+
   }
-  .item-children{
+  .item-children {
     padding: 0 0 0 46px;
   }
+
   }
-  .btn-wrap{
+  .btn-wrap {
     text-align: right;
     margin-top: 12px;
   }

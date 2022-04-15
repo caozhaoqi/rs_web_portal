@@ -14,13 +14,13 @@ export default {
    */
   get_recycle_goods_details(id) {
     return request({
-      url: '/' + api_group + '/' + api_name + '/getrecyclegoods?id='+id,
+      url: '/' + api_group + '/' + api_name + '/getrecyclegoods?id=' + id,
       method: 'get'
     });
   },
   get_activity_details(id) {
     return request({
-      url: '/' + api_group + '/' + api_name + '/activity/getactivitybyid?id='+id,
+      url: '/' + api_group + '/' + api_name + '/activity/getactivitybyid?id=' + id,
       method: 'get'
     });
   },
@@ -37,7 +37,7 @@ export default {
     return request({
       url: '/' + api_group + '/' + api_name + '/addrecyclegoods',
       method: 'post',
-      params:data
+      params: data
     });
   },
 //manage/goodspic/add
@@ -45,7 +45,7 @@ export default {
     return request({
       url: '/' + api_group + '/' + api_name + '/goodspic/add',
       method: 'post',
-      params:data
+      params: data
     });
   },
 //  addfixgoods
@@ -53,7 +53,7 @@ export default {
     return request({
       url: '/' + api_group + '/' + api_name + '/addfixgoods',
       method: 'post',
-      params:data
+      params: data
     });
   },
 //  donate/adddonate
@@ -61,13 +61,13 @@ export default {
     return request({
       url: '/' + api_group + '/' + api_name + '/donate/adddonate',
       method: 'post',
-      params:data
+      params: data
     });
   },
 //  manage/dict/getdictbycode 数据字典查询接口
   get_dict_code(id) {
     return request({
-      url: '/' + api_group + '/' + api_name + '/dict/getdictbycode/'+id,
+      url: '/' + api_group + '/' + api_name + '/dict/getdictbycode/' + id,
       method: 'get'
     });
   },
@@ -82,27 +82,27 @@ export default {
   },
   //验证验证码是否正确
 
-  validata_code(verCode,verKey) {
+  validata_code(verCode, verKey) {
     return request({
-      url: '/' + api_group + '/' + api_name + '/verification?verCode='+verCode+'&verKey='+verKey,
+      url: '/' + api_group + '/' + api_name + '/verification?verCode=' + verCode + '&verKey=' + verKey,
       method: 'post'
     });
   },
 
 //  获取物品评论信息GET /manage/getgoodscomment/list/{page}/{size}
-  get_goods_comment(page,size,goods_id) {
+  get_goods_comment(page, size, goods_id) {
     return request({
-      url: '/' + api_group + '/' + api_name + '/getgoodscomment/list/'+page+'/'+size+'?goods_id='+goods_id,
+      url: '/' + api_group + '/' + api_name + '/getgoodscomment/list/' + page + '/' + size + '?goods_id=' + goods_id,
       method: 'get'
     });
   },
 //  p评论
 
-  add_goods_comment(data){
+  add_goods_comment(data) {
     return request({
       url: '/' + api_group + '/' + api_name + '/addgoodscomment',
       method: 'post',
-      params:data
+      params: data
     });
   }
 }

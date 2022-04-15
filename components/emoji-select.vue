@@ -2,7 +2,8 @@
   <div class="emoji-select">
     <el-popover popper-class="popper-height" placement="bottom-start" width="400" trigger="click">
       <div class="emoji-icon-wrap">
-        <a class="emoji-icon" href="javaScript:;" v-for="(emoji,i) in emojiList" :key="i" @click="getEmoji(i)">{{emoji}}</a>
+        <a class="emoji-icon" href="javaScript:;" v-for="(emoji,i) in emojiList" :key="i"
+           @click="getEmoji(i)">{{emoji}}</a>
       </div>
       <div class="icon" slot="reference"></div>
     </el-popover>
@@ -13,27 +14,26 @@
   const emojiJson = require("@/assets/json/emoji.json")
   import utils from "../utils/utils";
   import sysConfig from '../utils/sysConfig'
+
   export default {
-    data(){
+    data() {
       return {
         emojiList: [],
-        user:{
-
-        }
+        user: {}
       }
     },
-    props: ['id','value'],
-    mounted(){
-      for(let i in emojiJson){
+    props: ['id', 'value'],
+    mounted() {
+      for (let i in emojiJson) {
         this.emojiList.push(emojiJson[i].char)
       }
-        this.user = utils.getActiveUser();
-        this.user.userpic = sysConfig.imgApi + this.user.userpic;
+      this.user = utils.getActiveUser();
+      this.user.userpic = sysConfig.imgApi + this.user.userpic;
     },
     methods: {
-      getEmoji(index){
-        let textArea = document.getElementById('textarea'+this.id)
-        let changeSelectedText = (obj,str) => {
+      getEmoji(index) {
+        let textArea = document.getElementById('textarea' + this.id)
+        let changeSelectedText = (obj, str) => {
           if (window.getSelection) {
             // 非IE浏览器
             textArea.setRangeText(str);
@@ -47,8 +47,8 @@
             sel.text = str
           }
         }
-        changeSelectedText(textArea,this.emojiList[index])
-        this.$emit('input',textArea.value)
+        changeSelectedText(textArea, this.emojiList[index])
+        this.$emit('input', textArea.value)
         return
       }
     }
@@ -56,27 +56,32 @@
 </script>
 
 <style scoped>
-  .emoji-icon-wrap{
+  .emoji-icon-wrap {
     padding: 5px 0 5px;
   }
-  .emoji-icon{
+
+  .emoji-icon {
     display: inline-block;
     vertical-align: top;
     font-size: 24px;
     padding: 5px;
     margin-bottom: 5px;
   }
-  .icon{
+
+  .icon {
     width: 24px;
     height: 24px;
     padding-left: 46px;
     /*background: url('../../assets/images/common/emoj-btn.png') no-repeat 46px center;*/
     background-size: 24px 24px;
-  &:hover{
-     /*background-image: url('../../assets/images/common/emoj-btn-active.png');*/
-   }
+
+  &
+  :hover {
+    /*background-image: url('../../assets/images/common/emoj-btn-active.png');*/
   }
-  .popper-height{
+
+  }
+  .popper-height {
     height: 190px;
     overflow-y: auto;
   }

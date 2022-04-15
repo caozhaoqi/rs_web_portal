@@ -18,7 +18,7 @@
           width="500">
         </el-table-column>
       </el-table>
-      <el-button  type="primary" style="margin-top: 20px;margin-left: 480px"   @click="onSubmit"> 提交信息</el-button>
+      <el-button type="primary" style="margin-top: 20px;margin-left: 480px" @click="onSubmit"> 提交信息</el-button>
     </div>
   </div>
 
@@ -47,13 +47,13 @@
         },
         tableData: [
           {
-          label: '物品名：',
+            label: '物品名：',
             value: 'this.form.goods_name'
-        },
+          },
           {
-          label: '快递员：',
+            label: '快递员：',
             value: 'this.form.express_name'
-        },
+          },
           {
             label: '预约时间：',
             value: 'this.form.delivey_time'
@@ -69,13 +69,13 @@
     },
     methods: {
       onSubmit() {
-      this.form.deliver_time = this.transformTimestamp(this.form.deliver_time);
-      orderApi.addOrder(this.form).then(res => {
-        if (res.success){
-          alert("确认成功！")
-          this.$router.push('/')
-        }
-      })
+        this.form.deliver_time = this.transformTimestamp(this.form.deliver_time);
+        orderApi.addOrder(this.form).then(res => {
+          if (res.success) {
+            alert("确认成功！")
+            this.$router.push('/')
+          }
+        })
       },
       transformTimestamp(timestamp) {
 
@@ -104,23 +104,23 @@
         return dateString;
       },
       init_data() {
-        this.form.goods_id = this.$route.params.goods_id;
-        this.form.goods_name = this.$route.params.goods_name;
-        this.form.goods_count_price = this.$route.params.goods_count_price;
-        this.form.product_count = this.$route.params.product_count;
+        this.form.goods_id = this.$route.query.goods_id;
+        this.form.goods_name = this.$route.query.goods_name;
+        this.form.goods_count_price = this.$route.query.goods_count_price;
+        this.form.product_count = this.$route.query.product_count;
         this.form.user_id = utils.getCookie("id");
-        this.form.address_id = this.$route.params.address_id;
-        this.form.delivey_time = this.$route.params.express_time;
-        this.form.express_name = this.$route.params.express_name;
+        this.form.address_id = this.$route.query.address_id;
+        this.form.delivey_time = this.$route.query.express_time;
+        this.form.express_name = this.$route.query.express_name;
         // console.log(this.form)
         // this.tableData[0].label = "";
         this.tableData[0].value = this.form.goods_name;
         // this.tableData[1].label = "";
-        this.tableData[1].value  = this.form.express_name;
+        this.tableData[1].value = this.form.express_name;
         // this.tableData[2].label = "";
-        this.tableData[2].value  = this.form.delivey_time;
+        this.tableData[2].value = this.form.delivey_time;
         // this.tableData[3].label = "";
-        this.tableData[3].value  = this.form.goods_count_price;
+        this.tableData[3].value = this.form.goods_count_price;
         // console.log(this.tableData)
 
       }

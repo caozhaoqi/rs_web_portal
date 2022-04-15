@@ -26,15 +26,15 @@
         </el-form-item>
         <el-form-item label="物品数量">
           <el-input v-model="form.goods_count" @change="handleChange" :min="1" :max="goods_count"
-                           label="点击选择需要的个数"></el-input>
+                    label="点击选择需要的个数"></el-input>
         </el-form-item>
         <el-form-item label="获取方式">
           <el-input v-model="form.is_express" @change="handleChange" :min="1" :max="goods_count"
-                           label="点击选择需要的个数"></el-input>
+                    label="点击选择需要的个数"></el-input>
         </el-form-item>
         <el-form-item label="物流公司名">
           <el-input v-model="form.express_name" @change="handleChange" :min="1" :max="goods_count"
-                           label="点击选择需要的个数"></el-input>
+                    label="点击选择需要的个数"></el-input>
         </el-form-item>
         <el-form-item label="备注">
           <el-input type="textarea" v-model="form.desc"></el-input>
@@ -62,7 +62,7 @@
       return {
         form: {
           name: '',
-          count:'',
+          count: '',
           goods_count: '',
           address_select_id: '',
           desc: '',
@@ -82,9 +82,9 @@
     },
     created() {
       // 接收其他数据
-      this.goods_count = this.$route.params.goods_count;
-      this.goods_name = '' + this.$route.params.goods_name;
-      this.goods_id = this.$route.params.goods_id;
+      this.goods_count = this.$route.query.goods_count;
+      this.goods_name = '' + this.$route.query.goods_name;
+      this.goods_id = this.$route.query.goods_id;
       this.form.userid = utils.getCookie("id");
       this.get_user_address();
     },
@@ -109,7 +109,7 @@
             this.$message.success("兑换成功，即将开始运输！");
             this.$router.push("count")
           } else {
-            this.$message.error("兑换失败，请重试:"+ res.message)
+            this.$message.error("兑换失败，请重试:" + res.message)
           }
         })
 

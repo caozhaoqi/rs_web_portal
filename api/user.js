@@ -2,9 +2,10 @@
 * 与用户相关的请求
 * */
 import request from '@/utils/request'
+
 const api_group = 'api' //网关前缀
 const api_name = 'auth' //服务名称
-export default{
+export default {
   /*
   * 用户登录
   * */
@@ -12,13 +13,13 @@ export default{
     return request({
       url: `/${api_group}/${api_name}/userlogin`,
       method: 'post',
-      params:user
-      })
+      params: user
+    })
   },
   /*
 * 令牌获取
 * */
-  jwt(){
+  jwt() {
     return request({
       url: `/${api_group}/${api_name}/userjwt`,
       method: 'get'
@@ -27,7 +28,7 @@ export default{
   /*
 * 用户登出
 * */
-  logout(){
+  logout() {
     return request({
       url: `/${api_group}/${api_name}/userlogout`,
       method: 'post',

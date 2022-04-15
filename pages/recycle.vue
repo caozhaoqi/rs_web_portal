@@ -12,18 +12,18 @@
           <el-input type="textarea" v-model="form.description"></el-input>
         </el-form-item>
         <el-form-item label="选择种类">
-          <el-select v-model="form.category_id" placeholder="请选择回收物品种类"  >
-<!--           <div v-for="(item,index) in category" :key="index">-->
+          <el-select v-model="form.category_id" placeholder="请选择回收物品种类">
+            <!--           <div v-for="(item,index) in category" :key="index">-->
 
 
-             <el-option
-               v-for="item in category"
-               :key="item.value"
-               :label="item.label"
-               :value="item.value">
-             </el-option>
-<!--            <el-option label="区域二" value="beijing"></el-option>-->
-<!--           </div>-->
+            <el-option
+              v-for="item in category"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value">
+            </el-option>
+            <!--            <el-option label="区域二" value="beijing"></el-option>-->
+            <!--           </div>-->
           </el-select>
         </el-form-item>
         <el-form-item label="物品重量">
@@ -58,7 +58,7 @@
         </el-form-item>
 
         <el-form-item label="是否包邮">
-          <el-select  v-model="form.is_postage" @change="applicantTypes">
+          <el-select v-model="form.is_postage" @change="applicantTypes">
             <el-option label="包邮" value="包邮"></el-option>
             <el-option label="不包邮" value="不包邮"></el-option>
             <el-option label="到付" value="到付"></el-option>
@@ -103,9 +103,9 @@
           goods_src: '',
           is_postage: null,
         },
-        category:[],
+        category: [],
         imageUrl: '',
-        goods_id:'',
+        goods_id: '',
         pic: {
           goodsid: '',
           userid: '',
@@ -116,13 +116,13 @@
       }
     },
     created() {
-    //  初始化用户数据
+      //  初始化用户数据
       manageApi.get_recycle_goods_category().then(res => {
-        if (res.success){
+        if (res.success) {
           // console.log(res)
           this.category = res.queryResult.list;
           // console.log(this.category.length)
-          for (let i = 0; i < this.category.length ; i++){
+          for (let i = 0; i < this.category.length; i++) {
             this.category[i].label = res.queryResult.list[i].name;
             this.category[i].value = res.queryResult.list[i].id;
           }
@@ -151,36 +151,36 @@
           this.$message.error("您未登录，请登录后再操作！")
         }
       },
-        applicantTypes(value){
+      applicantTypes(value) {
         // this.applicantTypeList.forEach(item => {
         //   if(item.id===value){
-            // console.log(item)
-            this.form.is_postage =value // console.log(item)
+        // console.log(item)
+        this.form.is_postage = value // console.log(item)
         // console.log(this.form.is_postage)
 
-          // }
+        // }
         // })
       },
       onSubmit() {
 
         // console.log('submit!'+this.form);
         this.form.submit_id = utils.getCookie("id");
-      //  提交物品信息
+        //  提交物品信息
         manageApi.add_recycle_goods(this.form).then(res => {
-          if (res.success){
+          if (res.success) {
             this.$message.success("添加成功！")
             this.goods_id = res.recycleGoods.id;
             this.uploadImage();
             this.$router.push({
               name: 'recycle_goods',
-              params: {
+              query: {
                 goods_id: this.goods_id,
                 goods_name: this.form.name,
-                goods_count_price: this.form.single_price*this.form.count,
+                goods_count_price: this.form.single_price * this.form.count,
                 product_count: this.form.count
               }
             })
-          }else {
+          } else {
             alert(res.message)
           }
         })
@@ -239,13 +239,13 @@
         this.pic.userid = utils.getCookie("id");
 
         manageApi.add_recycle_pic(this.pic).then(res => {
-          if (res.success){
+          if (res.success) {
             alert("图片添加成功")
-          }else {
+          } else {
             alert("图片添加失败")
           }
         })
-      //https://www.zdyouxian.com/api/img/group1/M00/00/02/rB8AQ2JFWVmAYIqVAAEYLbJqd7s643.jpg
+        //https://www.zdyouxian.com/api/img/group1/M00/00/02/rB8AQ2JFWVmAYIqVAAEYLbJqd7s643.jpg
       },
     }
 

@@ -17,15 +17,16 @@
 <script>
   import userApi from '@/api/user'
   import utilApi from '@/utils/utils';
+
   export default {
-    data(){
+    data() {
       return {
         pojo: {
           username: '',
           password: ''
         },
         returnUrl: '',
-        logoutsuccess:false
+        logoutsuccess: false
       }
     },
     mounted() {
@@ -33,36 +34,36 @@
     },
     methods: {
       logout: function () {
-          userApi.logout().then(res => {
-            if (res.success){
-              utilApi.delUserSession("activeUser");
-              utilApi.delCookie("uid");
-              // alert("退出成功")
-              this.logoutsuccess = true
-            }else {
-              // alert("推出失败！")
-              this.logoutsuccess = false
-            }
-          })
+        userApi.logout().then(res => {
+          if (res.success) {
+            utilApi.delUserSession("activeUser");
+            utilApi.delCookie("uid");
+            // alert("退出成功")
+            this.logoutsuccess = true
+          } else {
+            // alert("推出失败！")
+            this.logoutsuccess = false
+          }
+        })
 
 
       },
-      login(){
-        userApi.userlogin( this.pojo ).then(res => {
+      login() {
+        userApi.userlogin(this.pojo).then(res => {
           // console.log(res)
-          if(res.success){
+          if (res.success) {
             this.$message({
               message: '登录成功',
               type: 'success'
             })
             //保存用户信息
-            utilApi.setCookie("uid",res.token)
-            this.pojo={}
+            utilApi.setCookie("uid", res.token)
+            this.pojo = {}
             // console.log(res)
 
-              window.location = '/'
+            window.location = '/'
 
-          }else{
+          } else {
             this.$message({
               message: res.msg,
               type: 'error'

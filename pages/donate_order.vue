@@ -2,44 +2,44 @@
 
   <div id="house-login" style="margin-top: -120px; height: 1150px">
     <div class="layui-form" style="width: 1224px; height: 1150px">
-      <p>我捐赠的物品  </p>
-        <el-table
-          stripe
-          :data="tableData"
-          border
-          style="width: 100%">
-          <el-table-column
-            fixed
-            prop="id"
-            label="物品id"
-            width="350">
-          </el-table-column>
-          <el-table-column
-            fixed
-            prop="name"
-            label="物品名"
-            width="250">
-          </el-table-column>
-          <el-table-column
-            prop="count"
-            label="物品总数"
-            width="220">
-          </el-table-column>
-          <el-table-column
-            prop="create_time"
-            label="捐赠时间"
-            width="260">
-          </el-table-column>
-          <el-table-column
-            fixed="right"
-            label="操作"
-            width="100">
-            <template slot-scope="scope">
-              <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
-            </template>
-          </el-table-column>
+      <p>我捐赠的物品 </p>
+      <el-table
+        stripe
+        :data="tableData"
+        border
+        style="width: 100%">
+        <el-table-column
+          fixed
+          prop="id"
+          label="物品id"
+          width="350">
+        </el-table-column>
+        <el-table-column
+          fixed
+          prop="name"
+          label="物品名"
+          width="250">
+        </el-table-column>
+        <el-table-column
+          prop="count"
+          label="物品总数"
+          width="220">
+        </el-table-column>
+        <el-table-column
+          prop="create_time"
+          label="捐赠时间"
+          width="260">
+        </el-table-column>
+        <el-table-column
+          fixed="right"
+          label="操作"
+          width="100">
+          <template slot-scope="scope">
+            <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
+          </template>
+        </el-table-column>
 
-        </el-table>
+      </el-table>
       <div class="pagination">
         <el-pagination
           @size-change="handleSizeChange"
@@ -63,22 +63,23 @@
   import utilApi from '../utils/utils'
   import manage from "../api/manage";
   import home from "../api/home";
+
   export default {
-    data(){
+    data() {
       return {
-        pageParam:{
-          page:1,
-          size:10,
-          total:0,
+        pageParam: {
+          page: 1,
+          size: 10,
+          total: 0,
         },
-        type:'',
-        query:{
-          user_id:''
+        type: '',
+        query: {
+          user_id: ''
         },
         tableData: []
       }
     },
-    created(){
+    created() {
       this.init_data()
     },
     methods: {
@@ -91,23 +92,23 @@
         this.pageParam.page = val;
         this.init_data();
       },
-      init_data(){
-      //  获取用户id
-       this.query.user_id =  utilApi.getCookie("id");
-       home.get_donate(this.pageParam.page,this.pageParam.size,this.query.user_id).then(res => {
-         if (res.success){
-           this.tableData = res.queryResult.list;
-           this.pageParam.total = res.queryResult.total;
-           for (let i = 0; i < this.tableData.length ; i++){
-             this.tableData[i].create_time = this.transformTimestamp(this.tableData[i].create_time);
-           }
-         } else {
-           this.$message.error("网络错误！")
-         }
-       })
+      init_data() {
+        //  获取用户id
+        this.query.user_id = utilApi.getCookie("id");
+        home.get_donate(this.pageParam.page, this.pageParam.size, this.query.user_id).then(res => {
+          if (res.success) {
+            this.tableData = res.queryResult.list;
+            this.pageParam.total = res.queryResult.total;
+            for (let i = 0; i < this.tableData.length; i++) {
+              this.tableData[i].create_time = this.transformTimestamp(this.tableData[i].create_time);
+            }
+          } else {
+            this.$message.error("网络错误！")
+          }
+        })
       },
       handleClick(row) {
-        console.log(row);
+        // console.log(row);
       },
       transformTimestamp(timestamp) {
 
@@ -123,7 +124,7 @@
 
         const h = (date.getHours() < 10 ? '0' + date.getHours() : date.getHours()) + ':';
 
-        const m = (date.getMinutes() < 10 ? '0' + date.getMinutes() : date.getMinutes())+ ':';
+        const m = (date.getMinutes() < 10 ? '0' + date.getMinutes() : date.getMinutes()) + ':';
         const s = (date.getSeconds() < 10 ? '0' + date.getSeconds() : date.getSeconds());
 
         // const s = date.getSeconds(); // 秒

@@ -78,12 +78,12 @@
         tableData: []
       }
     },
-    created(){
+    created() {
 
       this.init_data()
       this.get_grade_count();
     },
-    mounted(){
+    mounted() {
       this.refresh_user();
     },
     methods: {
@@ -104,17 +104,17 @@
           this.$message.error("您未登录，请登录后再操作！")
         }
       },
-      get_grade_count(){
+      get_grade_count() {
         points.get_points_id(utils.getCookie("id")).then(res => {
-          if (res.success){
+          if (res.success) {
             this.points_count = res.points.count;
           }
         })
       },
-      init_data(){
+      init_data() {
         //  获取用户id
-        points.find_grade_goods_list(this.pageParam.page,this.pageParam.size).then(res => {
-          if (res.success){
+        points.find_grade_goods_list(this.pageParam.page, this.pageParam.size).then(res => {
+          if (res.success) {
             this.tableData = res.queryResult.list;
             this.pageParam.total = res.queryResult.total;
           } else {
@@ -132,15 +132,15 @@
         this.init_data();
       },
       handleClick(row) {
-        console.log(row)
+        // console.log(row)
         let goods_count = row.grade_count;
-        if (goods_count > this.points_count || row.goods_count < 0){
+        if (goods_count > this.points_count || row.goods_count < 0) {
           this.$message.error("你的积分不足或物品已兑换完！")
-        }else {
+        } else {
           this.$message.success("开始兑换")
           this.$router.push({
             name: 'count_count',
-            params: {
+            query: {
               goods_id: row.id,
               goods_count: row.goods_count,
               goods_name: row.grade_goods_name,
