@@ -1,7 +1,7 @@
 <template>
 
-  <div class="layui-main" style="margin-top: 20px; height: 650px">
-    <div class="layui-form" style="width: 1224px; height: 650px">
+  <div class="layui-main" style="margin-top: 20px; height: 850px">
+    <div class="layui-form" style="width: 1224px; height: 850px">
       <p style="margin-bottom: 20px">我的订单  </p>
         <el-table
           stripe
