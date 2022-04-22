@@ -11,55 +11,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="2022 04 09">
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2022_4_8_9_19_[Default_Changelist]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_2022_4_8_9_19__Default_Changelist_.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/demo.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/demo.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/home.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/home.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/manage.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/manage.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/order.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/order.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/points.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/points.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/readme.md" beforeDir="false" afterPath="$PROJECT_DIR$/api/readme.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/register.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/register.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/user.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/user.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/users.js" beforeDir="false" afterPath="$PROJECT_DIR$/api/users.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/AppLogo.vue" beforeDir="false" afterPath="$PROJECT_DIR$/components/AppLogo.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/emoji-select.vue" beforeDir="false" afterPath="$PROJECT_DIR$/components/emoji-select.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/reply-input.vue" beforeDir="false" afterPath="$PROJECT_DIR$/components/reply-input.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/reply-list.vue" beforeDir="false" afterPath="$PROJECT_DIR$/components/reply-list.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/layouts/default.vue" beforeDir="false" afterPath="$PROJECT_DIR$/layouts/default.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/nuxt.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/nuxt.config.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/ShopCart.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/ShopCart.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/activity_detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/activity_detail.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/address_list.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/address_list.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/comment.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/comment.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/count.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/count.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/count_count.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/count_count.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/donate.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/donate.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/donate_order.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/donate_order.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/donate_submit.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/donate_submit.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/evaluate.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/evaluate.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/fix.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/fix.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/fix_detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/fix_detail.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/fix_finish.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/fix_finish.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/my_msg.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/my_msg.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/my_order.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/my_order.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/recycle.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/recycle.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/recycle_detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/recycle_detail.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/recycle_goods.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/recycle_goods.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/recycle_submit.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/recycle_submit.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/register.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/register.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/user/login.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/user/login.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/user/logout.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/user/logout.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/plugins/element-ui.js" beforeDir="false" afterPath="$PROJECT_DIR$/plugins/element-ui.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/plugins/route.js" beforeDir="false" afterPath="$PROJECT_DIR$/plugins/route.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/plugins/vue-swiper.js" beforeDir="false" afterPath="$PROJECT_DIR$/plugins/vue-swiper.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/favicon.ico" beforeDir="false" afterPath="$PROJECT_DIR$/static/favicon.ico" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/auth.js" beforeDir="false" afterPath="$PROJECT_DIR$/utils/auth.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/request.js" beforeDir="false" afterPath="$PROJECT_DIR$/utils/request.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/sysConfig.js" beforeDir="false" afterPath="$PROJECT_DIR$/utils/sysConfig.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/utils.js" beforeDir="false" afterPath="$PROJECT_DIR$/utils/utils.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -174,6 +126,9 @@
       <workItem from="1649925787284" duration="4353000" />
       <workItem from="1649984801212" duration="1189000" />
       <workItem from="1650001449975" duration="8074000" />
+      <workItem from="1650015697441" duration="114000" />
+      <workItem from="1650337193078" duration="185000" />
+      <workItem from="1650591315928" duration="383000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -550,6 +505,10 @@
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="93" y="93" width="1095" height="487" key="com.intellij.history.integration.ui.views.FileHistoryDialog/0.0.1280.672@0.0.1280.672" timestamp="1649929344076" />
+    <state x="374" y="227" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1650337209082">
+      <screen x="0" y="0" width="1280" height="672" />
+    </state>
+    <state x="374" y="227" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2/0.0.1280.672@0.0.1280.672" timestamp="1650337209082" />
     <state x="357" y="166" key="git4idea.rebase.GitRebaseDialog" timestamp="1648636331740">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
