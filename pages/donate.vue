@@ -26,7 +26,7 @@
         <el-form-item>
 
         </el-form-item>
-        <el-button style="margin-left: 550px" type="primary" @click="onSubmit">立即创建</el-button>
+        <el-button style="margin-left: 540px" type="primary" @click="onSubmit">立即创建</el-button>
         <!--          <el-button>取消</el-button>-->
       </el-form>
 

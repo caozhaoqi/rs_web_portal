@@ -1,10 +1,12 @@
 <template>
 
-  <div class="layui-fulid" id="house-login" style="height: 800px">
-    <div class="layui-form" style="width: 600px">
-      <p>兑换所选择的物品！ {{goods_name}} </p>
+  <div class="layui-main" style="height: 600px">
+    <div class="layui-form" style="width: 800px; height: 600px">
+      <h1 style="margin-top: 50px;margin-left:400px; margin-bottom: 40px">兑换所选择的物品！ {{goods_name}} </h1>
+
+<!--      <p> </p>-->
       <!-- 填写表单数据 同步物品数量 同步用户积分 同步物流信息-->
-      <el-form ref="form" :model="form" label-width="80px">
+      <el-form ref="form" :model="form" label-width="350px">
         <el-form-item label="用户名">
           <el-input v-model="form.name"></el-input>
         </el-form-item>
@@ -40,7 +42,7 @@
           <el-input type="textarea" v-model="form.desc"></el-input>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="onSubmit">立即兑换</el-button>
+          <el-button style="margin-left: 150px" type="primary" @click="onSubmit">立即兑换</el-button>
           <!--          <el-button>取消</el-button>-->
         </el-form-item>
       </el-form>
