@@ -47,7 +47,7 @@ export default ({app, store}) => {
       })
     } else {//没有登陆 重新登陆
       //跳转到统一登陆
-      window.location = "/user/login";//?returnUrl=" + Base64.encode(window.location);
+     // window.location = "/";//?returnUrl=" + Base64.encode(window.location);
       // console.log(window.location)
       next();
 
