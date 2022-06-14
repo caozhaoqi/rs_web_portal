@@ -49,3 +49,5 @@ https://gitee.com/caozhaoqi/recycle-shop
 https://gitee.com/caozhaoqi/recycle-server
 ## 门户
 https://gitee.com/caozhaoqi/rs_web_portal
+## 演示视频
+https://v.youku.com/v_show/id_XNTg3ODE0MTI2MA==.html
