@@ -7,7 +7,12 @@
         <item name="LOCAL_ROOT" type="e8cecc67:BranchNodeDescriptor" />
       </path>
     </expand>
-    <select />
+    <select>
+      <path>
+        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="REMOTE_ROOT" type="e8cecc67:BranchNodeDescriptor" />
+      </path>
+    </select>
   </component>
   <component name="ChangeListManager">
     <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="2022 04 09">
@@ -44,7 +49,7 @@
     <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
     <property name="editor.config.ad.shown" value="true" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/static" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/../../Grace_Blog-master/Grace_Blog-master" />
     <property name="node.js.detected.package.eslint" value="true" />
     <property name="node.js.detected.package.standard" value="true" />
     <property name="node.js.path.for.package.eslint" value="project" />
@@ -135,7 +140,24 @@
       <workItem from="1652436094580" duration="1100000" />
       <workItem from="1652664085521" duration="1082000" />
       <workItem from="1652860337921" duration="56000" />
-      <workItem from="1653271475315" duration="219000" />
+      <workItem from="1653271475315" duration="477000" />
+      <workItem from="1653273722883" duration="2317000" />
+      <workItem from="1655460780180" duration="3000" />
+      <workItem from="1666862609760" duration="29000" />
+      <workItem from="1667209109338" duration="15000" />
+      <workItem from="1667209146380" duration="101000" />
+      <workItem from="1667281557227" duration="32000" />
+      <workItem from="1667543471769" duration="667000" />
+      <workItem from="1668414869617" duration="55000" />
+      <workItem from="1681191094693" duration="55000" />
+      <workItem from="1681221965409" duration="599000" />
+      <workItem from="1681261337508" duration="36000" />
+      <workItem from="1681261428099" duration="18000" />
+      <workItem from="1681525486186" duration="1214000" />
+      <workItem from="1685325092272" duration="860000" />
+      <workItem from="1685413069566" duration="2968000" />
+      <workItem from="1685416169481" duration="468000" />
+      <workItem from="1685416693901" duration="998000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -405,7 +427,13 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State />
+            <State>
+              <option name="CUSTOM_BOOLEAN_PROPERTIES">
+                <map>
+                  <entry key="Show.Git.Branches" value="false" />
+                </map>
+              </option>
+            </State>
           </value>
         </entry>
       </map>
@@ -456,78 +484,45 @@
     <option name="LAST_COMMIT_MESSAGE" value="2022 04 09" />
   </component>
   <component name="WindowStateProjectService">
-    <state x="-1138" y="404" key="#ESLint" timestamp="1648304938095">
-      <screen x="-1920" y="0" width="1920" height="1032" />
-    </state>
-    <state x="-1138" y="404" key="#ESLint/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648304938095" />
-    <state x="92" y="0" width="1164" height="672" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1648627827818">
+    <state x="220" y="116" key="#com.intellij.fileTypes.FileTypeChooser" timestamp="1685417280606">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state x="92" y="0" width="1164" height="672" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.0.1280.672@0.0.1280.672" timestamp="1648627827818" />
-    <state x="416" y="41" key="#com.intellij.refactoring.safeDelete.UnsafeUsagesDialog" timestamp="1649380963072">
+    <state x="220" y="116" key="#com.intellij.fileTypes.FileTypeChooser/0.0.1280.672@0.0.1280.672" timestamp="1685417280606" />
+    <state x="-134" y="141" width="1095" height="487" key="DiffContextDialog" timestamp="1685417517943">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state x="-1296" y="200" key="#com.intellij.refactoring.safeDelete.UnsafeUsagesDialog/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648306303615" />
-    <state x="416" y="41" key="#com.intellij.refactoring.safeDelete.UnsafeUsagesDialog/0.0.1280.672@0.0.1280.672" timestamp="1649380963072" />
-    <state x="93" y="93" width="1095" height="487" key="DiffContextDialog" timestamp="1649381247874">
+    <state x="-134" y="141" width="1095" height="487" key="DiffContextDialog/0.0.1280.672@0.0.1280.672" timestamp="1685417517943" />
+    <state width="1227" height="148" key="GridCell.Tab.0.bottom" timestamp="1685416150712">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state x="93" y="93" width="1095" height="487" key="DiffContextDialog/0.0.1280.672@0.0.1280.672" timestamp="1649381247874" />
-    <state x="458" y="63" key="FileChooserDialogImpl" timestamp="1652860366608">
+    <state width="1227" height="148" key="GridCell.Tab.0.bottom/0.0.1280.672@0.0.1280.672" timestamp="1685416150712" />
+    <state width="1227" height="148" key="GridCell.Tab.0.center" timestamp="1685416150712">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state x="-1233" y="211" key="FileChooserDialogImpl/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648352121936" />
-    <state x="458" y="63" key="FileChooserDialogImpl/0.0.1280.672@0.0.1280.672" timestamp="1652860366608" />
-    <state width="1227" height="206" key="GridCell.Tab.0.bottom" timestamp="1652668435892">
+    <state width="1227" height="148" key="GridCell.Tab.0.center/0.0.1280.672@0.0.1280.672" timestamp="1685416150712" />
+    <state width="1227" height="148" key="GridCell.Tab.0.left" timestamp="1685416150711">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state width="1894" height="263" key="GridCell.Tab.0.bottom/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010406677" />
-    <state width="1227" height="206" key="GridCell.Tab.0.bottom/0.0.1280.672@0.0.1280.672" timestamp="1652668435892" />
-    <state width="1227" height="206" key="GridCell.Tab.0.center" timestamp="1652668435892">
+    <state width="1227" height="148" key="GridCell.Tab.0.left/0.0.1280.672@0.0.1280.672" timestamp="1685416150711" />
+    <state width="1227" height="148" key="GridCell.Tab.0.right" timestamp="1685416150712">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state width="1894" height="263" key="GridCell.Tab.0.center/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010406677" />
-    <state width="1227" height="206" key="GridCell.Tab.0.center/0.0.1280.672@0.0.1280.672" timestamp="1652668435892" />
-    <state width="1227" height="206" key="GridCell.Tab.0.left" timestamp="1652668435892">
+    <state width="1227" height="148" key="GridCell.Tab.0.right/0.0.1280.672@0.0.1280.672" timestamp="1685416150712" />
+    <state x="133" y="4" key="Vcs.Push.Dialog.v2" timestamp="1685416847024">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state width="1894" height="263" key="GridCell.Tab.0.left/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010406677" />
-    <state width="1227" height="206" key="GridCell.Tab.0.left/0.0.1280.672@0.0.1280.672" timestamp="1652668435892" />
-    <state width="1227" height="206" key="GridCell.Tab.0.right" timestamp="1652668435892">
+    <state x="133" y="4" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1685416847024" />
+    <state x="374" y="227" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1685415991880">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state width="1894" height="263" key="GridCell.Tab.0.right/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010406677" />
-    <state width="1227" height="206" key="GridCell.Tab.0.right/0.0.1280.672@0.0.1280.672" timestamp="1652668435892" />
-    <state x="20" y="0" key="SettingsEditor" timestamp="1648538709383">
+    <state x="374" y="227" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2/0.0.1280.672@0.0.1280.672" timestamp="1685415991880" />
+    <state x="322" y="213" key="git4idea.remote.GitConfigureRemotesDialog" timestamp="1685416800823">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state x="-1591" y="73" key="SettingsEditor/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648010928609" />
-    <state x="20" y="0" key="SettingsEditor/0.0.1280.672@0.0.1280.672" timestamp="1648538709383" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2" timestamp="1649399196163">
+    <state x="322" y="213" key="git4idea.remote.GitConfigureRemotesDialog/0.0.1280.672@0.0.1280.672" timestamp="1685416800823" />
+    <state x="198" y="0" width="882" height="670" key="search.everywhere.popup" timestamp="1685413409572">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state x="-1468" y="183" key="Vcs.Push.Dialog.v2/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648382771583" />
-    <state x="266" y="7" key="Vcs.Push.Dialog.v2/0.0.1280.672@0.0.1280.672" timestamp="1649399196163" />
-    <state x="93" y="93" width="1095" height="487" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1649929344076">
-      <screen x="0" y="0" width="1280" height="672" />
-    </state>
-    <state x="93" y="93" width="1095" height="487" key="com.intellij.history.integration.ui.views.FileHistoryDialog/0.0.1280.672@0.0.1280.672" timestamp="1649929344076" />
-    <state x="374" y="227" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1650337209082">
-      <screen x="0" y="0" width="1280" height="672" />
-    </state>
-    <state x="374" y="227" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2/0.0.1280.672@0.0.1280.672" timestamp="1650337209082" />
-    <state x="357" y="166" key="git4idea.rebase.GitRebaseDialog" timestamp="1648636331740">
-      <screen x="0" y="0" width="1280" height="672" />
-    </state>
-    <state x="357" y="166" key="git4idea.rebase.GitRebaseDialog/0.0.1280.672@0.0.1280.672" timestamp="1648636331740" />
-    <state x="213" y="145" key="run.anything.popup" timestamp="1649392207384">
-      <screen x="0" y="0" width="1280" height="672" />
-    </state>
-    <state x="213" y="145" key="run.anything.popup/0.0.1280.672@0.0.1280.672" timestamp="1649392207384" />
-    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup" timestamp="1653271525957">
-      <screen x="0" y="0" width="1280" height="672" />
-    </state>
-    <state x="-1402" y="0" width="880" height="1030" key="search.everywhere.popup/0.0.1280.672/-1920.0.1920.1032@-1920.0.1920.1032" timestamp="1648360597114" />
-    <state x="345" y="0" width="882" height="670" key="search.everywhere.popup/0.0.1280.672@0.0.1280.672" timestamp="1653271525957" />
+    <state x="198" y="0" width="882" height="670" key="search.everywhere.popup/0.0.1280.672@0.0.1280.672" timestamp="1685413409572" />
   </component>
 </project>

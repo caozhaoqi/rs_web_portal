@@ -4,7 +4,7 @@
 import request from '@/utils/request'
 
 const api_group = 'api' //网关前缀
-const api_name = 'points' //服务名称
+const api_name = 'points-service/points' //服务名称
 export default {
   /*
   *查询积分信息

@@ -4,7 +4,7 @@
 import request from '@/utils/request'
 
 const api_group = 'api' //网关前缀
-const api_name = 'order' //服务名称
+const api_name = 'order-service/order' //服务名称
 export default {
   /*
   *购物车信息查询

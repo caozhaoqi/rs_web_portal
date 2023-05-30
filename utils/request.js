@@ -18,6 +18,8 @@ service.interceptors.request.use(
     // console.log(jwt);
     if (jwt) {
       config.headers['Authorization'] = 'Bearer ' + jwt
+    } else {
+      config.headers['Authorization'] = 'Bearer ' + 'captcha'
     }
 
 //  if (store.getters.token) {

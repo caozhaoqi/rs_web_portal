@@ -4,7 +4,7 @@
 import request from '@/utils/request'
 
 const api_group = 'api' //网关前缀
-const api_name = 'users' //服务名称
+const api_name = 'user-service/users' //服务名称
 export default {
   /*
   * 用户id 获取

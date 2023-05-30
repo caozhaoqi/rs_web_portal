@@ -135,8 +135,10 @@
         this.fileList = [];
       },
       register() {
-        if (this.user.password === this.user.twice && this.user.userpic !== '' && this.user.sex !== '' && this.user.username !== ''
+        console.log(this.user)
+        if (this.user.password ===this.user.twice && this.user.userpic !== '' && this.user.sex !== '' && this.user.username !== ''
           && this.user.phone !== '' && this.user.email !== '') {
+          console.log(this.user)
           registerApi.register_user(this.user).then(res => {
             if (res.success) {
               alert("成功，即将跳转登录页面！")
