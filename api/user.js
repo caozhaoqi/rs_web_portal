@@ -3,7 +3,7 @@
 * */
 import request from '@/utils/request'
 
-const api_group = 'api' //网关前缀
+const api_group = 'api/v1.0.1' //网关前缀
 const api_name = 'auth-service/auth' //服务名称
 export default {
   /*
