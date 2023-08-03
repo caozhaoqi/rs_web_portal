@@ -65,7 +65,7 @@ module.exports = {
    */
   proxyTable: {
     '/api': { //拦截以api开头的接口请求
-      target: 'http://localhost:50201',
+      target: 'http://zdyouxian.com',
       changeOrigin: true, //是否跨域
       ws: false, // 是否支持websocket
       pathRewrite: {'^/api': '/api'} //拦截以api开头的接口请求，重写成以api开头（这个是后台服务的请求开头）的新请求

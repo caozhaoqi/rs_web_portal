@@ -1,8 +1,8 @@
 {
-  "name": "best-shop-portal",
+  "name": "zd-youxian-portal",
   "version": "1.0.0",
   "description": "中德有闲门户",
-  "author": "nike",
+  "author": "czq",
   "private": true,
   "scripts": {
     "dev": "nuxt",
@@ -12,7 +12,7 @@
     "lint": "eslint --ext .js,.vue --ignore-path .gitignore .",
     "precommit": "npm run lint"
   },
-    "config": {
+  "config": {
     "nuxt": {
       "host": "0.0.0.0",
       "post": 3000
@@ -28,11 +28,13 @@
     "js-base64": "^3.7.2",
     "js-cookie": "^2.2.1",
     "jwt-decode": "^3.1.2",
+    "node-fetch-native": "^1.2.0",
     "node-sass": "^7.0.1",
     "nuxt": "^2.0.0",
     "sass-loader": "7.0.3",
     "swiper": "^5.4.5",
     "vue-awesome-swiper": "^4.1.1",
+    "vue-router": "^3.1.3",
     "vuex-persistedstate": "^4.1.0"
   },
   "devDependencies": {

@@ -16,7 +16,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="31c8b0c4-6434-4e6b-8c35-49dbdbd64bbe" name="Default Changelist" comment="2022 04 09">
+      <change afterPath="$PROJECT_DIR$/CHANGELOG.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/readme.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/rs_user.sql" beforeDir="false" afterPath="$PROJECT_DIR$/doc/rs_user.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/hs_err_pid15324.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/nuxt.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/nuxt.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,7 +56,7 @@
     <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
     <property name="editor.config.ad.shown" value="true" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/../../Grace_Blog-master/Grace_Blog-master" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/doc" />
     <property name="node.js.detected.package.eslint" value="true" />
     <property name="node.js.detected.package.standard" value="true" />
     <property name="node.js.path.for.package.eslint" value="project" />
@@ -62,18 +68,18 @@
     <property name="ts.external.directory.path" value="D:\Program Files\JetBrains\WebStorm 2020.1\plugins\JavaScriptLanguage\jsLanguageServicesImpl\external" />
   </component>
   <component name="RecentsManager">
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="D:\Download\vue_portal-master\vue_portal-master\static" />
-    </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Administrator\WebstormProjects\rs_web_portal\doc" />
       <recent name="D:\Download\vue_portal-master\vue_portal-master\static" />
       <recent name="D:\Download\vue_portal-master\vue_portal-master" />
       <recent name="E:\czq\personFile\bishe_file\rs_web_portal\doc" />
       <recent name="E:\czq\personFile\bishe_file\rs_web_portal\api" />
-      <recent name="E:\czq\personFile\bishe_file\rs_web_portal\pages" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Download\vue_portal-master\vue_portal-master\static" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="npm.dev">
     <configuration default="true" type="js.build_tools.npm">
       <package-json value="$PROJECT_DIR$/package.json" />
       <command value="run" />
@@ -92,6 +98,43 @@
       <envs />
       <method v="2" />
     </configuration>
+    <configuration name="generate" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="generate" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration name="precommit" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="precommit" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration name="start" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="start" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="npm.precommit" />
+        <item itemvalue="npm.start" />
+        <item itemvalue="npm.generate" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SvnConfiguration">
     <configuration />
@@ -161,6 +204,8 @@
       <workItem from="1685416693901" duration="998000" />
       <workItem from="1685417717948" duration="253000" />
       <workItem from="1685498116722" duration="2419000" />
+      <workItem from="1690946507424" duration="13140000" />
+      <workItem from="1691054680608" duration="654000" />
     </task>
     <task id="LOCAL-00001" summary="init commit">
       <created>1648011011381</created>
@@ -487,30 +532,30 @@
     <option name="LAST_COMMIT_MESSAGE" value="2022 04 09" />
   </component>
   <component name="WindowStateProjectService">
-    <state x="220" y="116" key="#com.intellij.fileTypes.FileTypeChooser" timestamp="1685417280606">
+    <state x="220" y="116" key="#com.intellij.fileTypes.FileTypeChooser" timestamp="1690960977107">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state x="220" y="116" key="#com.intellij.fileTypes.FileTypeChooser/0.0.1280.672@0.0.1280.672" timestamp="1685417280606" />
-    <state x="-134" y="141" width="1095" height="487" key="DiffContextDialog" timestamp="1685417971466">
+    <state x="220" y="116" key="#com.intellij.fileTypes.FileTypeChooser/0.0.1280.672@0.0.1280.672" timestamp="1690960977107" />
+    <state x="74" y="148" width="1095" height="487" key="DiffContextDialog" timestamp="1691054300694">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state x="-134" y="141" width="1095" height="487" key="DiffContextDialog/0.0.1280.672@0.0.1280.672" timestamp="1685417971466" />
-    <state width="1227" height="148" key="GridCell.Tab.0.bottom" timestamp="1685416150712">
+    <state x="74" y="148" width="1095" height="487" key="DiffContextDialog/0.0.1280.672@0.0.1280.672" timestamp="1691054300694" />
+    <state width="1259" height="359" key="GridCell.Tab.0.bottom" timestamp="1691054659446">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state width="1227" height="148" key="GridCell.Tab.0.bottom/0.0.1280.672@0.0.1280.672" timestamp="1685416150712" />
-    <state width="1227" height="148" key="GridCell.Tab.0.center" timestamp="1685416150712">
+    <state width="1259" height="359" key="GridCell.Tab.0.bottom/0.0.1280.672@0.0.1280.672" timestamp="1691054659446" />
+    <state width="1259" height="359" key="GridCell.Tab.0.center" timestamp="1691054659446">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state width="1227" height="148" key="GridCell.Tab.0.center/0.0.1280.672@0.0.1280.672" timestamp="1685416150712" />
-    <state width="1227" height="148" key="GridCell.Tab.0.left" timestamp="1685416150711">
+    <state width="1259" height="359" key="GridCell.Tab.0.center/0.0.1280.672@0.0.1280.672" timestamp="1691054659446" />
+    <state width="1259" height="359" key="GridCell.Tab.0.left" timestamp="1691054659445">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state width="1227" height="148" key="GridCell.Tab.0.left/0.0.1280.672@0.0.1280.672" timestamp="1685416150711" />
-    <state width="1227" height="148" key="GridCell.Tab.0.right" timestamp="1685416150712">
+    <state width="1259" height="359" key="GridCell.Tab.0.left/0.0.1280.672@0.0.1280.672" timestamp="1691054659445" />
+    <state width="1259" height="359" key="GridCell.Tab.0.right" timestamp="1691054659446">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state width="1227" height="148" key="GridCell.Tab.0.right/0.0.1280.672@0.0.1280.672" timestamp="1685416150712" />
+    <state width="1259" height="359" key="GridCell.Tab.0.right/0.0.1280.672@0.0.1280.672" timestamp="1691054659446" />
     <state x="474" y="228" key="VCS.ChangelistChooser" timestamp="1685417746077">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
@@ -527,9 +572,9 @@
       <screen x="0" y="0" width="1280" height="672" />
     </state>
     <state x="322" y="213" key="git4idea.remote.GitConfigureRemotesDialog/0.0.1280.672@0.0.1280.672" timestamp="1685416800823" />
-    <state x="198" y="0" width="882" height="670" key="search.everywhere.popup" timestamp="1685413409572">
+    <state x="198" y="0" width="882" height="670" key="search.everywhere.popup" timestamp="1690967928796">
       <screen x="0" y="0" width="1280" height="672" />
     </state>
-    <state x="198" y="0" width="882" height="670" key="search.everywhere.popup/0.0.1280.672@0.0.1280.672" timestamp="1685413409572" />
+    <state x="198" y="0" width="882" height="670" key="search.everywhere.popup/0.0.1280.672@0.0.1280.672" timestamp="1690967928796" />
   </component>
 </project>
